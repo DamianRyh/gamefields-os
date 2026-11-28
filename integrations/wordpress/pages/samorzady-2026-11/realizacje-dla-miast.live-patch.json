@@ -1,0 +1,10 @@
+[
+ {
+  "old": "<!-- /wp:html -->\n",
+  "new": "<!-- /wp:html -->"
+ },
+ {
+  "old": "  <p class=\"gfa-logos-more\">Także Żyrardów i Gdańsk.</p>\n</div></section>\n\n",
+  "new": "  <p class=\"gfa-logos-more\">Także Żyrardów i Gdańsk.</p>\n</div></section>\n\n\n"
+ }
+]

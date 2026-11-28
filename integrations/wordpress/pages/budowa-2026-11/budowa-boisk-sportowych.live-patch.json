@@ -1,0 +1,6 @@
+[
+ {
+  "old": "@media (max-width:560px){.gfb-paths,.gfb-reals,.gfb-docs,.gfb-steps{grid-template-columns:minmax(0,1fr)}.gfb-surf{gap:8px}.gfb-surf .tx{padding:10px 12px 12px}.gfb-surf b{font-size:15px}.gfb-surf .nt{font-size:12px}.gfb-surf .r{font-size:13px}.gfb-mosaic{grid-auto-rows:64px}.gfb-steps li.ph{display:none}}\n",
+  "new": "@media (max-width:560px){.gfb-paths,.gfb-surf,.gfb-reals,.gfb-docs,.gfb-steps{grid-template-columns:minmax(0,1fr)}.gfb-mosaic{grid-auto-rows:64px}.gfb-steps li.ph{display:none}}\n"
+ }
+]

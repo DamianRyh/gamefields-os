@@ -267,7 +267,10 @@ sztuka = f"""
 ld_sztuka = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Sztuka z gry — grafiki Damiana Gawrycha",
              "url": SITE + "sztuka-z-gry/", "inLanguage": "pl-PL", "author": {"@id": PERSON["@id"], "@type": "Person", "name": "Damian Gawrych"}}
 
-out = {"damian-gawrych.html": page(damian, ld_damian),
+# /damian-gawrych/ was redesigned on the live site on 28.11.2026 (".dg28", outside this repo). Its live content is kept
+# verbatim in damian-gawrych.live.html and used as is; the version built here is the older 12.11 page.
+LIVE_DG = (HERE / "damian-gawrych.live.html").read_text(encoding="utf-8")
+out = {"damian-gawrych.html": LIVE_DG,
        "jak-powstaje-arena.html": page(arena, ld_arena),
        "koncepcje.html": page(konc, ld_konc),
        "sztuka-z-gry.html": page(sztuka, ld_sztuka)}
