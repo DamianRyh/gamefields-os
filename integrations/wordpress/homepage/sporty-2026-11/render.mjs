@@ -44,7 +44,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8"><style>html,body{
 <script>${fs.readFileSync(threePath, 'utf8')}</script><script>${engine}</script>
 <script>${fs.readFileSync(path.join(HERE, 'sport-lines.js'), 'utf8')}</script>
 <script>
-var W = 1800, H = 1100;
+var W = 2400, H = 1500;
 var T = THREE, ren = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 ren.setPixelRatio(1); ren.setSize(W, H); ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.08;
 ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; document.body.appendChild(ren.domElement);
@@ -76,7 +76,7 @@ window.shot = function (s, look) {
       var ct = new T.CanvasTexture(grainCanvas(256, 150, 200)); ct.wrapS = ct.wrapT = T.RepeatWrapping; ct.repeat.set(8, 1);
       var side = new T.MeshStandardMaterial({ color: 0xCFC8C0, map: ct, roughness: 0.95 });
       var slab = new T.Mesh(new T.BoxGeometry(s.length, 0.2, s.width), [side, side, top, side, side, side]); slab.position.y = -0.1; slab.castShadow = slab.receiveShadow = true; scene.add(slab);
-      var diag = Math.hypot(s.length, s.width), th = -0.52, ph = 1.08, r = diag * 1.36;
+      var diag = Math.hypot(s.length, s.width), th = -0.52, ph = 1.08, r = diag * 1.75;
       cam.position.set(r * Math.sin(ph) * Math.sin(th), r * Math.cos(ph), r * Math.sin(ph) * Math.cos(th)); cam.lookAt(0, -0.3, 0);
       ren.render(scene, cam); done(ren.domElement.toDataURL('image/png'));
     };
@@ -88,7 +88,7 @@ fs.writeFileSync(path.join(HERE, '.render.html'), page);
 
 const { chromium } = require('playwright');
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const p = await b.newPage({ viewport: { width: 1800, height: 1100 } });
+const p = await b.newPage({ viewport: { width: 2400, height: 1500 } });
 await p.goto('file://' + path.join(HERE, '.render.html'));
 const looks = {};
 for (const s of sports) {
@@ -97,7 +97,7 @@ for (const s of sports) {
     const data = await p.evaluate(([s, l]) => window.shot(s, l), [s, s.looks[i]]);
     const png = path.join(OUT, `${s.id}-${i + 1}.png`);
     fs.writeFileSync(png, Buffer.from(data.split(',')[1], 'base64'));
-    looks[s.id].push({ ...s.looks[i], file: `gf-sport-${s.id}-${i + 1}.webp` });
+    looks[s.id].push({ ...s.looks[i], file: `gf-sport2-${s.id}-${i + 1}.webp` });
     console.log(png);
   }
 }
