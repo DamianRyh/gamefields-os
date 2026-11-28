@@ -21,6 +21,7 @@ import json
 import math
 import pathlib
 import re
+import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -747,6 +748,9 @@ HUB = page(hub_body, hub_ld)
 OUT = {"baza-wiedzy": HUB, "ile-kosztuje-budowa-boiska-sportowego": ILE, "budowa-boiska-krok-po-kroku": KROK,
        "jak-wybrac-nawierzchnie-sportowa": NAW, "renowacja-czy-budowa-nowego-boiska": REN, "wymiary-boiska-wielofunkcyjnego": WYM, **NEW_OUT}
 OUT = {k: re.sub(r"\[\[READ:([a-z0-9-]+)\]\]", lambda m: str(READ[m.group(1)]), v) for k, v in OUT.items()}
+sys.path.insert(0, str(HERE.parent))
+from gfb_common import apply_live_patch  # noqa: E402  (changes made on the live pages, see live_patch.py)
+OUT = {k: apply_live_patch(HERE / f"{k}.live-patch.json", v) for k, v in OUT.items()}
 for name, content in OUT.items():
     if "[[READ:" in content:
         raise SystemExit(f"{name}: unresolved reading time")

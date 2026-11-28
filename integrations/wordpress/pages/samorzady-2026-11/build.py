@@ -261,6 +261,10 @@ ld_real = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": S
            "hasPart": [{"@type": "CreativeWork", "name": c["title"], "locationCreated": c["place"]} for c in CASES]}
 
 out = {"dofinansowanie-boisk.html": page(dof, ld_dof), "realizacje-dla-miast.html": page(real, ld_real)}
+import sys  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+from gfb_common import apply_live_patch  # noqa: E402  (changes made on the live pages, see live_patch.py)
+out = {k: apply_live_patch(HERE / (k[:-5] + ".live-patch.json"), v) for k, v in out.items()}
 for name, content in out.items():
     if "&&" in content:
         raise SystemExit(name + " contains a double ampersand")

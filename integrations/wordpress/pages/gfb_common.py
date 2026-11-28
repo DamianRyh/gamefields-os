@@ -70,11 +70,24 @@ def jump_html(items):
     return "".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in items)
 
 
+def apply_live_patch(path, out):
+    """Changes made on the live page outside this repo (ChatGPT, owner), kept as exact replacements so that the
+    generated file equals the live content. Made by live_patch.py; each "old" must occur exactly once."""
+    if not path.exists():
+        return out
+    for op in json.loads(path.read_text(encoding="utf-8")):
+        if out.count(op["old"]) != 1:
+            raise SystemExit(f"{path.name}: anchor not found once, rebuild the patch with live_patch.py: {op['old'][:80]!r}")
+        out = out.replace(op["old"], op["new"])
+    return out
+
+
 def write(here, name, css, ld, body, js=""):
     """One wp:html block (the whole page content) plus preview.html for a quick local look (not committed)."""
     out = ("<!-- wp:html -->\n<style>\n" + BASE_CSS + css + ".gfa .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}\n</style>\n"
            "<script type=\"application/ld+json\">" + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script>\n"
            '<div class="gfa gfb">\n' + body.strip() + "\n" + js + "\n</div>\n<!-- /wp:html -->\n")
+    out = apply_live_patch(here / f"{name}.live-patch.json", out)
     if "&&" in out:
         raise SystemExit("double ampersand would break in WordPress")
     (here / f"{name}.html").write_text(out, encoding="utf-8")

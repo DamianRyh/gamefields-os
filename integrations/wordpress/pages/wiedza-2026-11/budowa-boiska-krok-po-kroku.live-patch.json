@@ -1,0 +1,10 @@
+[
+ {
+  "old": "@media (max-width:1100px){.gfw-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.gfw-cards2 li,.gfw-cards2 li:nth-child(n+6){grid-column:span 1;grid-row:auto}.gfw-cards2 li:nth-child(n+6) .ph{aspect-ratio:16/10}.gfw-cards li,.gfw-cards li:first-child,.gfw-cards li:nth-child(2){grid-column:span 1;grid-row:auto}.gfw-cards li:first-child{grid-column:1/-1}.gfw-cards li:first-child .ph{min-height:260px;flex:none;aspect-ratio:16/9}\n",
+  "new": "@media (max-width:1100px){.gfw-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.gfw-cards li,.gfw-cards li:first-child,.gfw-cards li:nth-child(2){grid-column:span 1;grid-row:auto}.gfw-cards li:first-child{grid-column:1/-1}.gfw-cards li:first-child .ph{min-height:260px;flex:none;aspect-ratio:16/9}\n"
+ },
+ {
+  "old": ".gfw-cards2{grid-template-columns:repeat(4,minmax(0,1fr))}\n.gfw-cards2 li,.gfw-cards2 li:nth-child(2),.gfw-cards2 li:nth-child(n+4){grid-column:span 1}\n.gfw-cards2 li:first-child{grid-column:span 2;grid-row:span 2}\n.gfw-cards2 li:nth-child(n+6){grid-column:span 2}\n.gfw-cards2 li:nth-child(n+6) .ph{aspect-ratio:21/9}\n",
+  "new": ""
+ }
+]
