@@ -74,8 +74,9 @@ def finish_options(s):
     """(id, label, note, rate) for the calculator; turf for padel, painted patterns + acrylic for the others."""
     if s["material"].startswith("Sztuczna trawa"):
         return [(f"turf-{i}", f"Sztuczna trawa {TIER[i]}", "trawa syntetyczna, montaż na betonie, zasyp, linie", v["netPerM2"]) for i, v in enumerate(FIN["turf"]["variants"])]
-    out = [("pattern", "Wzór Gamefields", "malowanie 4–6 kolorów, plan malowania dla wykonawcy", PAINT["pattern"]["netPerM2"]),
-           ("pattern-advanced", "Wzór zaawansowany", "7 i więcej kolorów, murale, gradienty", PAINT["pattern-advanced"]["netPerM2"])]
+    # Painted patterns: individual quote (owner's change on the live pages, 28.11.2026)
+    out = [("pattern", "Wzór Gamefields", "malowanie 4–6 kolorów, plan malowania dla wykonawcy", None),
+           ("pattern-advanced", "Wzór zaawansowany", "7 i więcej kolorów, murale, gradienty", None)]
     out += [(f"acrylic-{i}", f"Akryl {TIER[i]} (jednolity kolor)", v.get("description", "nawierzchnia akrylowa Hard Court"), v["netPerM2"]) for i, v in enumerate(FIN["acrylic"]["variants"])]
     return out
 
@@ -193,13 +194,13 @@ function calc(){
  var own=val('size')==='own',L=D.L,W=D.W;
  f.querySelector('[data-own]').hidden=!own;
  if(own){var a=parseFloat(String(f.querySelector('[name=ol]').value).replace(',','.')),b=parseFloat(String(f.querySelector('[name=ow]').value).replace(',','.'));if(a>0){if(b>0){L=Math.max(a,b);W=Math.min(a,b)}}}
- var area=Math.round(L*W*1.1*10)/10,base=val('base')==='yes'?up(area*D.rate):0,opt=D.opts[val('finish')],fin=up(area*opt.r),sum=base+fin;
- out.querySelector('[data-sum]').textContent=zl(sum);
- out.querySelector('[data-gross]').textContent='brutto '+zl(Math.round(sum*1.23))+' · '+m(area)+' m² z zapasem 10%';
+ var area=Math.round(L*W*1.1*10)/10,base=val('base')==='yes'?up(area*D.rate):0,opt=D.opts[val('finish')],ind=opt.r?false:true,fin=ind?0:up(area*opt.r),sum=base+fin;
+ out.querySelector('[data-sum]').textContent=ind?(base?zl(base)+' + wzór':'Wycena indywidualna'):zl(sum);
+ out.querySelector('[data-gross]').textContent=(ind?'wzór malowany wyceniam indywidualnie':'brutto '+zl(Math.round(sum*1.23)))+' · '+m(area)+' m² z zapasem 10%';
  out.querySelector('[data-b]').textContent=base?zl(base):'—';
- out.querySelector('[data-f]').textContent=zl(fin);out.querySelector('[data-fl]').textContent=opt.n;
+ out.querySelector('[data-f]').textContent=ind?'wycena indywidualna':zl(fin);out.querySelector('[data-fl]').textContent=opt.n;
  var warn=out.querySelector('[data-warn]'),small=L+0.001<D.fl?true:(W+0.001<D.fw);warn.hidden=!small;
- var txt=D.name+': '+m(L)+' × '+m(W)+' m, '+opt.n+(base?', z płytą betonową':', na istniejącym podłożu')+', wycena od '+zl(sum)+' netto (strona '+D.slug+')';
+ var txt=D.name+': '+m(L)+' × '+m(W)+' m, '+opt.n+(base?', z płytą betonową':', na istniejącym podłożu')+(ind?', wzór do wyceny indywidualnej'+(base?', płyta od '+zl(base)+' netto':''):', wycena od '+zl(sum)+' netto')+' (strona '+D.slug+')';
  out.querySelector('[data-send]').href='/kontakt/?produkt='+encodeURIComponent(txt);
 }
 f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
@@ -221,8 +222,7 @@ def page(sid):
     area = round(s["length"] * s["width"] * 1.1, 1)
     opts = finish_options(s)
     base = up100(area * RATE)
-    from_price = base + min(up100(area * o[3]) for o in opts)
-    painted = None if turf else base + up100(area * PAINT["pattern"]["netPerM2"])
+    from_price = base + min(up100(area * o[3]) for o in opts if o[3])
     plain = base + up100(area * (FIN["turf"] if turf else FIN["acrylic"])["variants"][0]["netPerM2"])
     hero_img = IMG + looks[0]["file"]
     card = "#E9EFE6" if turf else "#F2E7D6"
@@ -234,7 +234,8 @@ def page(sid):
 
     radio = lambda name, val, label, note, checked: (f'<label><input type="radio" name="{name}" value="{val}"{" checked" if checked else ""}>'
                                                      f'<span>{label}<small>{note}</small></span></label>')
-    fin_radios = "".join(radio("finish", o[0], f"{o[1]} · {o[3]} zł/m²", html.escape(o[2]), i == 0) for i, o in enumerate(opts))
+    first_priced = next(o[0] for o in opts if o[3])
+    fin_radios = "".join(radio("finish", o[0], f"{o[1]} · " + (f"{o[3]} zł/m²" if o[3] else "wycena indywidualna"), html.escape(o[2]), o[0] == first_priced) for o in opts)
     data = {"name": h1, "slug": "/" + slug + "/", "L": s["length"], "W": s["width"], "fl": s["fieldLength"], "fw": s["fieldWidth"], "rate": RATE,
             "opts": {o[0]: {"n": o[1], "r": o[3]} for o in opts}}
     calc = f"""<div class="gfb-calc">
@@ -264,14 +265,14 @@ def page(sid):
              ("Wycena i dokumenty", "Oferta z kartami technicznymi; dla gmin i szkół materiały do wniosku."),
              ("Realizacja i odbiór", "Płyta, nawierzchnia, linie, odbiór i 12 miesięcy gwarancji.")]
     faq = [
-        (f"Ile kosztuje nawierzchnia pod {pod}?", f"Od {zl(from_price)} netto za {num(area)} m² (nawierzchnia {num(s['length'])} × {num(s['width'])} m z zapasem 10%), razem z płytą betonową z podbudową. "
-         + (f"Ze wzorem Gamefields od {zl(painted)} netto, w jednolitym akrylu od {zl(plain)} netto." if painted else f"Sztuczna trawa od {zl(plain)} netto.") + " Montaż, transport i przygotowanie terenu potwierdzam po zdjęciach placu."),
+        (f"Ile kosztuje nawierzchnia pod {pod}?", f"{'Jednolity akryl od' if not turf else 'Od'} {zl(from_price)} netto za {num(area)} m² (nawierzchnia {num(s['length'])} × {num(s['width'])} m z zapasem 10%), razem z płytą betonową z podbudową. "
+         + ("Koszt malowanego wzoru ustalamy indywidualnie; jednolity akryl to inna technologia i inny zakres prac." if not turf else f"Sztuczna trawa od {zl(plain)} netto.") + " Montaż, transport i przygotowanie terenu potwierdzam po zdjęciach placu."),
         ("Jakie wymiary przyjmujecie?", s["dimensionNote"].split(". Model")[0].rstrip(".") + "."),
         ("Czy da się zrobić to na starym betonie albo asfalcie?", "Tak, jeśli podłoże jest stabilne. Naprawiam rysy i ubytki, a wykończenie kładę na istniejącym placu, bez nowej płyty. Zakres napraw wyceniam po oględzinach."),
         ("Czy dostarczacie wyposażenie?", "Nie. Robię podłoże: płytę, nawierzchnię albo malowany wzór i linie. Kosze, siatki, stoły czy obudowy dobiera i montuje dostawca wyposażenia; zostawiam pod nie przygotowane miejsce w projekcie."),
         ("Czy na jednym placu można mieć kilka gier?", "Tak. Linie kilku dyscyplin w różnych kolorach na jednej płycie to częsty układ dla szkół i osiedli. Kolory dobieram tak, żeby każda gra była czytelna."),
         ("Ile kosztuje wzór zamiast jednolitego koloru?" if not turf else "Czy na trawie można zrobić wzór?",
-         (f"Malowany wzór Gamefields (4–6 kolorów) to {PAINT['pattern']['netPerM2']} zł/m² netto, zaawansowany (7+ kolorów) {PAINT['pattern-advanced']['netPerM2']} zł/m²; akryl jednolity od {FIN['acrylic']['variants'][0]['netPerM2']} zł/m². Do wzoru dostajesz plan malowania dla wykonawcy." if not turf
+         ("Wzór malowany wyceniamy indywidualnie, po wyborze wzoru i zdjęciach placu. Akryl jednolity to odrębny rodzaj nawierzchni. Do wzoru dostajesz plan malowania dla wykonawcy." if not turf
           else "Kort do padla robię na sztucznej trawie: kolor trawy do wyboru, bez malowanego wzoru. Wzory Gamefields są dostępne na nawierzchniach malowanych i akrylowych.")),
     ]
     others = "".join(
@@ -293,7 +294,7 @@ def page(sid):
 <div class="w"><dl class="gfb-nums">
   <div><dt>Pole gry</dt><dd>{num(s['fieldLength'])} × {num(s['fieldWidth'])} m<small>wymiar dyscypliny</small></dd></div>
   <div><dt>Nawierzchnia</dt><dd>{num(s['length'])} × {num(s['width'])} m<small>z wybiegami</small></dd></div>
-  <div><dt>{"Ze wzorem od" if painted else "Z trawą od"}</dt><dd>{zl(painted or plain)}<small>netto, z płytą betonową</small></dd></div>
+  <div><dt>{"Wzór · malowanie" if not turf else "Z trawą od"}</dt><dd>{"Wycena indywidualna" if not turf else zl(plain)}<small>{"akryl jednolity od " + zl(plain) + " netto" if not turf else "netto, z płytą betonową"}</small></dd></div>
   <div><dt>Gwarancja</dt><dd>12 mies.<small>i opieka po odbiorze</small></dd></div>
 </dl></div></section>
 

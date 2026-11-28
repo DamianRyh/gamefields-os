@@ -122,7 +122,8 @@ def card_html(c):
     data = html.escape(json.dumps([{k: v for k, v in lk.items() if k != "sw"} for lk in c["looks"]], ensure_ascii=False))
     picks = "".join(f'<button type="button" data-look="{k}" aria-pressed="{str(k == 0).lower()}" aria-label="Wygląd: {html.escape(lk["name"])}">{swatch(lk)}</button>'
                     for k, lk in enumerate(c["looks"]))
-    price = (f'<p class="gsp-pr"><span>Ze wzorem od</span><b>{zl(c["painted"])}</b><small>jednolity kolor od {zl(c["plain"])} · netto</small></p>' if c["painted"]
+    # painted pattern: individual quote (owner's change on the live page, 28.11.2026)
+    price = (f'<p class="gsp-pr"><span>Wzór · malowanie</span><b>Wycena indywidualna</b><small>jednolity kolor · akryl od {zl(c["plain"])} · netto</small></p>' if c["painted"]
              else f'<p class="gsp-pr"><span>Nawierzchnia od</span><b>{zl(c["plain"])}</b><small>sztuczna trawa · netto</small></p>')
     return (f'<article class="gsp-card" data-name="{html.escape(c["name"])}" data-looks="{data}" style="--bg:{l0["bg"]};--ink:{l0["ink"]}">'
             f'<div class="gsp-top"><p class="gsp-n">{c["i"]:02d} / {len(cards):02d}</p><h3><a href="/{PAGE[c["id"]]}/">{html.escape(c["name"])}</a></h3>'
@@ -195,7 +196,7 @@ body = f"""<section id="sporty" class="gsp" aria-labelledby="gfs-sporty">
 <div class="gsp-track" data-gsp-track>{"".join(card_html(c) for c in cards)}</div>
 <div class="gsp-in">
   <div class="gsp-nav"><div class="gsp-dots" data-gsp-dots></div><div class="gsp-arrows"><button type="button" data-gsp-prev aria-label="Poprzednia dyscyplina">←</button><button type="button" data-gsp-next aria-label="Następna dyscyplina">→</button></div></div>
-  <p class="gsp-scope">Zakres: płyta betonowa z podbudową, nawierzchnia albo malowany wzór i linie; wyposażenia nie dostarczamy. Ceny orientacyjne „od”, netto, liczone jak w Studio 3D (metraż +10%). Ponad 1000 wzorów w <a href="#wzory">kolekcji</a>, areny do panny i 3 na 3 <a href="#boiska">niżej</a>.</p>
+  <p class="gsp-scope">Cena jednolitego koloru obejmuje nawierzchnię akrylową, a wzór dotyczy malowania na podłożu. To różne technologie i zakresy prac; koszt wzoru ustalamy indywidualnie. Zakres: płyta betonowa z podbudową, nawierzchnia albo malowany wzór i linie; wyposażenia nie dostarczamy. Ceny orientacyjne „od”, netto, liczone jak w Studio 3D (metraż +10%). Ponad 1000 wzorów w <a href="#wzory">kolekcji</a>, areny do panny i 3 na 3 <a href="#boiska">niżej</a>.</p>
 </div>
 </section>"""
 

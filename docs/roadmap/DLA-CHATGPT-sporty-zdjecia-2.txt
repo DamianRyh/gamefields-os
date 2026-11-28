@@ -1,0 +1,60 @@
+Polecenie dla ChatGPT: nowe zdjęcia nawierzchni (całe narożniki) + aktualizacja 9 stron i galerii, 28.11.2026
+
+Powód: na starych zdjęciach płyty ucinały się w rogach. Nowe zdjęcia mają nowe nazwy (gf-sport2-…), więc nie trzeba niczego
+podmieniać w bibliotece mediów: wgrywasz nowe pliki, a strony i galeria wskazują na nie. Stare pliki gf-sport-… mogą zostać.
+Ceny wzorów: zostaje „wycena indywidualna” (tak jak zmieniono na stronie); kalkulator też ją teraz pokazuje zamiast kwoty.
+Motywu NIE ruszaj.
+
+KROK A. Wgraj 27 zdjęć do biblioteki mediów, NAZWY BEZ ZMIAN, do folderu listopada 2026
+(adres https://www.gamefields.eu/wp-content/uploads/2026/11/<nazwa>). Jeśli WordPress zmieni nazwę albo folder: zatrzymaj się i daj znać.
+Pliki (albo ZIP od właściciela):
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-basketball-3x3-1.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-basketball-3x3-2.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-basketball-3x3-3.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-basketball-full-1.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-basketball-full-2.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-basketball-full-3.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-futsal-1.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-futsal-2.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-futsal-3.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-padel-1.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-padel-2.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-padel-3.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-pickleball-1.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-pickleball-2.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-pickleball-3.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-street-football-3x3-1.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-street-football-3x3-2.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-street-football-3x3-3.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-tennis-1.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-tennis-2.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-tennis-3.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-teqball-1.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-teqball-2.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-teqball-3.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-volleyball-1.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-volleyball-2.webp
+- https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/renders/gf-sport2-volleyball-3.webp
+Sprawdź w przeglądarce np. https://www.gamefields.eu/wp-content/uploads/2026/11/gf-sport2-tennis-1.webp
+
+KROK B. Podmień CAŁĄ treść 9 stron (blok Własny HTML z pliku; tytuły, adresy i SEO bez zmian):
+- /boisko-do-futsalu/: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/sporty-2026-11/boisko-do-futsalu.html  (SHA-256: 0094bc04740d8150)
+- /boisko-do-koszykowki-3x3/: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/sporty-2026-11/boisko-do-koszykowki-3x3.html  (SHA-256: 507ad4fdf6660bd2)
+- /boisko-do-koszykowki/: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/sporty-2026-11/boisko-do-koszykowki.html  (SHA-256: d478e72dc89caf03)
+- /boisko-do-pickleballa/: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/sporty-2026-11/boisko-do-pickleballa.html  (SHA-256: 82634a7ecbe474b7)
+- /boisko-do-pilki-3x3/: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/sporty-2026-11/boisko-do-pilki-3x3.html  (SHA-256: 839f0bd1297dba6d)
+- /boisko-do-siatkowki/: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/sporty-2026-11/boisko-do-siatkowki.html  (SHA-256: 32d4451bc94a05e2)
+- /boisko-do-teqballa/: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/sporty-2026-11/boisko-do-teqballa.html  (SHA-256: 5f8e8718804faf94)
+- /kort-do-padla/: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/sporty-2026-11/kort-do-padla.html  (SHA-256: f8664664ef3dc811)
+- /kort-tenisowy/: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/sporty-2026-11/kort-tenisowy.html  (SHA-256: 4e4e53f6a8cad3b0)
+
+KROK C. Strona główna (ID 3462): podmień CAŁY blok z <!-- gf-blok: sporty --> na:
+  https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/homepage/sporty-2026-11/bloki/sporty.html  (SHA-256: ea038eb06d6bce5d)
+W plikach jest tekst „__GFAND__”: NIE zamieniaj go, wklej pliki dokładnie tak, jak są. Przed każdą podmianą kopia obecnej treści.
+
+Sprawdzenie (komputer i telefon):
+- wszystkie zdjęcia boisk (galeria na stronie głównej, 9 stron: hero, „Wygląd”, „Inne gry”) mają całe narożniki i cień, nic nie jest ucięte;
+- w liczbach i galerii: „Wzór · malowanie: Wycena indywidualna”, obok cena jednolitego akrylu;
+- kalkulator: domyślnie zaznaczony Akryl Standard z kwotą; po wyborze „Wzór Gamefields” zamiast kwoty wzoru jest „wycena indywidualna”
+  (np. „… zł + wzór” przy płycie), a „Wyślij zapytanie z tą wyceną” przekazuje to do formularza;
+- brak przewijania w bok, konsola bez błędów. Po akceptacji właściciela opublikuj i wyczyść cache (LiteSpeed, Cloudflare). Niczego nie usuwaj.
