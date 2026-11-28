@@ -20,6 +20,18 @@
 				<a href="<?php echo esc_url( home_url( '/wzory-na-boisko/' ) ); ?>">Wzory na boisko</a>
 				<a href="<?php echo esc_url( home_url( '/projektowanie-boisk/' ) ); ?>">Projektowanie</a>
 			</nav>
+			<nav class="gft-foot-col gft-foot-sports" aria-label="Nawierzchnie pod sporty">
+				<p class="gft-kicker">Sporty</p>
+				<a href="<?php echo esc_url( home_url( '/boisko-do-koszykowki-3x3/' ) ); ?>">Koszykówka 3×3</a>
+				<a href="<?php echo esc_url( home_url( '/boisko-do-koszykowki/' ) ); ?>">Koszykówka</a>
+				<a href="<?php echo esc_url( home_url( '/kort-do-padla/' ) ); ?>">Padel</a>
+				<a href="<?php echo esc_url( home_url( '/boisko-do-pickleballa/' ) ); ?>">Pickleball</a>
+				<a href="<?php echo esc_url( home_url( '/boisko-do-teqballa/' ) ); ?>">Teqball</a>
+				<a href="<?php echo esc_url( home_url( '/boisko-do-siatkowki/' ) ); ?>">Siatkówka</a>
+				<a href="<?php echo esc_url( home_url( '/kort-tenisowy/' ) ); ?>">Tenis</a>
+				<a href="<?php echo esc_url( home_url( '/boisko-do-futsalu/' ) ); ?>">Futsal</a>
+				<a href="<?php echo esc_url( home_url( '/boisko-do-pilki-3x3/' ) ); ?>">Piłka 3×3</a>
+			</nav>
 			<nav class="gft-foot-col" aria-label="Dla kogo">
 				<p class="gft-kicker">Dla kogo</p>
 				<a href="<?php echo esc_url( home_url( '/boiska-dla-szkol/' ) ); ?>">Szkoły i gminy</a>
