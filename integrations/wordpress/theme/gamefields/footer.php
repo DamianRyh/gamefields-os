@@ -39,7 +39,7 @@
 			</nav>
 		</div>
 		<div class="gft-foot-bottom">
-			<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Gamefields · studio Damiana Gawrycha · Warszawa</span>
+				<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Gamefields · studio Damiana Gawrycha · Warszawa · cała Polska</span>
 			<a href="mailto:info@gamefields.eu">info@gamefields.eu</a>
 			<a href="<?php echo esc_url( get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/polityka-prywatnosci/' ) ); ?>">Polityka prywatności</a>
 		</div>

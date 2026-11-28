@@ -170,6 +170,16 @@ a:hover{color:var(--gf-violet)}
 .gft-studio-cta .gft-ask-btn{background:transparent!important;color:var(--gf-ink)!important;border:1.5px solid #CDBFC6!important}
 .gft-studio-cta .gft-ask-btn:hover{border-color:var(--gf-violet)!important;color:var(--gf-violet)!important}
 
+/* Product actions stay reachable on small screens when the original buttons are off screen. */
+.gft-mobile-product-actions{display:none}
+@media (max-width:700px){
+ .gft-mobile-product-actions.is-visible{position:fixed;z-index:90;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:#fff;box-shadow:0 -3px 18px rgba(71,19,45,.14)}
+ .gft-mobile-product-actions a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none}
+ .gft-mobile-product-actions .gft-mobile-studio{background:#6336f5;color:#fff}
+ .gft-mobile-product-actions .gft-mobile-photo{background:#fff;color:#47132d;border:1px solid #cdbfc6}
+ body.gft-has-mobile-actions{padding-bottom:70px}
+}
+
 /* ---------- /shop/ showroom (2026-11-16, templates/shop-studio.php) ---------- */
 .gfx{--gfx-r:0px;padding-bottom:clamp(48px,7vw,110px)}
 .gfx-sr{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
