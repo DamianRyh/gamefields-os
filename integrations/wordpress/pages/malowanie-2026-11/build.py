@@ -21,6 +21,7 @@ from urllib.parse import urlencode
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from gfb_common import (BASE, FIN, GFB_CSS, PRICE, SITE, UP, img, jump_html, faq_html, write, zl)  # noqa: E402
+from gfb_sports import SPORTS_CSS, sports_cards  # noqa: E402
 
 URL = SITE + "malowanie-boisk/"
 ENGINE = HERE.parents[2] / "studio" / "surface-pro-2026-11"
@@ -61,7 +62,7 @@ EX = {"plain": "boisko szkolne do odświeżenia", "plain-granulate": "plac, na k
       "pattern": "osiedle, które chce mieć swój znak", "pattern-advanced": "miejsce do zdjęć, grafika jak mural"}
 PRESETS = [("Panna Play · 30,1 m²", 30.1), ("3 na 3 · 15 × 10 m", 150), ("Kosz · 28 × 15 m", 420), ("Wielofunkcyjne · 19 × 32 m", 608)]
 
-CSS = GFB_CSS + """
+CSS = GFB_CSS + SPORTS_CSS + """
 .gfb-kitbig{position:relative;margin:0;background:#E6E0DA;overflow:hidden}
 .gfb-kitbig img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .gfa .gfb-kitbig figcaption{position:absolute;left:10px;bottom:10px;margin:0;padding:6px 10px;background:rgba(28,9,18,.84);color:#fff;font-size:13px}
@@ -242,7 +243,7 @@ function render(){var v=Math.max(0,parseFloat(String(a.value).replace(',','.'))|
 box.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(){a.value=b.getAttribute('data-a');box.querySelectorAll('[data-a]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render()})});
 a.addEventListener('input',function(){box.querySelectorAll('[data-a]').forEach(function(x){x.setAttribute('aria-pressed','false')});render()});render();})();</script>"""
 
-jump = [("zakres", "Zakres"), ("ceny", "Ceny"), ("wzory", "Wzory ze Studia"), ("murale", "Murale"), ("masters", "Masters II"), ("malowalne", "Malowalne"), ("plan", "Plan malowania"), ("grafika", "Grafika"), ("proces", "Etapy"), ("pytania", "Pytania")]
+jump = [("zakres", "Zakres"), ("ceny", "Ceny"), ("wzory", "Wzory ze Studia"), ("murale", "Murale"), ("masters", "Masters II"), ("malowalne", "Malowalne"), ("sporty", "Linie pod sporty"), ("plan", "Plan malowania"), ("grafika", "Grafika"), ("proces", "Etapy"), ("pytania", "Pytania")]
 
 body = f"""
 <section class="gfb-hero"><div class="w top">
@@ -307,6 +308,11 @@ body = f"""
     <li><b>0</b><strong>Gradientów z ekranu</strong><p>Tylko płaskie kształty. Gradient to schodkowe pasy, które da się pomalować.</p></li>
   </ul>
   <ul class="gfb-lines" role="list"><li><i style="background:#fff"></i>Linie białe</li><li><i style="background:#111"></i>czarne</li><li><i style="background:#D8F24A"></i>limonkowe</li><li>Kolor linii dobieram do najlepszego kontrastu</li><li>Piłka · kosz · 3 na 3 · kilka gier naraz</li></ul>
+</div></section>
+
+<section class="gfa-sec" id="sporty"><div class="w">
+  <div class="gfa-head"><div><p class="k">Linie pod sporty</p><h2 class="d">Malujemy pod każdą grę.</h2></div><p>Linie i wzory Gamefields dla dziewięciu dyscyplin, od pickleballa po futsal. Na stronie każdej: plan z wymiarami i wycena malowania.</p></div>
+  {sports_cards()}
 </div></section>
 
 <section class="gfa-sec" id="plan"><div class="w">

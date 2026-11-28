@@ -17,6 +17,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from gfb_common import (BASE, FIN, GFB_CSS, MODELS, SITE, SLAB, SLUG, SURF, UP, img, jump_html, faq_html, rng, variants, write, zl)  # noqa: E402
+from gfb_sports import SPORTS_CSS, sports_cards  # noqa: E402
 
 URL = SITE + "renowacja-boisk/"
 MOD = UP + "2026/11/"
@@ -25,7 +26,7 @@ PAINT_MIN = min(v["netPerM2"] for v in PAINT_V)
 NEW_SURF = [s for s in SURF if s[0] is not None]
 NEW_MIN = min(min(v["r"] for v in variants(s[0])) for s in NEW_SURF)
 
-CSS = GFB_CSS + """
+CSS = GFB_CSS + SPORTS_CSS + """
 .gfb-ba{position:relative;margin:0;overflow:hidden;background:#E6E0DA;aspect-ratio:3/2;user-select:none;touch-action:pan-y}
 .gfb-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .gfb-ba .after{clip-path:inset(0 0 0 var(--p,50%))}
@@ -166,7 +167,7 @@ looks = [("2026/10/Gamefields-Studio-%E2%80%94-Organic-Flow-768x432.webp", "Orga
 looks_html = "".join(f'<li><figure>{img(p, "Wzór nawierzchni " + n + " w Studio Gamefields")}<figcaption><b>{n}</b>{d}</figcaption></figure></li>' for p, n, d in looks)
 
 jump = [("objawy", "Co z boiskiem?"), ("czy-nowe", "Renowacja czy nowe"), ("proces", "Etapy"), ("ceny", "Ceny malowania"), ("nawierzchnie", "Nowa nawierzchnia"),
-        ("kalkulator", "Kalkulator"), ("wyglad", "Nowy wygląd"), ("wycena", "Do wyceny"), ("pytania", "Pytania")]
+        ("kalkulator", "Kalkulator"), ("wyglad", "Nowy wygląd"), ("sporty", "Nowa gra"), ("wycena", "Do wyceny"), ("pytania", "Pytania")]
 
 CALC_JS = """<script type="application/json" id="gfb-ren-data">""" + json.dumps(CALC, ensure_ascii=False, separators=(",", ":")) + """</script>
 <script>(function(){var ba=document.querySelector('.gfb [data-ba]');if(ba){var r=ba.querySelector('input');r.addEventListener('input',function(){ba.style.setProperty('--p',r.value+'%')})}
@@ -277,6 +278,11 @@ body = f"""
   <div class="gfa-head"><div><p class="k">Nowy wygląd</p><h2 class="d">Zobacz nowe boisko, zanim pomalujemy.</h2></div><p>Renowacja to najlepszy moment, żeby zmienić charakter miejsca. Wzór, kolory i linie projektujesz w Studio 3D, a cena liczy się na bieżąco.</p></div>
   <ul class="gfb-looks" role="list">{looks_html}</ul>
   <ul class="gfa-links"><li><a href="/studio/">Zaprojektuj wzór w Studio ↗</a></li><li><a href="/koncepcje/">Koncepcje →</a></li><li><a href="/malowanie-boisk/">Malowanie boisk →</a></li></ul>
+</div></section>
+
+<section class="gfa-sec" id="sporty"><div class="w">
+  <div class="gfa-head"><div><p class="k">Nowa gra</p><h2 class="d">Stary plac, nowy sport.</h2></div><p>Odnowiony beton albo asfalt może dostać linie pod koszykówkę, siatkówkę, pickleballa czy teqballa. Na stronie sportu sprawdzisz, czy zmieści się na Twoim placu.</p></div>
+  {sports_cards()}
 </div></section>
 
 <section class="gfa-band" id="gminy"><div class="w">
