@@ -268,7 +268,7 @@ if(form){form.addEventListener('submit',function(){if(!msg)return;var d=D[cur];v
  var mark='\\n\\n— Z formularza (ścieżka i odpowiedzi) —\\n';var base=msg.value.split(mark)[0];if(lines.length){msg.value=base+mark+lines.join('\\n')}},true);
  form.addEventListener('wpcf7mailsent',function(){root.classList.add('sent');var t=q('[data-thanks]');if(cur==='miejsce'){t.textContent='Dziękuję za zgłoszenie miejsca. Przeczytam je i odpiszę osobiście, także jeśli to dopiero pomysł.'}var th=q('.gfc-thanks');if(th){th.scrollIntoView({behavior:'smooth',block:'center'})}});
  form.addEventListener('wpcf7invalid',function(){var bad=form.querySelector('.wpcf7-not-valid');if(bad){var i=steps.findIndex(function(s){return s.contains(bad)});if(i>-1)go(i,false);bad.focus()}});}
-var p=new URLSearchParams(location.search);if(p.get('produkt')){pick('buduje',false)}else if(p.get('sciezka')){pick(p.get('sciezka'),false)}
+var p=new URLSearchParams(location.search);if(p.get('produkt')){pick('buduje',false);if(msg){var pv=p.get('produkt').slice(0,3500)+'\\n\\n';msg.defaultValue=pv;msg.value=pv}}else if(p.get('sciezka')){pick(p.get('sciezka'),false)}
 })();</script>"""
 
 ld = {"@context": "https://schema.org", "@type": "ContactPage", "name": "Kontakt Gamefields", "url": SITE + "kontakt/", "inLanguage": "pl-PL",
@@ -285,8 +285,13 @@ def page(form):
     return out
 
 
-(HERE / "kontakt.html").write_text(page(SHORTCODE), encoding="utf-8")
-print("kontakt.html", len(page(SHORTCODE)), "bytes")
+# ?produkt=... (shop, quote calculators): Contact Form 7 6.2 resets the form on start, which wipes a message set by
+# script; the inline script sets it as the field's default value, which survives the reset (28.11.2026).
+# The live page also carries the temporary "gf-lead" block (photo drop zone, added 18.11.2026 until theme 1.0.37);
+# it is kept verbatim in gf-lead-tymczasowy.html and appended so that kontakt.html equals the live content.
+LEAD = (HERE / "gf-lead-tymczasowy.html").read_text(encoding="utf-8")
+(HERE / "kontakt.html").write_text(page(SHORTCODE) + LEAD, encoding="utf-8")
+print("kontakt.html", len(page(SHORTCODE) + LEAD), "bytes")
 live = HERE / "cf7-3758-live.html"
 if live.exists():
     (HERE / "preview.html").write_text('<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kontakt, podgląd</title></head><body style="margin:0;background:#F4F1EE">'
