@@ -1,0 +1,15 @@
+Motyw Gamefields 1.0.40 — kolumna „Sporty” w stopce (28.11.2026)
+
+Repozytorium zsynchronizowane z motywem na żywo 1.0.39 (pliki odczytane z serwera 28.11.2026, wcześniej różniły się
+gft.css, gft.js, footer.php i functions.php). 1.0.40 zawiera więc wszystko, co jest dziś na serwerze, plus:
+- footer.php: nowa kolumna „Sporty” (między „Oferta” a „Dla kogo”) z 9 stronami: Koszykówka 3×3, Koszykówka, Padel,
+  Pickleball, Teqball, Siatkówka, Tenis, Futsal, Piłka 3×3;
+- gft.css: stopka w 5 kolumnach na komputerze; na telefonie kolumna „Sporty” w dwóch kolumnach;
+- style.css, functions.php (GFT_VERSION): 1.0.40; readme.txt: opis zmian.
+Pasek „Zaprojektuj w Studio / Wyślij zdjęcie placu” na kartach produktów (zmiana z serwera) zostaje bez zmian.
+
+Wgranie (właściciel): Wygląd → Motywy → Dodaj nowy → Wyślij motyw na serwer → plik motyw-gamefields-1.0.40.zip
+→ „Zastąp obecny wgranym”. Potem LiteSpeed Cache → Wyczyść wszystko.
+Sprawdzenie: w stopce każdej strony jest kolumna „Sporty” z 9 linkami (każdy otwiera stronę sportu), na karcie
+produktu na telefonie po przewinięciu dalej pojawia się pasek „Zaprojektuj w Studio”, wersja motywu 1.0.40.
+Po wgraniu Claude sprawdzi stopkę i linki na żywo.

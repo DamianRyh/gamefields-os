@@ -38,6 +38,40 @@
   }
 })();
 
+/* Reuse the product's own Studio URL; show this bar only when its original actions are offscreen. */
+(function () {
+  'use strict';
+  var actions = document.querySelector('.gft-studio-cta');
+  var studio = actions && actions.querySelector('a.gft-studio-btn');
+  if (!actions || !studio || !('IntersectionObserver' in window)) return;
+  var bar = document.createElement('nav');
+  bar.className = 'gft-mobile-product-actions';
+  bar.setAttribute('aria-label', 'Działania dla produktu');
+  bar.setAttribute('aria-hidden', 'true');
+  var open = document.createElement('a');
+  open.className = 'gft-mobile-studio';
+  open.href = studio.href;
+  open.textContent = 'Zaprojektuj w Studio';
+  var photo = document.createElement('a');
+  photo.className = 'gft-mobile-photo';
+  photo.href = '/#zdjecie';
+  photo.textContent = 'Wyślij zdjęcie placu';
+  bar.append(open, photo);
+  document.body.appendChild(bar);
+  var mq = window.matchMedia('(max-width: 700px)');
+  function update() {
+    var show = mq.matches && actions.getBoundingClientRect().top >= window.innerHeight;
+    if (mq.matches && actions.getBoundingClientRect().bottom < 0) show = true;
+    bar.classList.toggle('is-visible', show);
+    bar.setAttribute('aria-hidden', String(!show));
+    document.body.classList.toggle('gft-has-mobile-actions', show);
+  }
+  var observer = new IntersectionObserver(update, {threshold: 0});
+  observer.observe(actions);
+  window.addEventListener('resize', update, {passive: true});
+  update();
+})();
+
 /* Contact page: a product or order passed in the link (?produkt=...) lands in the message field. */
 (function () {
   'use strict';
