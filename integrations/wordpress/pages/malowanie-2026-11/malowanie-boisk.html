@@ -234,6 +234,20 @@
 }
 @media (max-width:560px){.gfb-paths,.gfb-reals,.gfb-docs,.gfb-steps{grid-template-columns:minmax(0,1fr)}.gfb-surf{gap:8px}.gfb-surf .tx{padding:10px 12px 12px}.gfb-surf b{font-size:15px}.gfb-surf .nt{font-size:12px}.gfb-surf .r{font-size:13px}.gfb-mosaic{grid-auto-rows:64px}.gfb-steps li.ph{display:none}}
 
+.gfsp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gfsp li{margin:0}
+.gfsp a{display:grid;grid-template-rows:auto 1fr;height:100%;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .2s ease}
+.gfsp a:hover{border-color:var(--violet)}
+.gfsp figure{margin:0;background:#EFEAE5;aspect-ratio:16/10;overflow:hidden}
+.gfsp img{display:block;width:100%;height:100%;object-fit:cover}
+.gfsp .gfsp-t{display:grid;gap:4px;align-content:start;padding:16px 18px 18px}
+.gfsp .gfsp-t b{font-size:19px;letter-spacing:-.02em;line-height:1.15}
+.gfsp .gfsp-t span{color:var(--muted);font-size:14px;line-height:1.4}
+.gfsp .gfsp-t i{font-style:normal;font-weight:800;font-size:14px;color:var(--violet);margin-top:6px}
+@media (max-width:900px){.gfsp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.gfsp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0;padding:0 0 6px}
+ .gfsp li{flex:0 0 78%;scroll-snap-align:start}}
+
 .gfb-kitbig{position:relative;margin:0;background:#E6E0DA;overflow:hidden}
 .gfb-kitbig img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .gfa .gfb-kitbig figcaption{position:absolute;left:10px;bottom:10px;margin:0;padding:6px 10px;background:rgba(28,9,18,.84);color:#fff;font-size:13px}
@@ -353,7 +367,7 @@
   </dl>
 </div></section>
 
-<nav class="gfb-jump" aria-label="Na tej stronie"><div class="w"><ul role="list"><li><a href="#zakres">Zakres</a></li><li><a href="#ceny">Ceny</a></li><li><a href="#wzory">Wzory ze Studia</a></li><li><a href="#murale">Murale</a></li><li><a href="#masters">Masters II</a></li><li><a href="#malowalne">Malowalne</a></li><li><a href="#plan">Plan malowania</a></li><li><a href="#grafika">Grafika</a></li><li><a href="#proces">Etapy</a></li><li><a href="#pytania">Pytania</a></li></ul></div></nav>
+<nav class="gfb-jump" aria-label="Na tej stronie"><div class="w"><ul role="list"><li><a href="#zakres">Zakres</a></li><li><a href="#ceny">Ceny</a></li><li><a href="#wzory">Wzory ze Studia</a></li><li><a href="#murale">Murale</a></li><li><a href="#masters">Masters II</a></li><li><a href="#malowalne">Malowalne</a></li><li><a href="#sporty">Linie pod sporty</a></li><li><a href="#plan">Plan malowania</a></li><li><a href="#grafika">Grafika</a></li><li><a href="#proces">Etapy</a></li><li><a href="#pytania">Pytania</a></li></ul></div></nav>
 
 <section class="gfa-sec" id="zakres"><div class="w">
   <div class="gfa-head"><div><p class="k">Zakres</p><h2 class="d">Trzy poziomy zmiany.</h2></div><p>Od czytelnych linii po boisko, które staje się znakiem miejsca. Jeśli podłoże wymaga naprawy, zacznij od <a href="/renowacja-boisk/">renowacji</a>.</p></div>
@@ -396,6 +410,11 @@
     <li><b>0</b><strong>Gradientów z ekranu</strong><p>Tylko płaskie kształty. Gradient to schodkowe pasy, które da się pomalować.</p></li>
   </ul>
   <ul class="gfb-lines" role="list"><li><i style="background:#fff"></i>Linie białe</li><li><i style="background:#111"></i>czarne</li><li><i style="background:#D8F24A"></i>limonkowe</li><li>Kolor linii dobieram do najlepszego kontrastu</li><li>Piłka · kosz · 3 na 3 · kilka gier naraz</li></ul>
+</div></section>
+
+<section class="gfa-sec" id="sporty"><div class="w">
+  <div class="gfa-head"><div><p class="k">Linie pod sporty</p><h2 class="d">Malujemy pod każdą grę.</h2></div><p>Linie i wzory Gamefields dla dziewięciu dyscyplin, od pickleballa po futsal. Na stronie każdej: plan z wymiarami i wycena malowania.</p></div>
+  <ul class="gfsp" role="list"><li><a href="/boisko-do-koszykowki-3x3/"><figure><img src="https://www.gamefields.eu/wp-content/uploads/2026/11/gf-sport2-basketball-3x3-1-768x480.webp" alt="Boisko do koszykówki 3×3: Pasiak" width="768" height="480" loading="lazy" decoding="async"></figure><span class="gfsp-t"><b>Boisko do koszykówki 3×3</b><span>18 × 14 m · akryl albo wzór Gamefields</span><span>Osiedla, szkoły, parki</span><i>Wycena i plan →</i></span></a></li><li><a href="/kort-do-padla/"><figure><img src="https://www.gamefields.eu/wp-content/uploads/2026/11/gf-sport2-padel-1-768x480.webp" alt="Kort do padla: Trawa niebieska" width="768" height="480" loading="lazy" decoding="async"></figure><span class="gfsp-t"><b>Kort do padla</b><span>20 × 10 m · sztuczna trawa</span><span>Kluby, hotele, osiedla</span><i>Wycena i plan →</i></span></a></li><li><a href="/boisko-do-pickleballa/"><figure><img src="https://www.gamefields.eu/wp-content/uploads/2026/11/gf-sport2-pickleball-1-768x480.webp" alt="Boisko do pickleballa: Neo-Plastic" width="768" height="480" loading="lazy" decoding="async"></figure><span class="gfsp-t"><b>Boisko do pickleballa</b><span>18,29 × 9,14 m · akryl albo wzór Gamefields</span><span>Osiedla, seniorzy, kluby</span><i>Wycena i plan →</i></span></a></li><li><a href="/boisko-do-teqballa/"><figure><img src="https://www.gamefields.eu/wp-content/uploads/2026/11/gf-sport2-teqball-1-768x480.webp" alt="Boisko do teqballa: Promenade" width="768" height="480" loading="lazy" decoding="async"></figure><span class="gfsp-t"><b>Boisko do teqballa</b><span>16 × 12 m · akryl albo wzór Gamefields</span><span>Parki, kluby, eventy</span><i>Wycena i plan →</i></span></a></li><li><a href="/boisko-do-siatkowki/"><figure><img src="https://www.gamefields.eu/wp-content/uploads/2026/11/gf-sport2-volleyball-1-768x480.webp" alt="Boisko do siatkówki: Pejzaż" width="768" height="480" loading="lazy" decoding="async"></figure><span class="gfsp-t"><b>Boisko do siatkówki</b><span>24 × 15 m · akryl albo wzór Gamefields</span><span>Szkoły, parki, plaże miejskie</span><i>Wycena i plan →</i></span></a></li><li><a href="/kort-tenisowy/"><figure><img src="https://www.gamefields.eu/wp-content/uploads/2026/11/gf-sport2-tennis-1-768x480.webp" alt="Kort tenisowy: Flora" width="768" height="480" loading="lazy" decoding="async"></figure><span class="gfsp-t"><b>Kort tenisowy</b><span>36,57 × 18,29 m · akryl albo wzór Gamefields</span><span>Kluby, szkoły, gminy</span><i>Wycena i plan →</i></span></a></li><li><a href="/boisko-do-koszykowki/"><figure><img src="https://www.gamefields.eu/wp-content/uploads/2026/11/gf-sport2-basketball-full-1-768x480.webp" alt="Boisko do koszykówki: Munich Chevrons" width="768" height="480" loading="lazy" decoding="async"></figure><span class="gfsp-t"><b>Boisko do koszykówki</b><span>32 × 19 m · akryl albo wzór Gamefields</span><span>Szkoły, gminy, kluby</span><i>Wycena i plan →</i></span></a></li><li><a href="/boisko-do-futsalu/"><figure><img src="https://www.gamefields.eu/wp-content/uploads/2026/11/gf-sport2-futsal-1-768x480.webp" alt="Boisko do futsalu: Strefy gry" width="768" height="480" loading="lazy" decoding="async"></figure><span class="gfsp-t"><b>Boisko do futsalu</b><span>44 × 24 m · akryl albo wzór Gamefields</span><span>Szkoły, gminy, Orliki</span><i>Wycena i plan →</i></span></a></li><li><a href="/boisko-do-pilki-3x3/"><figure><img src="https://www.gamefields.eu/wp-content/uploads/2026/11/gf-sport2-street-football-3x3-1-768x480.webp" alt="Boisko do piłki 3×3: Ndebele" width="768" height="480" loading="lazy" decoding="async"></figure><span class="gfsp-t"><b>Boisko do piłki 3×3</b><span>15 × 10 m · akryl albo wzór Gamefields</span><span>Osiedla, eventy, marki</span><i>Wycena i plan →</i></span></a></li></ul>
 </div></section>
 
 <section class="gfa-sec" id="plan"><div class="w">

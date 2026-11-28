@@ -17,6 +17,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from gfb_common import (BASE, FIN, GFB_CSS, MODELS, SITE, SLAB, UP, cost, img, jump_html, faq_html, variants, write, zl)  # noqa: E402
+from gfb_sports import SPORTS_CSS, sports_cards  # noqa: E402
 
 URL = SITE + "nawierzchnie-sportowe/"
 PLAY_A = SLAB["o1"]["areaM2"]
@@ -65,7 +66,7 @@ def rate_range(key):
     return min(r), max(r)
 
 
-CSS = GFB_CSS + """
+CSS = GFB_CSS + SPORTS_CSS + """
 .gfb-table a.nm{display:inline;min-height:0;padding:0;border:0;border-radius:0;font-size:inherit;color:inherit;text-decoration:underline;text-decoration-color:#CDBFC6;text-underline-offset:3px}
 .gfb-tex{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .gfb-tex a{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#E6E0DA;text-decoration:none}
@@ -206,7 +207,7 @@ FAQ = [
      "Tak. Kolory, strefy, wzory i linie są częścią projektu. W Studio 3D zmieniasz nawierzchnię i wzór na wybranym boisku i od razu widzisz cenę."),
 ]
 
-jump = [("do-czego", "Do czego"), ("porownanie", "Porównanie"), ("koszt", "Koszt dla Ciebie"), ("szczegoly", "Warianty i ceny"), ("normy", "Normy"), ("probki", "Próbki"), ("pytania", "Pytania")]
+jump = [("do-czego", "Do czego"), ("sporty", "Według sportu"), ("porownanie", "Porównanie"), ("koszt", "Koszt dla Ciebie"), ("szczegoly", "Warianty i ceny"), ("normy", "Normy"), ("probki", "Próbki"), ("pytania", "Pytania")]
 
 body = f"""
 <section class="gfb-hero"><div class="w top">
@@ -233,6 +234,11 @@ body = f"""
 <section class="gfa-sec" id="do-czego"><div class="w">
   <div class="gfa-head"><div><p class="k">Do czego</p><h2 class="d">Najpierw gra, potem technologia.</h2></div><p>Wybierz, jak będzie używane boisko. Kliknij nawierzchnię, żeby zobaczyć jej warianty i ceny. <a href="/jak-wybrac-nawierzchnie-sportowa/">Poradnik →</a></p></div>
   <ul class="gfb-uses" role="list">{uses_html}</ul>
+</div></section>
+
+<section class="gfa-sec" id="sporty"><div class="w">
+  <div class="gfa-head"><div><p class="k">Według sportu</p><h2 class="d">Podłoże pod każdą grę.</h2></div><p>Poza panną i street footballem przygotowuję nawierzchnie pod dziewięć dyscyplin. Na stronie każdej: wymiary, plan, trzy wyglądy i wycena w 30 sekund.</p></div>
+  {sports_cards()}
 </div></section>
 
 <section class="gfa-sec" id="porownanie"><div class="w">

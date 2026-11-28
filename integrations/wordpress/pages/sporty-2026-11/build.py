@@ -32,30 +32,7 @@ RATE = BASE["rateNetPerM2"]
 PAINT = {v["id"]: v for v in FIN["variants"]}
 TIER = ["Standard", "Standard+", "Premium"]
 
-# slug, H1, short name, genitive for "pod …", who, card background, intro
-PAGES = {
-    "basketball-3x3": ("boisko-do-koszykowki-3x3", "Boisko do koszykówki 3×3", "Koszykówka 3×3", "koszykówkę 3×3",
-                       ["osiedla", "szkoły", "parki"], "Najpopularniejszy format miejskiej koszykówki: jeden kosz, pół boiska, gra 3 na 3."),
-    "padel": ("kort-do-padla", "Kort do padla", "Padel", "padel",
-              ["kluby", "hotele", "osiedla"], "Pole 20 × 10 m na sztucznej trawie z liniami padla. Szklaną obudowę projektuje się osobno."),
-    "pickleball": ("boisko-do-pickleballa", "Boisko do pickleballa", "Pickleball", "pickleball",
-                   ["osiedla", "seniorzy", "kluby"], "Mały kort, szybka nauka, gra dla każdego wieku. Mieści się tam, gdzie tenis się nie zmieści."),
-    "teqball": ("boisko-do-teqballa", "Boisko do teqballa", "Teqball", "teqball",
-                ["parki", "kluby", "eventy"], "Strefa gry 16 × 12 m wokół stołu: piłka nożna w nowym formacie."),
-    "volleyball": ("boisko-do-siatkowki", "Boisko do siatkówki", "Siatkówka", "siatkówkę",
-                   ["szkoły", "parki", "plaże miejskie"], "Pole 18 × 9 m z wolną strefą 3 m wokół: siatkówka na twardej nawierzchni."),
-    "tennis": ("kort-tenisowy", "Kort tenisowy", "Tenis", "tenis",
-               ["kluby", "szkoły", "gminy"], "Kort deblowy z wybiegami według zalecanego układu, na akrylu albo we wzorze Gamefields."),
-    "basketball-full": ("boisko-do-koszykowki", "Boisko do koszykówki", "Koszykówka", "koszykówkę",
-                        ["szkoły", "gminy", "kluby"], "Pełne boisko 28 × 15 m z liniami do koszykówki i miejscem na wybiegi."),
-    "futsal": ("boisko-do-futsalu", "Boisko do futsalu", "Futsal", "futsal",
-               ["szkoły", "gminy", "Orliki"], "Pole 40 × 20 m: halowa piłka nożna na zewnątrz albo modernizacja istniejącego boiska."),
-    "street-football-3x3": ("boisko-do-pilki-3x3", "Boisko do piłki 3×3", "Piłka 3×3", "piłkę 3×3",
-                            ["osiedla", "eventy", "marki"], "Format Gamefields 15 × 10 m do szybkiej gry 3 na 3. Areny z bandami znajdziesz w osobnej ofercie."),
-}
-DO = {"basketball-3x3": "do koszykówki 3×3", "padel": "do padla", "pickleball": "do pickleballa", "teqball": "do teqballa", "volleyball": "do siatkówki",
-      "tennis": "do tenisa", "basketball-full": "do koszykówki", "futsal": "do futsalu", "street-football-3x3": "do piłki 3×3"}
-ORDER = ["basketball-3x3", "padel", "pickleball", "teqball", "volleyball", "tennis", "basketball-full", "futsal", "street-football-3x3"]
+from gfb_sports import DO, ORDER, PAGES  # noqa: E402  (shared with the "Według sportu" cards on the service pages)
 
 
 def up100(x):
