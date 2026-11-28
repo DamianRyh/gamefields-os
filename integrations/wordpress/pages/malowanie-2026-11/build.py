@@ -352,7 +352,7 @@ body = f"""
     <li><a href="/nawierzchnie-sportowe/"><i>Podłoże</i><b>Nawierzchnie sportowe</b><span>EPDM, akryl, trawa i guma z cenami.</span></a></li>
     <li><a href="/projektowanie-boisk/"><i>Kierunek wizualny</i><b>Projektowanie boisk</b><span>Koncepcja całego miejsca gry.</span></a></li>
   </ul>
-  <ul class="gfb-who" role="list"><li><a href="/aktywacje-sportowe-dla-marek/"><span>Dla</span>marek</a></li><li><a href="/boiska-dla-szkol/"><span>Dla</span>szkół</a></li><li><a href="/dla-miast/"><span>Dla</span>miast</a></li><li><a href="/boiska-do-koszykowki/">Boiska do koszykówki</a></li><li><a href="/koncepcje/">Koncepcje</a></li></ul>
+  <ul class="gfb-who" role="list"><li><a href="/aktywacje-sportowe-dla-marek/"><span>Dla</span>marek</a></li><li><a href="/boiska-dla-szkol/"><span>Dla</span>szkół</a></li><li><a href="/dla-miast/"><span>Dla</span>miast</a></li><li><a href="/boisko-do-koszykowki/">Boisko do koszykówki</a></li><li><a href="/koncepcje/">Koncepcje</a></li></ul>
 </div></section>
 
 <section class="gfa-cta"><div class="w">
