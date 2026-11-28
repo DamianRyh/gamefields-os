@@ -229,7 +229,7 @@ body = f"""
     <li><a href="/projektowanie-boisk/"><i>Koncepcja</i><b>Projektowanie boisk</b><span>Układ, wzór i cena przed budową.</span></a></li>
     <li><a href="/budowa-boisk-sportowych/"><i>Realizacja</i><b>Budowa boisk</b><span>Płyta, nawierzchnia, montaż i odbiór.</span></a></li>
   </ul>
-  <ul class="gfb-who" role="list"><li><a href="/realizacje-gamefields/">Realizacje</a></li><li><a href="/nawierzchnie-sportowe/">Nawierzchnie</a></li><li><a href="/malowanie-boisk/">Malowanie i grafika</a></li><li><a href="/boiska-do-koszykowki/">Koszykówka</a></li><li><a href="/street-workout/">Street workout</a></li></ul>
+  <ul class="gfb-who" role="list"><li><a href="/realizacje-gamefields/">Realizacje</a></li><li><a href="/nawierzchnie-sportowe/">Nawierzchnie</a></li><li><a href="/malowanie-boisk/">Malowanie i grafika</a></li><li><a href="/boisko-do-koszykowki/">Koszykówka</a></li><li><a href="/street-workout/">Street workout</a></li></ul>
 </div></section>
 
 <section class="gfa-cta"><div class="w">
