@@ -1,0 +1,233 @@
+Polecenie dla ChatGPT: 52 strony wzorów nawierzchni (plan malowania, materiały) + strona „Wzory na boisko”, 28.11.2026
+
+Cel: każdy wzór z kolekcji (Wzory polskie 8, Murale 8, Kompozytor 16, Masters 20) ma własną stronę: rysunek na boisku,
+kolory z udziałami, plan malowania krok po kroku (kolejność, m², warstwy, litry, taśma), siatka do wytyczenia co 1 m,
+system i materiały, gdzie pasuje, pytania, inne wzory kolekcji. Strona „Wzory na boisko” prowadzi do nich i dostaje sekcję Masters.
+Motywu NIE ruszaj. Pliki są duże (rysunki SVG w środku) – to celowe; wklejaj je dokładnie tak, jak są.
+
+KROK 1. Utwórz 52 NOWE STRONY jako szkice: Strony → Dodaj nową; tytuł i slug jak niżej; STRONA NADRZĘDNA: „Wzory na boisko” (ID 4954),
+tak aby adres był /wzory-na-boisko/<slug>/; szablon domyślny; treść = jeden blok Własny HTML z pliku; Yoast: tytuł i opis SEO jak niżej.
+Sprawdź SHA-256 każdego pliku (pierwsze 16 znaków).
+
+— Wzory polskie —
+• Wzór Wycinanka   slug: wycinanka   adres: /wzory-na-boisko/wycinanka/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/wycinanka.html  (SHA-256: 133f152c1a362514)
+  SEO tytuł: Wzór na boisko Wycinanka – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Wycinanka (Wzory polskie): 5 kolorów, ok. 123,5 l farby i 117 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Pasiak   slug: pasiak   adres: /wzory-na-boisko/pasiak/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/pasiak.html  (SHA-256: 9aac035cd42be806)
+  SEO tytuł: Wzór na boisko Pasiak – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Pasiak (Wzory polskie): 5 kolorów, ok. 154 l farby i 166 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Ceramika   slug: ceramika   adres: /wzory-na-boisko/ceramika/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/ceramika.html  (SHA-256: c44b11a8772902d7)
+  SEO tytuł: Wzór na boisko Ceramika – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Ceramika (Wzory polskie): 5 kolorów, ok. 111 l farby i 224 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Mozaika   slug: mozaika   adres: /wzory-na-boisko/mozaika/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/mozaika.html  (SHA-256: 39ea64111b476988)
+  SEO tytuł: Wzór na boisko Mozaika – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Mozaika (Wzory polskie): 4 kolorów, ok. 141,5 l farby i 180 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Kilim   slug: kilim   adres: /wzory-na-boisko/kilim/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/kilim.html  (SHA-256: d6678c1cd5754859)
+  SEO tytuł: Wzór na boisko Kilim – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Kilim (Wzory polskie): 5 kolorów, ok. 121 l farby i 127 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Neon   slug: neon   adres: /wzory-na-boisko/neon/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/neon.html  (SHA-256: d551be8ac6a42cc6)
+  SEO tytuł: Wzór na boisko Neon – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Neon (Wzory polskie): 4 kolorów, ok. 139,5 l farby i 151 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Parzenica   slug: parzenica   adres: /wzory-na-boisko/parzenica/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/parzenica.html  (SHA-256: e386182c913fbbe1)
+  SEO tytuł: Wzór na boisko Parzenica – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Parzenica (Wzory polskie): 5 kolorów, ok. 146,5 l farby i 107 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Witraż   slug: witraz   adres: /wzory-na-boisko/witraz/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/witraz.html  (SHA-256: aa0d4b38197a8af6)
+  SEO tytuł: Wzór na boisko Witraż – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Witraż (Wzory polskie): 5 kolorów, ok. 111,5 l farby i 214 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+— Murale —
+• Wzór Wycinanki   slug: wycinanki   adres: /wzory-na-boisko/wycinanki/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/wycinanki.html  (SHA-256: e1e5dcd3db28008d)
+  SEO tytuł: Wzór na boisko Wycinanki – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Wycinanki (Murale): 5 kolorów, ok. 137 l farby i 114 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Pola malarskie   slug: pola-malarskie   adres: /wzory-na-boisko/pola-malarskie/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/pola-malarskie.html  (SHA-256: c948b769f9667f28)
+  SEO tytuł: Wzór na boisko Pola malarskie – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Pola malarskie (Murale): 5 kolorów, ok. 147 l farby i 62 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Tkanina   slug: tkanina   adres: /wzory-na-boisko/tkanina/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/tkanina.html  (SHA-256: 837c28fb1c20ed28)
+  SEO tytuł: Wzór na boisko Tkanina – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Tkanina (Murale): 4 kolorów, ok. 143 l farby i 243 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Pejzaż   slug: pejzaz   adres: /wzory-na-boisko/pejzaz/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/pejzaz.html  (SHA-256: 9410db859eca5c14)
+  SEO tytuł: Wzór na boisko Pejzaż – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Pejzaż (Murale): 5 kolorów, ok. 143,5 l farby i 99 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Flora   slug: flora   adres: /wzory-na-boisko/flora/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/flora.html  (SHA-256: 22099cca600fbdc0)
+  SEO tytuł: Wzór na boisko Flora – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Flora (Murale): 5 kolorów, ok. 126 l farby i 77 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Nasze boisko   slug: nasze-boisko   adres: /wzory-na-boisko/nasze-boisko/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/nasze-boisko.html  (SHA-256: 4a64a93e4ccc71c9)
+  SEO tytuł: Wzór na boisko Nasze boisko – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Nasze boisko (Murale): 3 kolorów, ok. 99,5 l farby i 164 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Rama   slug: rama   adres: /wzory-na-boisko/rama/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/rama.html  (SHA-256: 105eb801597eb298)
+  SEO tytuł: Wzór na boisko Rama – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Rama (Murale): 4 kolorów, ok. 141,5 l farby i 145 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Pociągnięcia   slug: pociagniecia   adres: /wzory-na-boisko/pociagniecia/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/pociagniecia.html  (SHA-256: 41377f04abfb8e1a)
+  SEO tytuł: Wzór na boisko Pociągnięcia – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Pociągnięcia (Murale): 5 kolorów, ok. 151,5 l farby i 118 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+— Kompozytor —
+• Wzór Koszone pasy   slug: koszone-pasy   adres: /wzory-na-boisko/koszone-pasy/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/koszone-pasy.html  (SHA-256: 929eeaa649eb1131)
+  SEO tytuł: Wzór na boisko Koszone pasy – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Koszone pasy (Kompozytor): 3 kolorów, ok. 125,5 l farby i 191 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Orbita   slug: orbita   adres: /wzory-na-boisko/orbita/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/orbita.html  (SHA-256: 84d008d21aec0766)
+  SEO tytuł: Wzór na boisko Orbita – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Orbita (Kompozytor): 4 kolorów, ok. 159,5 l farby i 198 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Łuki   slug: luki   adres: /wzory-na-boisko/luki/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/luki.html  (SHA-256: 319e6f6cdf12339c)
+  SEO tytuł: Wzór na boisko Łuki – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Łuki (Kompozytor): 5 kolorów, ok. 144,5 l farby i 171 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Romby   slug: romby   adres: /wzory-na-boisko/romby/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/romby.html  (SHA-256: 73b46c92a6e9c5ae)
+  SEO tytuł: Wzór na boisko Romby – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Romby (Kompozytor): 4 kolorów, ok. 153 l farby i 128 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Krata   slug: krata   adres: /wzory-na-boisko/krata/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/krata.html  (SHA-256: 5d6234190ad47f18)
+  SEO tytuł: Wzór na boisko Krata – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Krata (Kompozytor): 4 kolorów, ok. 143 l farby i 270 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Equalizer   slug: equalizer   adres: /wzory-na-boisko/equalizer/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/equalizer.html  (SHA-256: 51ecee3c740b7603)
+  SEO tytuł: Wzór na boisko Equalizer – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Equalizer (Kompozytor): 5 kolorów, ok. 152,5 l farby i 93 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Rozeta   slug: rozeta   adres: /wzory-na-boisko/rozeta/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/rozeta.html  (SHA-256: 7d78516a5c458f95)
+  SEO tytuł: Wzór na boisko Rozeta – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Rozeta (Kompozytor): 5 kolorów, ok. 141 l farby i 200 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Cięcia   slug: ciecia   adres: /wzory-na-boisko/ciecia/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/ciecia.html  (SHA-256: da581c2acc9fc530)
+  SEO tytuł: Wzór na boisko Cięcia – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Cięcia (Kompozytor): 4 kolorów, ok. 128,5 l farby i 68 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Echo   slug: echo   adres: /wzory-na-boisko/echo/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/echo.html  (SHA-256: d711651215d913ac)
+  SEO tytuł: Wzór na boisko Echo – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Echo (Kompozytor): 4 kolorów, ok. 140,5 l farby i 183 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Strefy gry   slug: strefy-gry   adres: /wzory-na-boisko/strefy-gry/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/strefy-gry.html  (SHA-256: bf7e245926cd93ff)
+  SEO tytuł: Wzór na boisko Strefy gry – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Strefy gry (Kompozytor): 5 kolorów, ok. 162 l farby i 112 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Promienie   slug: promienie   adres: /wzory-na-boisko/promienie/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/promienie.html  (SHA-256: 77aa703c8b32f199)
+  SEO tytuł: Wzór na boisko Promienie – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Promienie (Kompozytor): 4 kolorów, ok. 138,5 l farby i 148 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Szewrony   slug: szewrony   adres: /wzory-na-boisko/szewrony/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/szewrony.html  (SHA-256: 91ebc46a381ed3ab)
+  SEO tytuł: Wzór na boisko Szewrony – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Szewrony (Kompozytor): 4 kolorów, ok. 144,5 l farby i 220 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Tor   slug: tor   adres: /wzory-na-boisko/tor/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/tor.html  (SHA-256: c59f562e26568102)
+  SEO tytuł: Wzór na boisko Tor – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Tor (Kompozytor): 4 kolorów, ok. 158,5 l farby i 139 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Płyty   slug: plyty   adres: /wzory-na-boisko/plyty/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/plyty.html  (SHA-256: 42fadf40cc0a5998)
+  SEO tytuł: Wzór na boisko Płyty – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Płyty (Kompozytor): 4 kolorów, ok. 143 l farby i 92 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Teren   slug: teren   adres: /wzory-na-boisko/teren/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/teren.html  (SHA-256: 09541c142bdd0429)
+  SEO tytuł: Wzór na boisko Teren – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Teren (Kompozytor): 4 kolorów, ok. 132,5 l farby i 159 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Pole pikseli   slug: pole-pikseli   adres: /wzory-na-boisko/pole-pikseli/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/pole-pikseli.html  (SHA-256: fc689870e52e4792)
+  SEO tytuł: Wzór na boisko Pole pikseli – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Pole pikseli (Kompozytor): 4 kolorów, ok. 142,5 l farby i 78 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+— Masters —
+• Wzór Vega Bulge   slug: vega-bulge   adres: /wzory-na-boisko/vega-bulge/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/vega-bulge.html  (SHA-256: 861e242983687c86)
+  SEO tytuł: Wzór na boisko Vega Bulge – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Vega Bulge (Masters): 5 kolorów, ok. 124,5 l farby i 292 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Protractor   slug: protractor   adres: /wzory-na-boisko/protractor/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/protractor.html  (SHA-256: 1f0728d966250349)
+  SEO tytuł: Wzór na boisko Protractor – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Protractor (Masters): 5 kolorów, ok. 136 l farby i 156 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Neo-Plastic   slug: neo-plastic   adres: /wzory-na-boisko/neo-plastic/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/neo-plastic.html  (SHA-256: 9db6c26e0e371b60)
+  SEO tytuł: Wzór na boisko Neo-Plastic – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Neo-Plastic (Masters): 4 kolorów, ok. 130 l farby i 118 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Overprint   slug: overprint   adres: /wzory-na-boisko/overprint/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/overprint.html  (SHA-256: f0f2be5c91a63848)
+  SEO tytuł: Wzór na boisko Overprint – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Overprint (Masters): 4 kolorów, ok. 152,5 l farby i 395 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Ndebele   slug: ndebele   adres: /wzory-na-boisko/ndebele/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/ndebele.html  (SHA-256: 329e63b89ce2e9fd)
+  SEO tytuł: Wzór na boisko Ndebele – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Ndebele (Masters): 5 kolorów, ok. 125,5 l farby i 493 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Munich Chevrons   slug: munich-chevrons   adres: /wzory-na-boisko/munich-chevrons/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/munich-chevrons.html  (SHA-256: c97e7c5dd2ffd175)
+  SEO tytuł: Wzór na boisko Munich Chevrons – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Munich Chevrons (Masters): 5 kolorów, ok. 137,5 l farby i 247 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Promenade   slug: promenade   adres: /wzory-na-boisko/promenade/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/promenade.html  (SHA-256: 6f63188ba2076f22)
+  SEO tytuł: Wzór na boisko Promenade – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Promenade (Masters): 2 kolorów, ok. 122,5 l farby i 149 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Garden Plan   slug: garden-plan   adres: /wzory-na-boisko/garden-plan/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/garden-plan.html  (SHA-256: 85e7f8a77c7ffbf3)
+  SEO tytuł: Wzór na boisko Garden Plan – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Garden Plan (Masters): 5 kolorów, ok. 124,5 l farby i 166 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Swiss Grid   slug: swiss-grid   adres: /wzory-na-boisko/swiss-grid/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/swiss-grid.html  (SHA-256: cb29da03daba8f33)
+  SEO tytuł: Wzór na boisko Swiss Grid – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Swiss Grid (Masters): 4 kolorów, ok. 113,5 l farby i 109 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Homage Squares   slug: homage-squares   adres: /wzory-na-boisko/homage-squares/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/homage-squares.html  (SHA-256: e369ba10ae3cd024)
+  SEO tytuł: Wzór na boisko Homage Squares – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Homage Squares (Masters): 5 kolorów, ok. 154 l farby i 133 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Hard Edge   slug: hard-edge   adres: /wzory-na-boisko/hard-edge/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/hard-edge.html  (SHA-256: f4bc52d0975ffc70)
+  SEO tytuł: Wzór na boisko Hard Edge – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Hard Edge (Masters): 3 kolorów, ok. 108 l farby i 28 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Dazzle Court   slug: dazzle-court   adres: /wzory-na-boisko/dazzle-court/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/dazzle-court.html  (SHA-256: d217cf83116ccb67)
+  SEO tytuł: Wzór na boisko Dazzle Court – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Dazzle Court (Masters): 5 kolorów, ok. 128 l farby i 411 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Simultané   slug: simultane   adres: /wzory-na-boisko/simultane/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/simultane.html  (SHA-256: 54536a3b74394dbf)
+  SEO tytuł: Wzór na boisko Simultané – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Simultané (Masters): 5 kolorów, ok. 131 l farby i 147 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Cut-Outs   slug: cut-outs   adres: /wzory-na-boisko/cut-outs/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/cut-outs.html  (SHA-256: 1d98e422610718c1)
+  SEO tytuł: Wzór na boisko Cut-Outs – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Cut-Outs (Masters): 5 kolorów, ok. 142,5 l farby i 102 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Supergraphic   slug: supergraphic   adres: /wzory-na-boisko/supergraphic/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/supergraphic.html  (SHA-256: 8ba17ce5ec1453a9)
+  SEO tytuł: Wzór na boisko Supergraphic – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Supergraphic (Masters): 5 kolorów, ok. 117,5 l farby i 220 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Truchet Loop   slug: truchet-loop   adres: /wzory-na-boisko/truchet-loop/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/truchet-loop.html  (SHA-256: 9515351356d462ce)
+  SEO tytuł: Wzór na boisko Truchet Loop – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Truchet Loop (Masters): 5 kolorów, ok. 125 l farby i 397 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Nihon Disc   slug: nihon-disc   adres: /wzory-na-boisko/nihon-disc/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/nihon-disc.html  (SHA-256: 07ba5c5738b940bd)
+  SEO tytuł: Wzór na boisko Nihon Disc – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Nihon Disc (Masters): 3 kolorów, ok. 108,5 l farby i 163 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Loop Bands   slug: loop-bands   adres: /wzory-na-boisko/loop-bands/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/loop-bands.html  (SHA-256: 602f3f04f9aa0aab)
+  SEO tytuł: Wzór na boisko Loop Bands – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Loop Bands (Masters): 4 kolorów, ok. 156 l farby i 249 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Kinetic Stripes   slug: kinetic-stripes   adres: /wzory-na-boisko/kinetic-stripes/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/kinetic-stripes.html  (SHA-256: b03858045e43ebae)
+  SEO tytuł: Wzór na boisko Kinetic Stripes – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Kinetic Stripes (Masters): 5 kolorów, ok. 156 l farby i 829 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+• Wzór Housetop Quilt   slug: housetop-quilt   adres: /wzory-na-boisko/housetop-quilt/
+  plik: https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-podstrony-2026-11/housetop-quilt.html  (SHA-256: 17b0eac8719ae857)
+  SEO tytuł: Wzór na boisko Housetop Quilt – plan malowania | Gamefields
+  SEO opis: Wzór nawierzchni Housetop Quilt (Masters): 5 kolorów, ok. 142,5 l farby i 362 m taśmy na boisko 15 × 10 m. Plan malowania krok po kroku i projekt w Studio 3D.
+
+KROK 2. Strona „Wzory na boisko” (ID 4954): podmień CAŁĄ treść na:
+  https://raw.githubusercontent.com/DamianRyh/gamefields-os/main/integrations/wordpress/pages/wzory-2026-11/wzory-na-boisko.html  (SHA-256: 4020e69146f5a599)
+  Zmiany: karty wzorów prowadzą do nowych stron („Plan malowania i szczegóły →”), nowa sekcja Masters (20 wzorów). Reszta bez zmian.
+
+Sprawdzenie (komputer i telefon) przed publikacją:
+- /wzory-na-boisko/wycinanka/: rysunek wzoru, liczby (5 kolorów, 123,5 l, 117 m taśmy, maskowanie niskie), 5 kroków planu z rysunkami,
+  siatka co 1 m, „System i materiały”, pytania, inne wzory polskie; „Otwórz w Studio 3D” otwiera Studio z tym wzorem;
+- /wzory-na-boisko/: każda karta prowadzi na stronę wzoru (żadna nie daje 404), jest sekcja Masters;
+- brak przewijania w bok, konsola bez błędów. Po akceptacji właściciela opublikuj i wyczyść cache (LiteSpeed, Cloudflare). Niczego nie usuwaj.

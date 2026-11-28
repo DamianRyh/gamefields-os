@@ -44,6 +44,16 @@ CSS = GFB_CSS + """
 """
 
 
+import re as _re
+import unicodedata as _ud
+
+
+def page_link(m):
+    """Pattern page (pages/wzory-podstrony-2026-11), same slug rule as that build."""
+    s = _ud.normalize("NFKD", m["name"].replace("ł", "l").replace("Ł", "L")).encode("ascii", "ignore").decode().lower()
+    return "/wzory-na-boisko/" + _re.sub(r"[^a-z0-9]+", "-", s).strip("-") + "/"
+
+
 def studio_link(m):
     return "/studio/?" + urlencode({"arena": "p1", "pattern": m["familyId"], "variant": str(m["variant"]), "palette": m["paletteId"]}).replace("&", "&amp;")
 
@@ -51,8 +61,8 @@ def studio_link(m):
 def cards(items, live=True, tag=""):
     out = []
     for m in items:
-        href = studio_link(m) if live else "/kontakt/?temat=" + urlencode({"w": m["name"]})[2:]
-        go = "Otwórz w Studio ↗" if live else "Zapytaj o ten wzór →"
+        href = page_link(m)  # 28.11.2026: every pattern has its own page (plan malowania, materials, Studio link)
+        go = "Plan malowania i szczegóły →"
         t = f'<span class="tag">{tag}</span>' if tag else ""
         out.append(f'<li><a href="{href}"><span class="ph" aria-hidden="true">{m["svg"]}</span><span class="tx">{t}<b>{html.escape(m["name"])}</b>'
                    f'<span class="d2">{html.escape(m["useCase"])}</span><span class="ms">{m["paints"]} farb · ok. {m["tape"]} m taśmy na 15 × 10 m</span>'
@@ -63,6 +73,10 @@ def cards(items, live=True, tag=""):
 polish_html = cards(PREV["polish"], STUDIO_HAS_POLISH, "" if STUDIO_HAS_POLISH else "Nowość")
 murals_html = cards(PREV["murals"])
 composer_html = cards(PREV["composer"])
+# Masters: from the pattern pages' data (same engine, 15 × 10 m)
+_PL = json.loads((HERE.parent / "wzory-podstrony-2026-11" / "plans.json").read_text(encoding="utf-8"))["items"]
+masters_html = cards([{**it, "svg": '<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">' + it["art"] + it["lines"] + "</svg>",
+                       "paints": it["plan"]["totals"]["paints"], "tape": it["plan"]["totals"]["tape"]} for it in _PL if it["collection"] == "masters"])
 
 FAQ = [
     ("Czy wzór z tej strony da się namalować na moim boisku?",
@@ -77,7 +91,7 @@ FAQ = [
      "Nie. Przejmują sposób zdobienia z rzemiosła: płatki wycinanki, pasy pasiaka, kropki ceramiki z Bolesławca, schodki kilimu. Każdy wzór jest generowany od nowa w skali boiska."),
 ]
 
-jump = [("polskie", "Wzory polskie"), ("murale", "Murale"), ("kompozytor", "Kompozytor"), ("zasady", "Jak sprawdzamy"), ("pytania", "Pytania")]
+jump = [("polskie", "Wzory polskie"), ("murale", "Murale"), ("kompozytor", "Kompozytor"), ("masters", "Masters"), ("zasady", "Jak sprawdzamy"), ("pytania", "Pytania")]
 
 polish_note = ("Kliknij, a Studio otworzy ten wzór na boisku z ceną." if STUDIO_HAS_POLISH else
                "Nowa kolekcja: w Studio 3D pojawi się w najbliższej aktualizacji. Już teraz możesz zapytać o wybrany wzór.")
@@ -117,6 +131,11 @@ body = f"""
 <section class="gfa-sec" id="kompozytor"><div class="w">
   <div class="gfa-head"><div><p class="k">Kompozytor</p><h2 class="d">Geometria gry.</h2></div><p>Wzory zbudowane z samego boiska: koła środkowego, pól bramkowych, bramek i połów. Spokojne, czytelne, łatwe w malowaniu.</p></div>
   <ul class="gfb-wz" role="list">{composer_html}</ul>
+</div></section>
+
+<section class="gfa-sec" id="masters"><div class="w">
+  <div class="gfa-head"><div><p class="k">Masters</p><h2 class="d">W duchu mistrzów.</h2></div><p>Op-art, awangarda i grafika miejska: dwadzieścia kierunków inspirowanych sztuką XX wieku, przełożonych na boisko.</p></div>
+  <ul class="gfb-wz" role="list">{masters_html}</ul>
 </div></section>
 
 <section class="gfa-sec" id="zasady"><div class="w">
