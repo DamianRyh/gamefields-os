@@ -1528,5 +1528,14 @@
   "01 / KONSTRUKCJA": "01 / CONSTRUCTION",
   "02 / NAWIERZCHNIA": "02 / SURFACE",
   "03 / GRAFIKA": "03 / GRAPHICS",
-  "Wymiary zapisujemy w projekcie. Sceneria pokazuje proporcje bazowego boiska 15 × 10 m; zmieniony obrys zobaczysz w planie edycji.": "Dimensions are saved in the project. The scene shows the proportions of the default 15 × 10 m court; the updated outline is visible in the editing plan."
+  "Wymiary zapisujemy w projekcie. Sceneria pokazuje proporcje bazowego boiska 15 × 10 m; zmieniony obrys zobaczysz w planie edycji.": "Dimensions are saved in the project. The scene shows the proportions of the default 15 × 10 m court; the updated outline is visible in the editing plan.",
+  "Przeciągnij element, aby zmienić jego pozycję": "Drag the element to change its position",
+  "Zobacz w 3D": "View in 3D",
+  "Wymiary i pliki modelu": "Dimensions and model files",
+  "Pobierz model GLB": "Download GLB model",
+  "Projekt Blender": "Blender project",
+  "podłoże:": "base:",
+  "Dalej: kolory konstrukcji": "Next: construction colours",
+  "Odzyskiwanie szkicu": "Draft recovery",
+  "Pobierz zachowane dane szkicu": "Download retained draft data"
 }
