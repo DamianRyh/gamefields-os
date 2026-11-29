@@ -4,6 +4,10 @@
  "currency": "PLN",
  "vatRate": 0.23,
  "area": "Powierzchnia konstrukcji z modelu +10% zapasu (zasada właściciela 14.11.2026), cena zaokrąglona w górę do 100 zł",
+ "patternSurcharge": {
+  "source": "Zasada właściciela 29.11.2026: wzór nigdy tańszy niż jeden kolor. Wzór = cena wybranej nawierzchni + dopłata; dopłata z cennika malowania (wzór 150 i wzór zaawansowany 183 wobec jednego koloru z granulatem 100 zł/m²).",
+  "netPerM2": {"pattern": 50, "pattern-advanced": 83}
+ },
  "variants": [
   {
    "id": "plain",

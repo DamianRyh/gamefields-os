@@ -1,0 +1,19 @@
+Studio: dopłata za wzór na akrylu Hard Court (29.11.2026)
+
+Zasada właściciela: wzór nigdy nie jest tańszy niż jeden kolor. Wzór = cena wybranej nawierzchni + dopłata
+z cennika malowania (wzór 150 i wzór zaawansowany 183 wobec jednego koloru z granulatem 100 zł/m²):
++50 zł/m² za wzór, +83 zł/m² za wzór zaawansowany (7+ kolorów, złożony wzór albo gradient).
+
+Zmiana w repozytorium (main po scaleniu PR):
+- integrations/studio/canvas-editor/lib/surface-finish.ts: PATTERN_SURCHARGE_NET_PER_M2 (liczone z PAINT_VARIANTS);
+- integrations/studio/canvas-editor/lib/quote-engine.ts: przy „Akryl Hard Court” ze wzorem nowa pozycja wyceny
+  „Wzór na akrylu · Wzór średni / Wzór zaawansowany” (metraż × dopłata, w górę do 100 zł). Malowanie farbą bez zmian.
+
+Przykład do sprawdzenia: Koszykówka 3×3 (18 × 14 m, 277,2 m² z zapasem), Akryl Hard Court Standard, wzór Pasiak:
+płyta 78 500 + akryl 55 500 + wzór na akrylu 13 900 = 147 900 zł netto (tyle samo co na /boisko-do-koszykowki-3x3/).
+Bez wzoru: 134 000 zł netto.
+
+Publikacja (ChatGPT): opublikuj Studio z najnowszego main na gamefields-studio.ryhfs90.chatgpt.site, potem
+na /studio/ podbij parametr wersji w adresie iframe (?v=59 → ?v=60), żeby przeglądarki pobrały nową wersję.
+Sprawdzenie: w Studio wybierz sport „Koszykówka 3×3”, nawierzchnię Akryl Hard Court i dowolny wzór: w wycenie
+jest pozycja „Wzór na akrylu”, a suma jest wyższa niż dla jednolitego koloru.

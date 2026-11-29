@@ -13,7 +13,7 @@ import {composerMetrics} from './court-art-pro.mjs';
 import {hasSurfaceAssets,surfaceAssetColors} from './plain-surface.ts';
 import {arenaSurfaceQuantities} from './arena-geometry-data.mjs';
 import {MAT_PRODUCT_NET_PER_M2,MAT_PRINT_NET_PER_M2} from './mat-product.ts';
-import {FINISH_AREA_M2,areaLabel,finishArea,netForArea,PAINTED_MATERIAL,NO_FINISH_MATERIAL,PAINT_VARIANTS,autoPaintVariant,paintNet,type PaintVariant,EPDM_MATERIAL,EPDM_VARIANTS,epdmNet,type EpdmVariant,TILES_MATERIAL,TILE_VARIANTS,tilesNet,type TileVariant,TURF_MATERIAL,TURF_VARIANTS,turfNet,type TurfVariant,ACRYLIC_MATERIAL,ACRYLIC_VARIANTS,acrylicNet,type AcrylicVariant,RUBBER_MATERIAL,RUBBER_VARIANTS,rubberNet,type RubberVariant,MAT_MATERIAL,MAT_VARIANTS,matNet,type MatVariant} from './surface-finish.ts';
+import {FINISH_AREA_M2,areaLabel,finishArea,netForArea,PAINTED_MATERIAL,NO_FINISH_MATERIAL,PAINT_VARIANTS,autoPaintVariant,paintNet,type PaintVariant,EPDM_MATERIAL,EPDM_VARIANTS,epdmNet,type EpdmVariant,TILES_MATERIAL,TILE_VARIANTS,tilesNet,type TileVariant,TURF_MATERIAL,TURF_VARIANTS,turfNet,type TurfVariant,ACRYLIC_MATERIAL,ACRYLIC_VARIANTS,acrylicNet,type AcrylicVariant,RUBBER_MATERIAL,RUBBER_VARIANTS,rubberNet,type RubberVariant,MAT_MATERIAL,MAT_VARIANTS,matNet,type MatVariant,PATTERN_SURCHARGE_NET_PER_M2} from './surface-finish.ts';
 import {surfaceLabel} from './surface-materials.ts';
 import {CONCRETE_BASE_LABEL,CONCRETE_BASE_NET,CONCRETE_BASE_RATE_NET_PER_M2,concreteBaseNet} from './concrete-base.ts';
 export {arenaSurfaceQuantities} from './arena-geometry-data.mjs';
@@ -107,6 +107,15 @@ export function calculateProjectQuote(p:QuoteInput,c:RateCard|null,complexity:nu
   }else if(p.surface===ACRYLIC_MATERIAL){
    const variant=p.acrylicVariant||"standard";
    add("acrylic",`Akryl Hard Court · ${ACRYLIC_VARIANTS[variant].label}`,1,"kpl.",netForArea(fa,ACRYLIC_VARIANTS[variant].netPerM2),`Około ${areaLabel(fa)} m² × ${ACRYLIC_VARIANTS[variant].netPerM2} zł/m² netto. ${ACRYLIC_VARIANTS[variant].description}`);
+   // A Gamefields pattern on acrylic: acrylic plus the pattern surcharge, so a pattern never costs less than one colour.
+   const assetsA=hasSurfaceAssets(p);
+   if(assetsA||p.graphicOpacity>0){
+    const ownA=projectPatternColors(p);
+    const colorsA=new Set((assetsA?[p.base,...surfaceAssetColors(p)]:[p.base,p.zone,ownA[0],ownA[2],ownA[3]]).filter((v):v is string=>typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v)).map(v=>v.toLowerCase())).size;
+    const look=autoPaintVariant({graphic:true,colors:colorsA,complexity,gradient:p.gradientEnabled}) as "pattern"|"pattern-advanced";
+    const sur=PATTERN_SURCHARGE_NET_PER_M2[look];
+    add("acrylic-pattern",`Wzór na akrylu · ${PAINT_VARIANTS[look].label}`,1,"kpl.",netForArea(fa,sur),`Około ${areaLabel(fa)} m² × ${sur} zł/m² netto, dopłata do akrylu: ${PAINT_VARIANTS[look].description.split(", na bazie")[0]}.${paintPatternNote(p,fa,ownA,assetsA)}`);
+   }
   }else if(p.surface===RUBBER_MATERIAL){
    const variant=p.rubberVariant||"standard";
    add("rubber",`Płyty gumowe · ${RUBBER_VARIANTS[variant].label}`,1,"kpl.",netForArea(fa,RUBBER_VARIANTS[variant].netPerM2),`Około ${areaLabel(fa)} m² × ${RUBBER_VARIANTS[variant].netPerM2} zł/m² netto. ${RUBBER_VARIANTS[variant].description}`);

@@ -10,8 +10,8 @@ Output:
 Each card: number, sport, field and surface size, a product shot in three looks (pattern + palette, or turf colour
 for padel), card colour from the look's palette, prices "ze wzorem" / "jednolity kolor" and "Zaprojektuj w Studio"
 with the same sport, pattern, composition and palette (/studio/?surface=&pattern=&variant=&palette=, read by the
-Studio's app/page.tsx). Prices: Studio rule, area +10%, concrete base + finish (cheapest variant) or + pattern
-painting (surface-finish.json "pattern"), each rounded up to 100 zł.
+Studio's app/page.tsx). Prices: Studio rule, area +10%, concrete base + finish (cheapest variant) or + the pattern
+surcharge on top of it (surface-finish.json "patternSurcharge"), each rounded up to 100 zł.
 Sizes and colours: integrations/studio/canvas-editor/public/sport-surfaces/catalog.json.
 """
 import html
@@ -75,7 +75,7 @@ FOR = {"basketball-3x3": "osiedla, szkoły, parki", "padel": "kluby, hotele, osi
        "basketball-full": "szkoły, gminy, hale", "futsal": "szkoły, gminy, Orliki", "street-football-3x3": "osiedla, eventy, marki"}
 by = {s["id"]: s for s in CAT}
 assert set(ORDER) == set(by) == set(LOOKS), sorted(by)
-PATTERN = next(v["netPerM2"] for v in FIN["variants"] if v["id"] == "pattern")
+SUR = FIN["patternSurcharge"]["netPerM2"]  # pattern = surface + surcharge (owner 29.11.2026: never cheaper than one colour)
 
 
 def up100(x):
@@ -97,7 +97,7 @@ for i, sid in enumerate(ORDER):
     area = round(s["length"] * s["width"] * 1.1, 1)
     base = up100(area * BASE["rateNetPerM2"])
     plain = base + up100(area * min(v["netPerM2"] for v in FIN[key]["variants"]))
-    painted = base + up100(area * PATTERN) if key != "turf" else None
+    painted = base + up100(area * min(v["netPerM2"] for v in FIN[key]["variants"])) + up100(area * SUR["pattern"]) if key != "turf" else None
     name = NAME.get(sid, s["name"])
     looks = []
     for lk in LOOKS[sid]:
@@ -122,8 +122,7 @@ def card_html(c):
     data = html.escape(json.dumps([{k: v for k, v in lk.items() if k != "sw"} for lk in c["looks"]], ensure_ascii=False))
     picks = "".join(f'<button type="button" data-look="{k}" aria-pressed="{str(k == 0).lower()}" aria-label="Wygląd: {html.escape(lk["name"])}">{swatch(lk)}</button>'
                     for k, lk in enumerate(c["looks"]))
-    # painted pattern: individual quote (owner's change on the live page, 28.11.2026)
-    price = (f'<p class="gsp-pr"><span>Wzór · malowanie</span><b>Wycena indywidualna</b><small>jednolity kolor · akryl od {zl(c["plain"])} · netto</small></p>' if c["painted"]
+    price = (f'<p class="gsp-pr"><span>Ze wzorem od</span><b>{zl(c["painted"])}</b><small>jednolity kolor od {zl(c["plain"])} · netto</small></p>' if c["painted"]
              else f'<p class="gsp-pr"><span>Nawierzchnia od</span><b>{zl(c["plain"])}</b><small>sztuczna trawa · netto</small></p>')
     return (f'<article class="gsp-card" data-name="{html.escape(c["name"])}" data-looks="{data}" style="--bg:{l0["bg"]};--ink:{l0["ink"]}">'
             f'<div class="gsp-top"><p class="gsp-n">{c["i"]:02d} / {len(cards):02d}</p><h3><a href="/{PAGE[c["id"]]}/">{html.escape(c["name"])}</a></h3>'
@@ -196,7 +195,7 @@ body = f"""<section id="sporty" class="gsp" aria-labelledby="gfs-sporty">
 <div class="gsp-track" data-gsp-track>{"".join(card_html(c) for c in cards)}</div>
 <div class="gsp-in">
   <div class="gsp-nav"><div class="gsp-dots" data-gsp-dots></div><div class="gsp-arrows"><button type="button" data-gsp-prev aria-label="Poprzednia dyscyplina">←</button><button type="button" data-gsp-next aria-label="Następna dyscyplina">→</button></div></div>
-  <p class="gsp-scope">Cena jednolitego koloru obejmuje nawierzchnię akrylową, a wzór dotyczy malowania na podłożu. To różne technologie i zakresy prac; koszt wzoru ustalamy indywidualnie. Zakres: płyta betonowa z podbudową, nawierzchnia albo malowany wzór i linie; wyposażenia nie dostarczamy. Ceny orientacyjne „od”, netto, liczone jak w Studio 3D (metraż +10%). Ponad 1000 wzorów w <a href="#wzory">kolekcji</a>, areny do panny i 3 na 3 <a href="#boiska">niżej</a>.</p>
+  <p class="gsp-scope">Ceny z nawierzchnią akrylową; wzór Gamefields to dopłata do akrylu (+{SUR["pattern"]} zł/m², wzór zaawansowany +{SUR["pattern-advanced"]} zł/m²), więc nigdy nie jest tańszy niż jednolity kolor. Zakres: płyta betonowa z podbudową, nawierzchnia albo malowany wzór i linie; wyposażenia nie dostarczamy. Ceny orientacyjne „od”, netto, liczone jak w Studio 3D (metraż +10%). Ponad 1000 wzorów w <a href="#wzory">kolekcji</a>, areny do panny i 3 na 3 <a href="#boiska">niżej</a>.</p>
 </div>
 </section>"""
 
