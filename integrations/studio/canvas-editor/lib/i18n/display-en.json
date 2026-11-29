@@ -1524,5 +1524,9 @@
   "Manifest może mieć maksymalnie 13 MB.": "The manifest must not exceed 13 MB.",
   "Nie udało się sprawdzić manifestu.": "Unable to verify the manifest.",
   "Plik konfiguracji OS może mieć maksymalnie 100 kB.": "The OS configuration file must not exceed 100 kB.",
-  "Nie udało się odczytać konfiguracji.": "Unable to read the configuration."
+  "Nie udało się odczytać konfiguracji.": "Unable to read the configuration.",
+  "01 / KONSTRUKCJA": "01 / CONSTRUCTION",
+  "02 / NAWIERZCHNIA": "02 / SURFACE",
+  "03 / GRAFIKA": "03 / GRAPHICS",
+  "Wymiary zapisujemy w projekcie. Sceneria pokazuje proporcje bazowego boiska 15 × 10 m; zmieniony obrys zobaczysz w planie edycji.": "Dimensions are saved in the project. The scene shows the proportions of the default 15 × 10 m court; the updated outline is visible in the editing plan."
 }
