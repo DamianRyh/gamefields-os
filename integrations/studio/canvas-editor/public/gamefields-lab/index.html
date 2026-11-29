@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Gamefields Lab — zaprojektuj przestrzeń</title>
+ <link rel="stylesheet" href="style.css">
+ <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header><div class="brand">gamefields<span>.</span> <small>LAB</small></div><div class="head-note">PROTOTYP PRZESTRZENI KREATYWNEJ</div><button id="reset" class="quiet">Zacznij od nowa</button></header>
+<main>
+ <section class="stage" aria-label="Podgląd przestrzeni 3D">
+  <div class="stage-heading"><div><p class="eyebrow">TWOJA PRZESTRZEŃ · 01</p><h1>Zaprojektuj miejsce<br><em>do gry.</em></h1><p>Obracaj widok, wybieraj elementy i nadaj im swój charakter.</p></div><span class="concept">KONCEPCJA 3D</span></div>
+  <div id="viewport"><div id="fallback" hidden>Nie udało się uruchomić podglądu 3D w tej przeglądarce.</div></div>
+  <div class="stage-bottom"><span>Przeciągnij, aby obrócić · przewiń, aby przybliżyć</span><button id="view-reset" class="circle" aria-label="Przywróć widok">↺</button></div>
+ </section>
+ <aside class="panel" aria-label="Ustawienia przestrzeni">
+  <div class="panel-head"><p class="eyebrow">GAMEFIELDS LAB</p><h2>Twoja przestrzeń</h2><p>Wybierz, jak ma wyglądać Twoje miejsce.</p></div>
+  <div class="tabs" role="tablist" aria-label="Kategoria ustawień"><button role="tab" aria-selected="true" data-tab="wyglad">Wygląd</button><button role="tab" aria-selected="false" data-tab="elementy">Elementy</button><button role="tab" aria-selected="false" data-tab="uklad">Układ</button><button role="tab" aria-selected="false" data-tab="warianty">Warianty</button></div>
+  <div class="panel-scroll">
+   <section class="tab-body" data-body="wyglad"><div class="section-label"><span>01 / PALETA</span><strong>Wybierz charakter</strong></div><div id="palettes" class="palette-list"></div><label class="color-label">Własny kolor nawierzchni <input id="base-color" type="color" value="#112455"></label><div class="divider"></div><div class="section-label"><span>02 / GRAFIKA</span><strong>Wzór na boisku</strong></div><div class="segment" id="pattern"><button data-value="bloom">Wild Bloom</button><button data-value="tattoo">Court Tattoo</button><button data-value="plain">Jednolity</button></div><label class="upload">Dodaj własny obraz <input id="art-file" type="file" accept="image/png,image/jpeg,image/webp"></label><p class="hint">Obraz pojawi się na boisku i zostanie zachowany tylko w tej przeglądarce. Maks. 1 MB.</p><button id="remove-art" class="text-button" hidden>Usuń własny obraz</button><div class="divider"></div><div class="section-label"><span>03 / ATMOSFERA</span><strong>Światło</strong></div><div class="segment" id="light"><button data-value="day">Dzień</button><button data-value="night">Noc</button></div></section>
+   <section class="tab-body" data-body="elementy" hidden><div class="section-label"><span>01 / KOSZ</span><strong>Tablica i siatka</strong></div><label>Tablica<select id="board"><option value="art">Art Board · kwiat</option><option value="chromatic">Chromatic Board · kolor</option><option value="plain">Jednolita</option></select></label><label>Siatka<select id="net"><option value="gradient">Gradient Net</option><option value="plain">Jednolita</option></select></label><div class="divider"></div><div class="section-label"><span>02 / OTOCZENIE</span><strong>Co znajdzie się wokół?</strong></div><label class="toggle"><span>Ogrodzenie</span><input id="fence" type="checkbox" checked></label><label class="toggle"><span>Drzewa i zieleń</span><input id="trees" type="checkbox" checked></label><label class="toggle"><span>Bramka</span><input id="goal" type="checkbox"></label><label>Typ siedzisk<select id="seat-type"><option value="bench">Ławki</option><option value="petal">Petal Seat</option></select></label></section>
+   <section class="tab-body" data-body="uklad" hidden><div class="section-label"><span>01 / SIEDZISKA</span><strong>Ustaw miejsca do odpoczynku</strong></div><p class="hint">Wybierz siedzisko, a następnie przesuń je suwakami.</p><div class="segment" id="seat-select"><button data-value="0">1</button><button data-value="1">2</button><button data-value="2">3</button></div><label class="toggle"><span>Pokaż wybrane siedzisko</span><input id="seat-visible" type="checkbox" checked></label><label>Pozycja wzdłuż boiska <input id="seat-x" type="range" min="-9" max="9" step="0.25"></label><label>Odległość od boiska <input id="seat-z" type="range" min="-12" max="12" step="0.25"></label><p class="hint">Wymiary, bezpieczeństwo i ustawienie wyposażenia wymagają późniejszego potwierdzenia.</p><div class="divider"></div><button id="top-view" class="outline full">Zobacz z góry</button></section>
+   <section class="tab-body" data-body="warianty" hidden><div class="section-label"><span>01 / TWOJE POMYSŁY</span><strong>Zachowaj trzy warianty</strong></div><p class="hint">Warianty zostają w tej przeglądarce na tym urządzeniu. Zapis obejmuje ustawienia panelu i własny obraz.</p><div id="slots"></div><p id="storage-status" role="status" class="status"></p></section>
+  </div>
+  <div class="panel-footer"><button id="save-shortcut" class="primary full">Zapisz wariant</button><p>Wizualizacja koncepcyjna · lokalny prototyp</p></div>
+ </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
