@@ -1,3 +1,11 @@
+## Art Panels — dalej, 2026-11-29
+
+- [x] Wzór na bandach Panna Court (i aren z grafiką na bandach), „Jak nawierzchnia”, skala, zapis w projekcie, pozycja do indywidualnej wyceny.
+- [ ] Panele za bramkami Panna Court zostają w kolorze paneli (osobne meshe bez grafiki) — sprawdzić w modelu.
+- [ ] Panna Ring (w1) i Panna Octa / Grid: bandy bez oznaczenia na grafikę w modelu.
+- [ ] Zakładka Grafika: „Zastosowanie wzoru” dla kolejnych powierzchni (bramki, siatki, tablice) — wg masterplanu.
+- [ ] Próbka fizyczna i technologia nadruku na bandach (masterplan tydz. 5).
+
 ## Maty treningowe — dalej, 2026-11-15
 
 - [x] Cennik maty bez montażu (167 / 233 / 333 zł/m²) i nadruku (78 zł/m²).

@@ -1,0 +1,12 @@
+Studio: Art Panels — wzór na bandach aren (29.11.2026)
+
+Rozszerzenie istniejącego Studia (to samo co na gamefields-studio.ryhfs90.chatgpt.site), bez nowej aplikacji.
+Publikacja (ChatGPT): opublikuj Studio z najnowszego main w DamianRyh/gamefields-os (po scaleniu PR „Studio: Art
+Panels”), potem na /studio/ podbij adres Studia do następnej wersji (?v=64).
+
+Kontrola po publikacji:
+1. /?arena=p1&tool=construction → Konstrukcja → Kolory → sekcja „Art Panels · wzór na bandach”.
+2. Kliknij „Wycinanka”: bandy Panna Court pokazują wzór w kolorach projektu; „Bez wzoru” wraca do koloru paneli.
+3. Podsumowanie → Konstrukcja: wiersz „Art Panels · wzór na bandach … · do indywidualnej wyceny”; cena konstrukcji
+   i nawierzchni bez zmian.
+4. Stary projekt (zapisany przed zmianą) otwiera się bez zmian.
