@@ -13,6 +13,11 @@ Przykład do sprawdzenia: Koszykówka 3×3 (18 × 14 m, 277,2 m² z zapasem), Ak
 płyta 78 500 + akryl 55 500 + wzór na akrylu 13 900 = 147 900 zł netto (tyle samo co na /boisko-do-koszykowki-3x3/).
 Bez wzoru: 134 000 zł netto.
 
+Druga zmiana (PR „Studio: sporty domyślnie na akrylu Hard Court”): po wybraniu sportu (koszykówka 3×3 i pełna,
+tenis, siatkówka, pickleball, futsal, teqball, piłka 3×3) nawierzchnia startuje jako Akryl Hard Court, tak jak liczą
+strony sportów; malowanie farbą zostaje do wyboru jako tańsza opcja. Padel bez zmian (sztuczna trawa).
+Kontrola: pickleball ze wzorem 98 100 zł, jednolity kolor 88 900 zł; tenis 392 300 / 355 500 zł (netto, z płytą).
+
 Publikacja (ChatGPT): opublikuj Studio z najnowszego main na gamefields-studio.ryhfs90.chatgpt.site, potem
 na /studio/ podbij parametr wersji w adresie iframe (?v=59 → ?v=60), żeby przeglądarki pobrały nową wersję.
 Sprawdzenie: w Studio wybierz sport „Koszykówka 3×3”, nawierzchnię Akryl Hard Court i dowolny wzór: w wycenie
