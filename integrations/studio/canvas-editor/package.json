@@ -13,6 +13,7 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "test:studio": "node tests/studio-scope.mjs",
     "test:art-panels": "node tests/art-panels-browser.mjs",
+    "test:lab": "node tests/lab-engine.mjs",
     "test:mobile": "node tests/studio-mobile-goals.mjs",
     "test:surface": "node tests/studio-surface-designer.mjs",
     "test:plan": "node tests/studio-paint-plan.mjs",
