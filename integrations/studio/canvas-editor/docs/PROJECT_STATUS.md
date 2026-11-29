@@ -1,3 +1,12 @@
+## Studio — Art Panels: wzór Gamefields na bandach aren, 2026-11-29
+
+- Masterplan właściciela 29.11 (`docs/GAMEFIELDS_DEVELOPMENT_V1/01_MASTERPLAN.md` w repozytorium), pierwszy projekt: Panna Court — Art Panels. Rozszerzenie istniejącego Studia, bez nowego generatora i bez nowych modeli.
+- Konstrukcja → Kolory: „Art Panels · wzór na bandach”: Bez wzoru, Jak nawierzchnia (wzór i paleta z nawierzchni, tylko wzory Gamefields Pro), Flora, Wycinanka, Pasiak, Mozaika, Szewrony, Witraż; skala wzoru. Widoczne dla aren z bandami na grafikę: Panna Court, Panna Play, Street Arena 15, Cage 90, Cage 180 (`components/art-panels-choice.tsx`).
+- Rysowanie: `lib/panel-artwork.ts` (`createPanelArtwork`) — tło bandy to wzór z `renderPro` (ten sam silnik co nawierzchnia), ciągły wokół areny (przesunięcie po kącie bandy), napis i logo na wierzchu jak dotąd; kolory z palety projektu.
+- Dane: `ArenaDesign.panelPattern` (opcjonalne: mode, familyId, variant, colors, scale) — stare projekty bez zmian.
+- Wycena i karta: pozycja „Art Panels · wzór na bandach” bez ceny (do indywidualnej wyceny po próbie technologicznej); w podsumowaniu wiersz w sekcji Konstrukcja.
+- Test: `tests/art-panels-browser.mjs` (6 motywów, „Jak nawierzchnia”, zapis w projekcie, zrzuty). Sprawdzone: `tsc --noEmit`, `pnpm build`, `pnpm test:studio`.
+
 ## Studio — mata jako produkt wycofana, 2026-11-16
 
 - Właściciel 16.11: sprzedaż maty jako osobnego produktu wycofana. Maty gumowe zostają wykończeniem na betonie (Nawierzchnia → Materiał, 242 / 317 / 425 zł/m²), jak pozostałe materiały.
