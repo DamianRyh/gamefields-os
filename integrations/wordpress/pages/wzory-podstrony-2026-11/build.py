@@ -9,13 +9,16 @@ Output: <slug>.html (one wp:html block = the whole page) for the 52 presets of t
 Every page: hero with the court drawing, numbers (paints, litres, tape, masking), colours with share and m²,
 the painting plan step by step (ground first, then light to dark; m², coats, litres, tape on new edges only),
 the 1 m setting-out grid, system and materials, where it fits (sport surfaces, arenas, old concrete), price
-(painted pattern: individual quote, owner 28.11.2026), questions with FAQPage data, the other patterns of the
+(owner 29.11.2026: a pattern is never cheaper than one colour; painting 150 / 183 zł/m² by the Studio's
+complexity rule, on acrylic Hard Court the acrylic price plus the pattern surcharge from surface-finish.json), questions with FAQPage data, the other patterns of the
 collection. The plan's assumptions (0.25 l/m² per coat, 2 coats, +1 coat for light over dark, 10 % reserve,
 50 m tape rolls) are the Studio's defaults and are stated on the page.
 """
 import html
 import json
+import math
 import pathlib
+import subprocess
 import re
 import sys
 import unicodedata
@@ -33,6 +36,30 @@ PAINT = {v["id"]: v for v in FIN["variants"]}
 SPORTS = [("boisko-do-koszykowki-3x3", "Koszykówka 3×3"), ("boisko-do-pickleballa", "Pickleball"), ("boisko-do-siatkowki", "Siatkówka"),
           ("kort-tenisowy", "Tenis"), ("boisko-do-futsalu", "Futsal"), ("boisko-do-pilki-3x3", "Piłka 3×3")]
 MASK = {"niska": "niskie", "średnia": "średnie", "wysoka": "wysokie"}
+SUR = FIN["patternSurcharge"]["netPerM2"]
+ACR = FIN["acrylic"]["variants"][0]["netPerM2"]
+AREA = round(D["court"]["length"] * D["court"]["width"] * 1.1, 1)  # the Studio's rule: area +10 %, each item rounded up to 100 zł
+# Pattern complexity from the Studio (pattern-library.ts patternComplexity); 3 or more = advanced, as autoPaintVariant
+_js = ("import {patternComplexity} from " + json.dumps(str(HERE.parents[2] / "studio" / "canvas-editor" / "lib" / "pattern-library.ts"))
+       + ";const q=JSON.parse(process.argv[1]);console.log(JSON.stringify(q.map(([f,v])=>patternComplexity(f,v))));")
+CPLX = json.loads(subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", _js,
+                                  json.dumps([[i["familyId"], i["variant"]] for i in ITEMS])], capture_output=True, text=True, check=True).stdout)
+
+
+def up100(x):
+    return math.ceil(round(x * 100) / 10000) * 100
+
+
+def zl(n):
+    return f"{n:,}".replace(",", " ") + " zł"
+
+
+def prices(k):
+    """Price lines for item k on the 15 × 10 m reference court."""
+    var = "pattern-advanced" if CPLX[k] >= 3 else "pattern"
+    rate, sur = PAINT[var]["netPerM2"], SUR[var]
+    return {"label": PAINT[var]["name"].lower(), "rate": rate, "paint": up100(AREA * rate), "sur": sur,
+            "acr": up100(AREA * ACR) + up100(AREA * sur), "plain": PAINT["plain"]["netPerM2"]}
 
 
 def slugify(name):
@@ -95,6 +122,7 @@ EXTRA = """
 
 
 def page(it):
+    pr = prices(ITEMS.index(it))
     p, fam = it["plan"], it["family"]
     t, L = p["totals"], p["layers"]
     a = p["assumptions"]
@@ -121,7 +149,9 @@ def page(it):
         ("Ile taśmy malarskiej trzeba?", f"Około {t['tape']} m, czyli {t['tapeRolls']} rolki po {a['tapeRoll']} m. Taśmę kładzie się tylko na nowych krawędziach: każda granica kolorów jest oklejana raz, przy kolorze, który idzie później."),
         ("Czy mogę zmienić kolory?", "Tak. W Studio 3D wybierasz inną paletę albo własne kolory, a plan malowania liczy się od nowa dla Twojego wzoru i wymiarów boiska."),
         ("Czy da się go namalować na starym betonie?", "Tak, jeśli beton jest stabilny. Najpierw mycie, szlifowanie, naprawa rys i ubytków oraz grunt, potem tło i kolejne kolory. Zakres napraw wyceniam po zdjęciach placu."),
-        ("Ile kosztuje ten wzór?", "Malowany wzór wyceniamy indywidualnie, po wyborze wymiarów, podłoża i kolorów. Do wzoru dostajesz plan malowania dla wykonawcy."),
+        ("Ile kosztuje ten wzór?", f"Na boisku 15 × 10 m ({num(AREA)} m² z zapasem 10%): malowanie farbą sportową od {zl(pr['paint'])} netto ({pr['label']}, {pr['rate']} zł/m²), "
+         f"na nawierzchni akrylowej Hard Court od {zl(pr['acr'])} netto (akryl {ACR} zł/m² + {pr['sur']} zł/m² za wzór). Wzór zawsze kosztuje więcej niż jeden kolor (od {pr['plain']} zł/m²). "
+         "Do wzoru dostajesz plan malowania dla wykonawcy; naprawy podłoża wyceniam po zdjęciach placu."),
     ]
     body = f"""
 <section class="gfb-hero gwp-hero"><div class="w top">
@@ -180,7 +210,7 @@ def page(it):
 <section class="gfa-sec" id="gdzie"><div class="w">
   <div class="gfa-head"><h2 class="d">Gdzie pasuje.</h2><p>Ten sam wzór na arenie do panny, boisku 3 na 3, korcie albo starym placu. W Studio 3D zobaczysz go na wybranym boisku.</p></div>
   <ul class="gfa-links">{sports}<li><a href="/boiska-street-football/">Areny do panny</a></li><li><a href="/renowacja-boisk/">Stary beton</a></li></ul>
-  <div class="gfb-incl" style="margin-top:16px"><div><p class="k">Cena</p><ul><li>Malowany wzór: wycena indywidualna, po wymiarach, podłożu i kolorach</li><li>Plan malowania w cenie</li></ul></div>
+  <div class="gfb-incl" style="margin-top:16px"><div><p class="k">Cena</p><ul><li>Farba sportowa: {pr["rate"]} zł/m² ({pr["label"]}), boisko 15 × 10 m od {zl(pr["paint"])} netto</li><li>Akryl Hard Court: {ACR} + {pr["sur"]} zł/m² za wzór, od {zl(pr["acr"])} netto</li><li>Jeden kolor dla porównania: od {pr["plain"]} zł/m²</li><li>Plan malowania w cenie</li></ul></div>
   <div><p class="k">Następny krok</p><ul><li><a href="{studio(it)}">Otwórz wzór {html.escape(name)} w Studio 3D</a> i zmień kolory</li><li><a href="/kontakt/?produkt={quote('Wzór ' + name)}">Wyślij zdjęcia placu</a></li></ul></div></div>
 </div></section>
 

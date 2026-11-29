@@ -24,6 +24,12 @@ export const PAINT_VARIANTS:Record<PaintVariant,{label:string;netPerM2:number;de
  "pattern":{label:"Wzór średni",netPerM2:150,description:"4–6 kolorów, geometryczne wzory typu Signature, na bazie z granulatem."},
  "pattern-advanced":{label:"Wzór zaawansowany",netPerM2:183,description:"7 i więcej kolorów albo złożone grafiki (murale, gradienty), na bazie z granulatem."},
 };
+/** A pattern on a non-painted finish (Akryl Hard Court) costs the finish plus this surcharge, taken from the painting list:
+ * pattern 150 and advanced 183 against one colour with granulate 100 zł/m². Owner 29.11.2026: never cheaper than one colour. */
+export const PATTERN_SURCHARGE_NET_PER_M2:Record<"pattern"|"pattern-advanced",number>={
+ "pattern":PAINT_VARIANTS["pattern"].netPerM2-PAINT_VARIANTS["plain-granulate"].netPerM2,
+ "pattern-advanced":PAINT_VARIANTS["pattern-advanced"].netPerM2-PAINT_VARIANTS["plain-granulate"].netPerM2,
+};
 export const PAINT_NOTES=["Ceny netto, do cen dolicza się VAT 23%.","Nie obejmuje napraw podłoża (wypełnianie rys, szlifowanie): wyceniamy po oględzinach."];
 /** Surface material in Studio that means painting. Other materials (EPDM, tiles, turf) are priced separately later. */
 export const PAINTED_MATERIAL="Akryl sportowy";

@@ -82,7 +82,9 @@ FAQ = [
     ("Czy wzór z tej strony da się namalować na moim boisku?",
      "Tak. Każdy wzór jest sprawdzany automatycznie: najwęższy fragment ma co najmniej ok. 20 cm na boisku 15 × 10 m, wzór używa 3–5 farb, nie ma drobnych plamek, a obie połowy boiska są tak samo bogate. Do Studia trafiają tylko wzory, które przeszły kontrolę."),
     ("Ile kosztuje boisko z takim wzorem?",
-     f"Malowanie wzoru to {FIN['variants'][2]['netPerM2']}–{PMAX} zł/m² netto, zależnie od liczby kolorów. Dokładną cenę dla Twojego boiska pokazuje Studio 3D po wybraniu wzoru."),
+     f"Malowanie wzoru farbą sportową to {FIN['variants'][2]['netPerM2']}–{PMAX} zł/m² netto, zależnie od liczby kolorów; jeden kolor kosztuje od {FIN['variants'][0]['netPerM2']} zł/m². "
+     f"Na nawierzchni akrylowej Hard Court wzór to dopłata do akrylu: +{FIN['patternSurcharge']['netPerM2']['pattern']} albo +{FIN['patternSurcharge']['netPerM2']['pattern-advanced']} zł/m². "
+     "Wzór zawsze kosztuje więcej niż jeden kolor. Dokładną cenę dla Twojego boiska pokazuje Studio 3D po wybraniu wzoru."),
     ("Czy mogę zmienić kolory wzoru?",
      "Tak. W Studio wybierasz paletę albo własne kolory. Przy wzorach polskich Studio samo dobiera kolejność farb tak, żeby stykające się pola miały wyraźny kontrast."),
     ("Co dostanie wykonawca?",
