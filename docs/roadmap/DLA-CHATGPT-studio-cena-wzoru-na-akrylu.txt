@@ -22,3 +22,10 @@ Publikacja (ChatGPT): opublikuj Studio z najnowszego main na gamefields-studio.r
 na /studio/ podbij parametr wersji w adresie iframe (?v=59 → ?v=60), żeby przeglądarki pobrały nową wersję.
 Sprawdzenie: w Studio wybierz sport „Koszykówka 3×3”, nawierzchnię Akryl Hard Court i dowolny wzór: w wycenie
 jest pozycja „Wzór na akrylu”, a suma jest wyższa niż dla jednolitego koloru.
+
+Poprawka po publikacji (29.11.2026, PR „Studio: wzór na akrylu w tej samej pozycji co akryl”): serwer liczył dopłatę
+jako osobną pozycję, a podsumowanie, widełki ceny i karta PDF czytają jedną pozycję wykończenia, więc pokazywały
+134 000 zamiast 147 900 zł. Teraz dopłata jest w pozycji „Akryl Hard Court · Standard (Hard Court) · wzór średni”.
+Opublikuj ponownie z najnowszego main i podbij /studio/ do ?v=62.
+Kontrola: /?surface=basketball-3x3&pattern=pro-p-pasiak&variant=3&palette=albers → przycisk „Podsumowanie”
+pokazuje NAWIERZCHNIA 147 900 ZŁ NETTO; w podsumowaniu akryl ze wzorem 69 400 zł + płyta 78 500 zł.
