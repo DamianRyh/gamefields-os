@@ -1,0 +1,180 @@
+{
+ "version": "1.0",
+ "updated": "2026-11-29",
+ "statuses": {
+  "concept": "Koncepcja",
+  "prototype": "W prototypowaniu",
+  "on-order": "Dostępny na zamówienie",
+  "available": "Dostępny",
+  "quote": "Wycena indywidualna"
+ },
+ "rules": [
+  "Bez fikcyjnych cen, terminów dostawy i stanów magazynowych.",
+  "Cena tylko z danych właściciela; inaczej status 'quote' (Wycena indywidualna).",
+  "Produkt do gry dopiero po weryfikacji bezpieczeństwa, trwałości i norm."
+ ],
+ "products": [
+  {
+   "code": "GF-AP",
+   "name": "Art Panels",
+   "use": "Grafiki na bandy i panele aren",
+   "status": "prototype",
+   "compatible": [
+    "panna-court",
+    "street15",
+    "circle-cage-1",
+    "circle-cage-2",
+    "panna-play"
+   ],
+   "engine": "panel-artwork (istniejący), wzór z renderPro",
+   "kind": "functional",
+   "price": null
+  },
+  {
+   "code": "GF-GS",
+   "name": "Goal Skins",
+   "use": "Personalizacja konstrukcji bramek",
+   "status": "concept",
+   "compatible": [
+    "arenas"
+   ],
+   "engine": "kolor bramki istnieje (goalColor); wzór: wrap",
+   "kind": "functional",
+   "price": null
+  },
+  {
+   "code": "GF-CN",
+   "name": "Color Nets",
+   "use": "Kolorowe siatki sportowe",
+   "status": "concept",
+   "compatible": [
+    "basketball",
+    "football",
+    "arenas"
+   ],
+   "engine": "paleta wzoru",
+   "kind": "functional",
+   "price": null
+  },
+  {
+   "code": "GF-AB",
+   "name": "Art Boards",
+   "use": "Personalizacja tablic koszykarskich",
+   "status": "concept",
+   "compatible": [
+    "basketball-3x3",
+    "basketball-full"
+   ],
+   "engine": "renderPro na tablicy (prototyp 29.11)",
+   "kind": "functional",
+   "price": null
+  },
+  {
+   "code": "GF-PN",
+   "name": "Pixel Nets",
+   "use": "Siatki z autorskimi kompozycjami",
+   "status": "concept",
+   "compatible": [],
+   "engine": "",
+   "kind": "functional",
+   "price": null
+  },
+  {
+   "code": "GF-FA",
+   "name": "Fence Art",
+   "use": "Artystyczne ogrodzenia",
+   "status": "concept",
+   "compatible": [],
+   "engine": "wycinanie jednego koloru wzoru (cut-out)",
+   "kind": "functional",
+   "price": null
+  },
+  {
+   "code": "GF-CA",
+   "name": "Court Art",
+   "use": "Autorskie nawierzchnie",
+   "status": "available",
+   "compatible": [
+    "all-surfaces"
+   ],
+   "engine": "Studio, 1116 wzorów",
+   "kind": "functional",
+   "price": null
+  },
+  {
+   "code": "GF-AE",
+   "name": "Artist Editions",
+   "use": "Kompletne edycje designerskie",
+   "status": "concept",
+   "compatible": [],
+   "engine": "",
+   "kind": "edition",
+   "price": null
+  },
+  {
+   "code": "GF-SO",
+   "name": "Sport Objects",
+   "use": "Designerskie obiekty sportowe",
+   "status": "concept",
+   "compatible": [],
+   "engine": "",
+   "kind": "installation",
+   "price": null
+  },
+  {
+   "code": "GF-EX",
+   "name": "Experimental",
+   "use": "Instalacje artystyczne",
+   "status": "concept",
+   "compatible": [],
+   "engine": "",
+   "kind": "installation",
+   "price": null
+  }
+ ],
+ "patterns_first": {
+  "flora": [
+   "art-boards",
+   "art-panels"
+  ],
+  "wycinanka": [
+   "art-boards",
+   "art-panels"
+  ],
+  "pasiak": [
+   "goal-skins",
+   "color-nets",
+   "frames"
+  ],
+  "mozaika": [
+   "art-panels",
+   "color-nets"
+  ],
+  "szewrony": [
+   "goal-skins",
+   "frames"
+  ],
+  "witraz": [
+   "art-boards",
+   "art-panels"
+  ]
+ },
+ "directions": {
+  "wild-bloom": {
+   "lines": [
+    "Super Bloom",
+    "Urban Lace",
+    "Overgrown"
+   ],
+   "palette": [
+    "#203B94",
+    "#F45B91",
+    "#A7DDE9",
+    "#F96942",
+    "#F4F0E5"
+   ]
+  },
+  "optical-motion": {},
+  "new-heritage": {}
+ }
+}
