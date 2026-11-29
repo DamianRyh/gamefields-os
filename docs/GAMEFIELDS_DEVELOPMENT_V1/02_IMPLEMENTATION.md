@@ -1,3 +1,17 @@
+# 02 · Implementacja (dla programisty i Codex)
+
+Zasady: rozszerzamy istniejące moduły, nie tworzymy nowych aplikacji ani generatorów. Nowe pola w projekcie JSON są
+opcjonalne. Ceny tylko z danych właściciela (`integrations/wordpress/offer/*.json`, `lib/surface-finish.ts`);
+personalizacja bez danych produkcyjnych = „Do indywidualnej wyceny”. Bez `&&` w treściach WordPress
+(token `__GFAND__`). Kosztów i marż nie zapisujemy w repozytorium.
+
+## Mapa kodu
+- Studio: `integrations/studio/canvas-editor` (wycena `lib/quote-engine.ts`, nawierzchnie `lib/surface-finish.ts`,
+  sporty `lib/sport-surfaces.ts`, wzory `lib/pattern-library*.ts`, silnik wzorów `integrations/studio/surface-pro-2026-11/court-art-pro.mjs`,
+  bandy `lib/panel-artwork.ts`, podgląd 3D `components/blender-arena-preview.tsx`). Publikacja: ChatGPT (Sites).
+- Strony WordPress: `integrations/wordpress/pages/*/build.py` (wspólne `gfb_common.py`, łatki z żywej strony
+  `*.live-patch.json`), strona główna `integrations/wordpress/homepage/*`, motyw `integrations/wordpress/theme/gamefields`.
+
 # Audyt: Art Panels w Studio 3D (tydzień 1, 29.11.2026)
 
 ## Modele aren: powierzchnie band
