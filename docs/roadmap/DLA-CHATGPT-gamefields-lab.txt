@@ -13,3 +13,10 @@ Kontrola:
    /kontakt/ z opisem w wiadomości.
 4. Zapisane wcześniej warianty wczytują się jak dotąd.
 Nie zmieniaj plików Laba bezpośrednio na serwerze — zmiany przez repozytorium.
+
+Lab dla każdego sportu (30.11.2026, PR „Gamefields Lab dla każdego sportu”)
+Publikacja: Studio z najnowszego main (Lab razem ze Studiem). Strona /gamefields-lab/ (WordPress 5310): podbij
+adres osadzenia do ?v=3. Strony sportów dostaną sekcję „Studio Lab” — wstawia Claude przez API po publikacji.
+Kontrola: /gamefields-lab/?sport=volleyball → siatkówka 24 × 15 m z siatką na środku i aranżacjami Pejzaż,
+Szewrony, Kilim; ?sport=teqball → stół na środku; ?sport=futsal → dwie bramki; ?sport=basketball-full → dwa kosze.
+Aranżacje zmienia się w integrations/studio/canvas-editor/public/gamefields-lab/aranzacje.json (nie na serwerze).

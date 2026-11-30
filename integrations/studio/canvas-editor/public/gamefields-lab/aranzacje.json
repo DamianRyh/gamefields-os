@@ -1,0 +1,180 @@
+{
+ "_opis": "Aranżacje Gamefields Lab dla każdego sportu (edycja ręczna). Pola: name, familyId + variant (wzór ze Studia), palette (id palety Studia albo Laba), opcjonalnie base (kolor tła), board (kosz: pattern|art|chromatic|plain), net (gradient|plain), goal (true/false), seatType (bench|petal). Start: 3 wyglądy ze stron sportów (renders/looks.json).",
+ "street-football-3x3": [
+  {
+   "name": "Ndebele",
+   "familyId": "pro-ndebele",
+   "variant": 3,
+   "palette": "ndebele"
+  },
+  {
+   "name": "Wycinanki",
+   "familyId": "pro-m-cutouts",
+   "variant": 3,
+   "palette": "ndebele"
+  },
+  {
+   "name": "Neon",
+   "familyId": "pro-p-neon",
+   "variant": 1,
+   "palette": "nightshift"
+  }
+ ],
+ "basketball-3x3": [
+  {
+   "name": "Pasiak",
+   "familyId": "pro-p-pasiak",
+   "variant": 1,
+   "palette": "albers"
+  },
+  {
+   "name": "Echo",
+   "familyId": "pro-k-echo",
+   "variant": 4,
+   "palette": "swiss"
+  },
+  {
+   "name": "Munich Chevrons",
+   "familyId": "pro-munich",
+   "variant": 2,
+   "palette": "aicher"
+  }
+ ],
+ "basketball-full": [
+  {
+   "name": "Munich Chevrons",
+   "familyId": "pro-munich",
+   "variant": 2,
+   "palette": "aicher"
+  },
+  {
+   "name": "Pasiak",
+   "familyId": "pro-p-pasiak",
+   "variant": 1,
+   "palette": "albers"
+  },
+  {
+   "name": "Supergraphic",
+   "familyId": "pro-supergraphic",
+   "variant": 1,
+   "palette": "lagos"
+  }
+ ],
+ "tennis": [
+  {
+   "name": "Flora",
+   "familyId": "pro-m-flora",
+   "variant": 6,
+   "palette": "burle-marx"
+  },
+  {
+   "name": "Echo",
+   "familyId": "pro-k-echo",
+   "variant": 4,
+   "palette": "swiss"
+  },
+  {
+   "name": "Homage Squares",
+   "familyId": "pro-homage",
+   "variant": 1,
+   "palette": "albers"
+  }
+ ],
+ "padel": [
+  {
+   "name": "Trawa niebieska",
+   "base": "#2F6DB5",
+   "turf": true
+  },
+  {
+   "name": "Trawa zielona",
+   "base": "#2E8B57",
+   "turf": true
+  },
+  {
+   "name": "Trawa terakota",
+   "base": "#C4643B",
+   "turf": true
+  }
+ ],
+ "volleyball": [
+  {
+   "name": "Pejzaż",
+   "familyId": "pro-m-landscape",
+   "variant": 1,
+   "palette": "simultane"
+  },
+  {
+   "name": "Szewrony",
+   "familyId": "pro-k-chevron",
+   "variant": 6,
+   "palette": "aicher"
+  },
+  {
+   "name": "Kilim",
+   "familyId": "pro-p-kilim",
+   "variant": 8,
+   "palette": "stijl"
+  }
+ ],
+ "pickleball": [
+  {
+   "name": "Neo-Plastic",
+   "familyId": "pro-neoplastic",
+   "variant": 6,
+   "palette": "stijl"
+  },
+  {
+   "name": "Promienie",
+   "familyId": "pro-k-rays",
+   "variant": 3,
+   "palette": "stella"
+  },
+  {
+   "name": "Flora",
+   "familyId": "pro-m-flora",
+   "variant": 6,
+   "palette": "burle-marx"
+  }
+ ],
+ "futsal": [
+  {
+   "name": "Strefy gry",
+   "familyId": "pro-k-zones",
+   "variant": 1,
+   "palette": "stijl"
+  },
+  {
+   "name": "Garden Plan",
+   "familyId": "pro-garden",
+   "variant": 3,
+   "palette": "burle-marx"
+  },
+  {
+   "name": "Mozaika",
+   "familyId": "pro-p-mozaika",
+   "variant": 3,
+   "palette": "hard-edge"
+  }
+ ],
+ "teqball": [
+  {
+   "name": "Promenade",
+   "familyId": "pro-promenade",
+   "variant": 1,
+   "palette": "copacabana"
+  },
+  {
+   "name": "Wycinanka",
+   "familyId": "pro-p-wycinanka",
+   "variant": 3,
+   "palette": "simultane"
+  },
+  {
+   "name": "Orbita",
+   "familyId": "pro-k-orbit",
+   "variant": 4,
+   "palette": "vasarely"
+  }
+ ]
+}

@@ -32,6 +32,12 @@ RATE = BASE["rateNetPerM2"]
 PAINT = {v["id"]: v for v in FIN["variants"]}
 TIER = ["Standard", "Standard+", "Premium"]
 
+LAB = "https://gamefields-studio.ryhfs90.chatgpt.site/gamefields-lab/"  # Gamefields Lab, one per sport (?sport=), canvas-editor/public/gamefields-lab
+LAB_V = 3  # raise after each Lab publication
+LAB_KIT = {"basketball-3x3": "kosz z tablicą (Art Board) i siatką w palecie", "basketball-full": "dwa kosze z tablicami (Art Board) i siatkami w palecie",
+           "tennis": "siatka w palecie (Color Net)", "padel": "siatka w palecie (Color Net)", "volleyball": "siatka w palecie (Color Net)",
+           "pickleball": "siatka w palecie (Color Net)", "teqball": "stół we wzorze (Art Table)", "futsal": "bramki z okleiną w palecie (Goal Skins)",
+           "street-football-3x3": "bramki z okleiną w palecie (Goal Skins)"}
 from gfb_sports import DO, ORDER, PAGES  # noqa: E402  (shared with the "Według sportu" cards on the service pages)
 
 
@@ -133,6 +139,8 @@ def plan_svg(s):
 EXTRA = """
 .gsp2-hero figure{margin:0;border-radius:22px;background:var(--card);display:grid;place-items:center;padding:clamp(12px,2vw,28px);min-height:clamp(280px,32vw,460px)}
 .gsp2-hero figure img{width:100%;height:auto;max-height:430px;object-fit:contain;filter:drop-shadow(0 26px 34px rgba(28,9,18,.18))}
+.gsp2-lab{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}.gsp2-lab iframe{display:block;width:100%;height:min(820px,88vh);border:0}
+@media (max-width:760px){.gsp2-lab iframe{height:1100px}}
 .gsp2-looks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .gsp2-looks a{display:grid;height:100%;border-radius:18px;overflow:hidden;text-decoration:none;background:var(--c);color:#1C0912;transition:transform .25s ease}
 .gsp2-looks a:hover{transform:translateY(-3px)}
@@ -283,12 +291,18 @@ def page(sid):
   <div><dt>Gwarancja</dt><dd>12 mies.<small>i opieka po odbiorze</small></dd></div>
 </dl></div></section>
 
-<nav class="gfb-jump" aria-label="Na tej stronie"><div class="w"><ul><li><a href="#wyglad">Wygląd</a></li><li><a href="#wycena">Wycena</a></li><li><a href="#wymiary">Wymiary</a></li><li><a href="#zakres">Zakres</a></li><li><a href="#proces">Jak to działa</a></li><li><a href="#pytania">Pytania</a></li></ul></div></nav>
+<nav class="gfb-jump" aria-label="Na tej stronie"><div class="w"><ul><li><a href="#wyglad">Wygląd</a></li><li><a href="#lab">Studio Lab</a></li><li><a href="#wycena">Wycena</a></li><li><a href="#wymiary">Wymiary</a></li><li><a href="#zakres">Zakres</a></li><li><a href="#proces">Jak to działa</a></li><li><a href="#pytania">Pytania</a></li></ul></div></nav>
 
 <section class="gfa-sec" id="wyglad"><div class="w">
   <div class="gfa-head"><h2 class="d">{"Trzy kolory trawy." if turf else "Twój wzór na polu gry."}</h2><p>{"Kort do padla na sztucznej trawie w kolorze do wyboru. Linie białe, czytelne z każdej strony siatki." if turf else "Trzy przykłady z kolekcji Gamefields. W Studio 3D zmienisz wzór, kompozycję i kolory, a cena policzy się sama. Ponad 1000 wzorów w kolekcji."}</p></div>
   <ul class="gsp2-looks" role="list">{look_cards}</ul>
   <ul class="gfa-links"><li><a href="/wzory-na-boisko/">Wszystkie wzory na boisko →</a></li></ul>
+</div></section>
+
+<section class="gfa-sec" id="lab"><div class="w">
+  <div class="gfa-head"><div><p class="k">Gamefields Lab · {html.escape(short)}</p><h2 class="d">Zaaranżuj swoje boisko.</h2></div><p>Boisko {DO[sid]} w 3D: wymiary i linie tej dyscypliny, {LAB_KIT[sid]}, ogrodzenie i siedziska. Wybierz aranżację albo wzór i paletę ze Studia, potem przenieś projekt do Studia 3D albo wyślij zapytanie. Wizualizacja koncepcyjna.</p></div>
+  <div class="gsp2-lab"><iframe src="{LAB}?sport={sid}&amp;v={LAB_V}" title="Gamefields Lab: {html.escape(h1)}" loading="lazy" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <ul class="gfa-links"><li><a href="{LAB}?sport={sid}&amp;v={LAB_V}" target="_blank" rel="noopener">Otwórz Lab na pełnym ekranie ↗</a></li></ul>
 </div></section>
 
 <section class="gfa-sec" id="wycena"><div class="w">
