@@ -1,0 +1,15 @@
+Gamefields Lab: rozbudowa na zasobach Studia (29.11.2026)
+
+Źródło Laba jest teraz w repozytorium: integrations/studio/canvas-editor/public/gamefields-lab/ (ta sama ścieżka,
+pod którą serwer Studia go podaje). Publikacja (ChatGPT): po scaleniu PR opublikuj Studio z najnowszego main;
+Lab trafi pod /gamefields-lab/ razem ze Studiem. Na stronie /gamefields-lab/ (WordPress, strona 5310) podbij adres
+osadzenia z ?v=1 na ?v=2 (dwa miejsca w treści: iframe i link „w osobnej karcie”).
+
+Kontrola:
+1. Wygląd → „Wzory Gamefields”: 6 przycisków (Wycinanka, Flora, Pasiak, Mozaika, Szewrony, Witraż); po kliknięciu
+   wzór jest na boisku i na tablicy (Elementy → Tablica: „Art Board · wzór z boiska”).
+2. Palety: Wild Bloom, Sunset, Forest + Simultané, Burle Marx, Albers.
+3. „Przenieś do Studia 3D” otwiera /studio/ z tym samym wzorem; „Wyślij zapytanie z tym projektem” otwiera
+   /kontakt/ z opisem w wiadomości.
+4. Zapisane wcześniej warianty wczytują się jak dotąd.
+Nie zmieniaj plików Laba bezpośrednio na serwerze — zmiany przez repozytorium.
