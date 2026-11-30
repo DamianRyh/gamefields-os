@@ -1,0 +1,102 @@
+{
+ "street-football-3x3": {
+  "name": "Piłka 3×3",
+  "sport": "Piłka nożna 3×3",
+  "length": 15,
+  "width": 10,
+  "fieldLength": 15,
+  "fieldWidth": 10,
+  "base": "#236F70",
+  "zone": "#EF744E",
+  "material": "Akryl sportowy"
+ },
+ "basketball-3x3": {
+  "name": "Koszykówka 3×3",
+  "sport": "Koszykówka 3×3",
+  "length": 18,
+  "width": 14,
+  "fieldLength": 15,
+  "fieldWidth": 11,
+  "fieldOffsetY": 2,
+  "base": "#3157B7",
+  "zone": "#E9D44D",
+  "material": "Akryl sportowy"
+ },
+ "basketball-full": {
+  "name": "Koszykówka",
+  "sport": "Koszykówka",
+  "length": 32,
+  "width": 19,
+  "fieldLength": 28,
+  "fieldWidth": 15,
+  "base": "#B24A3B",
+  "zone": "#EACB65",
+  "material": "Akryl sportowy"
+ },
+ "tennis": {
+  "name": "Tenis",
+  "sport": "Tenis",
+  "length": 36.57,
+  "width": 18.29,
+  "fieldLength": 23.77,
+  "fieldWidth": 10.97,
+  "base": "#35685C",
+  "zone": "#BFD97A",
+  "material": "Akryl sportowy"
+ },
+ "padel": {
+  "name": "Padel",
+  "sport": "Padel",
+  "length": 20,
+  "width": 10,
+  "fieldLength": 20,
+  "fieldWidth": 10,
+  "base": "#315F71",
+  "zone": "#4E8F87",
+  "material": "Sztuczna trawa 60 mm"
+ },
+ "volleyball": {
+  "name": "Siatkówka",
+  "sport": "Siatkówka",
+  "length": 24,
+  "width": 15,
+  "fieldLength": 18,
+  "fieldWidth": 9,
+  "base": "#33658A",
+  "zone": "#F6AE2D",
+  "material": "Akryl sportowy"
+ },
+ "pickleball": {
+  "name": "Pickleball",
+  "sport": "Pickleball",
+  "length": 18.288,
+  "width": 9.144,
+  "fieldLength": 13.4112,
+  "fieldWidth": 6.096,
+  "base": "#7B6BCB",
+  "zone": "#D8FF77",
+  "material": "Akryl sportowy"
+ },
+ "futsal": {
+  "name": "Futsal",
+  "sport": "Futsal",
+  "length": 44,
+  "width": 24,
+  "fieldLength": 40,
+  "fieldWidth": 20,
+  "base": "#245E58",
+  "zone": "#D8FF77",
+  "material": "Akryl sportowy"
+ },
+ "teqball": {
+  "name": "Teqball",
+  "sport": "Teqball",
+  "length": 16,
+  "width": 12,
+  "fieldLength": 16,
+  "fieldWidth": 12,
+  "base": "#28554F",
+  "zone": "#D8FF77",
+  "material": "Akryl sportowy"
+ }
+}

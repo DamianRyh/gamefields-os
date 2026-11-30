@@ -14,6 +14,7 @@
     "test:studio": "node tests/studio-scope.mjs",
     "test:art-panels": "node tests/art-panels-browser.mjs",
     "test:lab": "node tests/lab-engine.mjs",
+    "build:lab-data": "node scripts/build-lab-data.mjs",
     "test:mobile": "node tests/studio-mobile-goals.mjs",
     "test:surface": "node tests/studio-surface-designer.mjs",
     "test:plan": "node tests/studio-paint-plan.mjs",
