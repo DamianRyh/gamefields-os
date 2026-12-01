@@ -179,7 +179,7 @@ body = f"""
     <p class="k">Osiem konstrukcji, od 1 na 1 do 3 na 3</p>
     <h1 class="d">Boiska panna i street football.</h1>
     <p class="lead">Areny do panny 1 na 1 i boisko do street footballu 3 na 3. Porównaj kształt, wymiary, wysokość band i cenę, obejrzyj model w 3D i zaprojektuj go w Studio.</p>
-    <div class="gfa-btns"><a class="gfa-btn" href="#modele">Zobacz 8 modeli ↓</a><a class="gfa-btn alt" href="/studio/">Zaprojektuj w Studio ↗</a></div>
+    <div class="gfa-btns"><a class="gfa-btn" href="#modele">Zobacz 8 modeli ↓</a><a class="gfa-btn alt" href="/studio/">Zaprojektuj w Studio ↗</a><a class="gfa-btn alt" href="/karty-sportow/pilka-uliczna-panna/">Karta sportu →</a></div>
   </div>
   <figure class="render"><img src="{UP}2026/11/gf-play-1200.webp" srcset="{UP}2026/11/gf-play-720.webp 720w, {UP}2026/11/gf-play-1200.webp 1200w" sizes="(max-width:900px) 100vw, 50vw" alt="Panna Play, render konstrukcji" loading="eager" decoding="async"></figure>
 </div>
@@ -228,7 +228,7 @@ body = f"""
     <div><p class="k">Konstrukcja od</p><ul><li>bandy i bramki w podstawowej konfiguracji</li><li>standardowy kolor</li><li>bez nawierzchni, montażu, transportu i grafiki</li></ul></div>
     <div><p class="k">Z nawierzchnią od</p><ul><li>płyta betonowa 12 cm z podbudową ({BASE['rateNetPerM2']} zł/m²)</li><li>malowanie jednokolorowe</li><li>metraż: konstrukcja z 10% zapasem</li></ul></div>
   </div>
-  <ul class="gfa-links"><li><a href="/budowa-boisk-sportowych/#kalkulator">Kalkulator budżetu →</a></li><li><a href="/nawierzchnie-sportowe/">Inne nawierzchnie →</a></li><li><a href="/wynajem-boisk-mobilnych/">Arena mobilna od {zl(MOBILE['constructionFromNet'])} →</a></li><li><a href="/dofinansowanie-boisk/">Dofinansowanie →</a></li></ul>
+  <ul class="gfa-links"><li><a href="/budowa-boisk-sportowych/#kalkulator">Kalkulator budżetu →</a></li><li><a href="/nawierzchnie-sportowe/">Inne nawierzchnie →</a></li><li><a href="/wynajem-boisk-mobilnych/">Arena mobilna od {zl(MOBILE['constructionFromNet'])} →</a></li><li><a href="/dofinansowanie-boisk/">Dofinansowanie →</a></li><li><a href="/karty-sportow/pilka-uliczna-panna/">Karta sportu 01: gdzie zbudować, ile terenu, do wniosku →</a></li></ul>
 </div></section>
 
 <section class="gfa-sec" id="pytania"><div class="w">
