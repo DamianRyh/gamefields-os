@@ -43,10 +43,11 @@ export function useShop(){const [shop,setShop]=useState<ShopData>(fallbackShop);
 /* "1 234 zł" with non-breaking spaces, as on gamefields.eu */
 export function zl(v:number){return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" zł";}
 
-export function shippingNote(shop:ShopData,total:number){
+export function shippingNote(shop:ShopData,total:number,locale:"pl"|"en"="pl"){
  const {cost,free_from}=shop.shipping;
- if(free_from!=null&&total>=free_from)return "wysyłka gratis";
- if(cost==null)return "wysyłkę potwierdzimy";
+ if(free_from!=null&&total>=free_from)return locale==="en"?"free shipping":"wysyłka gratis";
+ if(cost==null)return locale==="en"?"shipping to be confirmed":"wysyłkę potwierdzimy";
+ if(locale==="en")return `shipping ${zl(cost)}`+(free_from!=null?`, free from ${zl(free_from)}`:"");
  return `wysyłka ${zl(cost)}`+(free_from!=null?`, od ${zl(free_from)} gratis`:"");
 }
 
