@@ -12,7 +12,7 @@ const [SPORTS, ARR] = await Promise.all([fetch('./sports.json').then((r) => r.js
 const SPORT_ID = SPORTS[new URLSearchParams(location.search).get('sport')] ? new URLSearchParams(location.search).get('sport') : 'basketball-3x3';
 const S = {id: SPORT_ID, ...SPORTS[SPORT_ID]};
 const L = S.length, W = S.width, F = fieldPos(S);
-const KIND = S.id.startsWith('basketball') ? 'basket' : ['futsal', 'street-football-3x3'].includes(S.id) ? 'goals' : S.id === 'teqball' ? 'table' : 'net';
+const KIND = S.id.startsWith('basketball') || S.id === 'multisport' ? 'basket' : ['futsal', 'street-football-3x3'].includes(S.id) ? 'goals' : S.id === 'teqball' ? 'table' : 'net';
 const TURF = /trawa/i.test(S.material || '');
 const ARRANGEMENTS = (ARR[S.id] || []).filter((a) => a && a.name);
 
@@ -121,7 +121,7 @@ function addGoals(g, p) {
 }
 function addEquipment(g, p) {
   if (S.id === 'basketball-3x3') addHoop(g, p, wx(S.fieldLength / 2), wz(1.575), 0, 1);
-  else if (S.id === 'basketball-full') { addHoop(g, p, wx(1.575), wz(S.fieldWidth / 2), 1, 0); addHoop(g, p, wx(S.fieldLength - 1.575), wz(S.fieldWidth / 2), -1, 0); }
+  else if (S.id === 'basketball-full' || S.id === 'multisport') { addHoop(g, p, wx(1.575), wz(S.fieldWidth / 2), 1, 0); addHoop(g, p, wx(S.fieldLength - 1.575), wz(S.fieldWidth / 2), -1, 0); }
   else if (KIND === 'net') addNet(g, p);
   else if (KIND === 'table') addTable(g, p);
   else if (KIND === 'goals' && state.goal) addGoals(g, p);

@@ -202,5 +202,28 @@
    "name": "Orbita",
    "file": "gf-sport2-teqball-3.webp"
   }
+ ],
+ "multisport": [
+  {
+   "familyId": "pro-k-zones",
+   "variant": 1,
+   "paletteId": "stijl",
+   "name": "Strefy gry",
+   "file": "gf-sport2-multisport-1.webp"
+  },
+  {
+   "familyId": "pro-p-wycinanka",
+   "variant": 3,
+   "paletteId": "simultane",
+   "name": "Wycinanka",
+   "file": "gf-sport2-multisport-2.webp"
+  },
+  {
+   "familyId": "pro-garden",
+   "variant": 3,
+   "paletteId": "burle-marx",
+   "name": "Garden Plan",
+   "file": "gf-sport2-multisport-3.webp"
+  }
  ]
 }

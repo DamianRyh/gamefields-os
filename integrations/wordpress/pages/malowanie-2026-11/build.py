@@ -311,7 +311,7 @@ body = f"""
 </div></section>
 
 <section class="gfa-sec" id="sporty"><div class="w">
-  <div class="gfa-head"><div><p class="k">Linie pod sporty</p><h2 class="d">Malujemy pod każdą grę.</h2></div><p>Linie i wzory Gamefields dla dziewięciu dyscyplin, od pickleballa po futsal. Na stronie każdej: plan z wymiarami i wycena malowania.</p></div>
+  <div class="gfa-head"><div><p class="k">Linie pod sporty</p><h2 class="d">Malujemy pod każdą grę.</h2></div><p>Linie i wzory Gamefields dla dziesięciu dyscyplin, od pickleballa po futsal. Na stronie każdej: plan z wymiarami i wycena malowania.</p></div>
   {sports_cards()}
 </div></section>
 

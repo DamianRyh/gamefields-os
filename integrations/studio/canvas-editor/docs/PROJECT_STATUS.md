@@ -1,3 +1,10 @@
+## Studio — 10. sport: boisko wielofunkcyjne, 2026-12-01
+
+- Właściciel 30.11/1.12: kolejny sport — boisko wielofunkcyjne. Nawierzchnia `multisport` w `public/sport-surfaces/catalog.json`: 32 × 19 m (format Orlika), pole 28 × 15 m z liniami koszykówki i siatkówki 18 × 9 m na środku, dwa kosze (`requiredSportEquipment`), akryl Hard Court domyślnie jak pozostałe sporty.
+- Model: płyta 20 cm o wymiarach pełnej koszykówki (`multisport.json` / `.glb` z `basketball-full`, zmieniona nazwa i kolor; bez Blendera), miniatura `multisport.webp`, manifest i `lib/sport-surface-revisions.json` zaktualizowane.
+- Linie: `components/sport-surface-art.tsx`; te same w `sport-lines.js` (strona główna, Lab) i w stronach sportów.
+- Testy: `sport-surfaces` (10 płyt), `primary-sports`, `test:lab`, `test:studio`, `pnpm build`.
+
 ## Studio — Art Panels: wzór Gamefields na bandach aren, 2026-11-29
 
 - Masterplan właściciela 29.11 (`docs/GAMEFIELDS_DEVELOPMENT_V1/01_MASTERPLAN.md` w repozytorium), pierwszy projekt: Panna Court — Art Panels. Rozszerzenie istniejącego Studia, bez nowego generatora i bez nowych modeli.

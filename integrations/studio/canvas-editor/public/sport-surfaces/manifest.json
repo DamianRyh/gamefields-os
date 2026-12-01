@@ -2,7 +2,7 @@
   "schema": "GF-SPORT-SURFACE-MODELS-1",
   "units": "m",
   "thickness": 0.2,
-  "catalogHash": "95472d52820a6136f23b1669a8c5dab6208e107c03f0459b6487aece44d3a985",
+  "catalogHash": "ae90ae120fa9cb2bebbec241b278ac1e90607d41e23b616a52439ea9cadc2a0a",
   "blendHash": "92d8dc577c8ee00a3c319dceb010e10dc7259387231814882dc36cddf3a320b8",
   "extensions": [
     {
@@ -126,6 +126,19 @@
       "files": {
         "json": "4b7af66575ccf56b03994c06c5a9613c2610a34efeb019893e0582dfad878fa0",
         "glb": "885a51f97990b23af02adfdd9fc7c5eb30be4fefc064d9d9f64d158881a0f78d"
+      }
+    },
+    {
+      "id": "multisport",
+      "dimensions": [
+        32,
+        19,
+        0.2
+      ],
+      "area": 608,
+      "files": {
+        "json": "fb9ae443f8bcf4d949f50a35eb3e83fbc227de71770fbb9627c13aec0dc6e952",
+        "glb": "cb7263219e8f290b2755cd6634b80c870504ba4f447057f7d547bd13ec286b52"
       }
     }
   ]

@@ -14,7 +14,8 @@ function mirror(fn) { fn(function (x) { return x; }, function (y) { return y; })
   if (s.id === 'padel') { ln(10, 0, 10, W); ln(3.05, 0, 3.05, W); ln(16.95, 0, 16.95, W); ln(3.05, 5, 16.95, 5); }
   if (s.id === 'volleyball') { ln(9, 0, 9, W); ln(6, 0, 6, W); ln(12, 0, 12, W); }
   if (s.id === 'pickleball') { var k = 2.1336; ln(L / 2, 0, L / 2, W); ln(L / 2 - k, 0, L / 2 - k, W); ln(L / 2 + k, 0, L / 2 + k, W); ln(0, W / 2, L / 2 - k, W / 2); ln(L / 2 + k, W / 2, L, W / 2); }
-  if (s.id === 'basketball-full') {
+  if (s.id === 'multisport') { rect(L / 2 - 9, W / 2 - 4.5, 18, 9); ln(L / 2 - 3, W / 2 - 4.5, L / 2 - 3, W / 2 + 4.5); ln(L / 2 + 3, W / 2 - 4.5, L / 2 + 3, W / 2 + 4.5); }
+  if (s.id === 'basketball-full' || s.id === 'multisport') {
     ln(L / 2, 0, L / 2, W); circ(L / 2, W / 2, 1.8);
     mirror(function (X, Y) {
       o.push('M' + X(0) + ' ' + Y(W / 2 - 2.45) + 'L' + X(5.8) + ' ' + Y(W / 2 - 2.45) + 'L' + X(5.8) + ' ' + Y(W / 2 + 2.45) + 'L' + X(0) + ' ' + Y(W / 2 + 2.45));

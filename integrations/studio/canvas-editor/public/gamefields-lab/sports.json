@@ -98,5 +98,16 @@
   "base": "#28554F",
   "zone": "#D8FF77",
   "material": "Akryl sportowy"
+ },
+ "multisport": {
+  "name": "Boisko wielofunkcyjne",
+  "sport": "Wielofunkcyjne",
+  "length": 32,
+  "width": 19,
+  "fieldLength": 28,
+  "fieldWidth": 15,
+  "base": "#2F6DB5",
+  "zone": "#E8C547",
+  "material": "Akryl sportowy"
  }
 }

@@ -65,12 +65,12 @@ def card_colour(look):
 
 
 MAT = {"Akryl sportowy": ("acrylic", "akryl"), "Sztuczna trawa 60 mm": ("turf", "sztuczna trawa")}
-PAGE = {"basketball-3x3": "boisko-do-koszykowki-3x3", "padel": "kort-do-padla", "pickleball": "boisko-do-pickleballa", "teqball": "boisko-do-teqballa",
+PAGE = {"multisport": "boisko-wielofunkcyjne", "basketball-3x3": "boisko-do-koszykowki-3x3", "padel": "kort-do-padla", "pickleball": "boisko-do-pickleballa", "teqball": "boisko-do-teqballa",
         "volleyball": "boisko-do-siatkowki", "tennis": "kort-tenisowy", "basketball-full": "boisko-do-koszykowki", "futsal": "boisko-do-futsalu",
         "street-football-3x3": "boisko-do-pilki-3x3"}  # sales pages, pages/sporty-2026-11
-ORDER = ["basketball-3x3", "padel", "pickleball", "teqball", "volleyball", "tennis", "basketball-full", "futsal", "street-football-3x3"]
-NAME = {"basketball-full": "Koszykówka", "street-football-3x3": "Piłka 3×3"}
-FOR = {"basketball-3x3": "osiedla, szkoły, parki", "padel": "kluby, hotele, osiedla", "pickleball": "osiedla, seniorzy, kluby",
+ORDER = ["multisport", "basketball-3x3", "padel", "pickleball", "teqball", "volleyball", "tennis", "basketball-full", "futsal", "street-football-3x3"]
+NAME = {"multisport": "Wielofunkcyjne", "basketball-full": "Koszykówka", "street-football-3x3": "Piłka 3×3"}
+FOR = {"multisport": "szkoły, gminy, osiedla", "basketball-3x3": "osiedla, szkoły, parki", "padel": "kluby, hotele, osiedla", "pickleball": "osiedla, seniorzy, kluby",
        "teqball": "parki, kluby, eventy", "volleyball": "szkoły, plaże miejskie", "tennis": "kluby, szkoły, gminy",
        "basketball-full": "szkoły, gminy, hale", "futsal": "szkoły, gminy, Orliki", "street-football-3x3": "osiedla, eventy, marki"}
 by = {s["id"]: s for s in CAT}

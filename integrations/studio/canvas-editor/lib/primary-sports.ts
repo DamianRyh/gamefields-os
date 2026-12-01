@@ -4,6 +4,6 @@ export function primarySport(p:Pick<Project,'surfaceModel'|'arenaModel'|'sport'>
 export function requiredSportEquipment(p:{surfaceModel?:string;arenaModel?:string}){
  if(p.surfaceModel==='teqball')return [{name:'Stół Teqball',quantity:1,asset:'teq-table' as const}];
  if(p.surfaceModel==='basketball-3x3')return [{name:'Kosz',quantity:1,asset:'basketball-hoop' as const}];
- if(p.surfaceModel==='basketball-full')return [{name:'Kosz',quantity:2,asset:'basketball-hoop' as const}];
+ if(p.surfaceModel==='basketball-full'||p.surfaceModel==='multisport')return [{name:'Kosz',quantity:2,asset:'basketball-hoop' as const}];
  return [];
 }

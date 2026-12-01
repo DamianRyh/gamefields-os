@@ -9,7 +9,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const LAB = path.join(ROOT, 'public/gamefields-lab');
 const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/sport-surfaces/catalog.json'), 'utf8')).items;
-const NAMES = {'basketball-3x3': 'Koszykówka 3×3', 'basketball-full': 'Koszykówka', 'street-football-3x3': 'Piłka 3×3'};
+const NAMES = {'basketball-3x3': 'Koszykówka 3×3', 'basketball-full': 'Koszykówka', 'street-football-3x3': 'Piłka 3×3', 'multisport': 'Boisko wielofunkcyjne'};
 const sports = Object.fromEntries(cat.map((s) => [s.id, {name: NAMES[s.id] || s.name, sport: s.sport, length: s.length, width: s.width,
   fieldLength: s.fieldLength, fieldWidth: s.fieldWidth, ...(typeof s.fieldOffsetY === 'number' ? {fieldOffsetY: s.fieldOffsetY} : {}),
   base: s.base, zone: s.zone, material: s.material}]));
