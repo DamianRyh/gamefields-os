@@ -1,0 +1,32 @@
+<!-- Partial review only. Source blob 95234f00567637530dcf084e2a9209d97b72f660. Numeric tokens unchanged; runtime QA and data-gsp2 label localisation pending. -->
+<script>
+(function(){
+var root=document.querySelector('[data-gsp2]');if(!root)return;
+var D=JSON.parse(root.getAttribute('data-gsp2'));
+var f=root.querySelector('[data-calc]'),out=root.querySelector('[data-out]');
+function up(x){return Math.ceil(Math.round(x*100)/10000)*100}
+function zl(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0zł'}
+function m(n){return String(Math.round(n*100)/100).replace('.',',')}
+function val(name){var c=f.querySelector('input[name='+name+']:checked');return c?c.value:''}
+function calc(){
+ var own=val('size')==='own',L=D.L,W=D.W;
+ f.querySelector('[data-own]').hidden=!own;
+ if(own){var a=parseFloat(String(f.querySelector('[name=ol]').value).replace(',','.')),b=parseFloat(String(f.querySelector('[name=ow]').value).replace(',','.'));if(a>0){if(b>0){L=Math.max(a,b);W=Math.min(a,b)}}}
+ var area=Math.round(L*W*1.1*10)/10,base=val('base')==='yes'?up(area*D.rate):0,opt=D.opts[val('finish')],lk=D.looks?D.looks[val('look')]:null,rate=opt.r+(lk?lk.r:0),fin=up(area*opt.r)+(lk?(lk.r?up(area*lk.r):0):0),sum=base+fin,name=lk?opt.n+', '+lk.n.charAt(0).toLowerCase()+lk.n.slice(1):opt.n;
+ out.querySelector('[data-sum]').textContent=zl(sum);
+ out.querySelector('[data-gross]').textContent='incl. VAT '+zl(Math.round(sum*1.23))+' · '+m(area)+' m² including 10% allowance';
+ out.querySelector('[data-b]').textContent=base?zl(base):'—';
+ out.querySelector('[data-f]').textContent=zl(fin);out.querySelector('[data-fl]').textContent=name+' · '+rate+' zł/m²';
+ var warn=out.querySelector('[data-warn]'),small=L+0.001<D.fl?true:(W+0.001<D.fw);warn.hidden=!small;
+ var txt=D.name+': '+m(L)+' × '+m(W)+' m, '+name+(base?', with concrete slab':', on existing base')+', estimate from '+zl(sum)+' excl. VAT'+' (page '+D.slug+')';
+ out.querySelector('[data-send]').href='/kontakt/?produkt='+encodeURIComponent(txt);
+}
+f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+var fit=root.querySelector('[data-fit]');
+if(fit){var o=fit.querySelector('output');fit.addEventListener('input',function(){
+ var a=parseFloat(String(fit.querySelector('[name=pl]').value).replace(',','.')),b=parseFloat(String(fit.querySelector('[name=pw]').value).replace(',','.'));
+ if(a>0){if(b>0){var L=Math.max(a,b),W=Math.min(a,b),ok=D.L<=L+0.001?D.W<=W+0.001:false,okf=D.fl<=L+0.001?D.fw<=W+0.001:false;
+  o.className=ok?'ok':'no';o.textContent=ok?'Fits with run-off areas ('+m(D.L)+' × '+m(D.W)+' m).':(okf?'The playing area fits, but without full run-off areas ('+m(D.L)+' × '+m(D.W)+' m). Contact us to discuss the layout.':'Insufficient space: requires '+m(D.L)+' × '+m(D.W)+' m including run-off areas.');return}}
+ o.className='';o.textContent='Enter the site dimensions.';});}
+})();
+</script>
