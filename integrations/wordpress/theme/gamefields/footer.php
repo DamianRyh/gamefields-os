@@ -22,6 +22,7 @@
 			</nav>
 			<nav class="gft-foot-col gft-foot-sports" aria-label="Nawierzchnie pod sporty">
 				<p class="gft-kicker">Sporty</p>
+				<a href="<?php echo esc_url( home_url( '/boisko-wielofunkcyjne/' ) ); ?>">Wielofunkcyjne</a>
 				<a href="<?php echo esc_url( home_url( '/boisko-do-koszykowki-3x3/' ) ); ?>">Koszykówka 3×3</a>
 				<a href="<?php echo esc_url( home_url( '/boisko-do-koszykowki/' ) ); ?>">Koszykówka</a>
 				<a href="<?php echo esc_url( home_url( '/kort-do-padla/' ) ); ?>">Padel</a>
