@@ -65,7 +65,7 @@ def sports_cards():
     for sid in ORDER:
         slug, h1, short, _, who, _ = PAGES[sid]
         c, lk = CAT[sid], LOOKS[sid][0]
-        src = UP + "2026/11/" + lk["file"].replace(".webp", "-768x480.webp")
+        src = UP + lk.get("dir", "2026/11") + "/" + lk["file"].replace(".webp", "-768x480.webp")
         fin = "sztuczna trawa" if "trawa" in c["material"].lower() else "akryl albo wzór Gamefields"
         alt = f"{h1}: {lk['name']}"
         out.append(f'<li><a href="/{slug}/"><figure><img src="{src}" alt="{html.escape(alt)}" width="768" height="480" loading="lazy" decoding="async"></figure>'

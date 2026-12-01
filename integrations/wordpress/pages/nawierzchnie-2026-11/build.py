@@ -301,7 +301,7 @@ body = f"""
     <li><a href="/renowacja-boisk/"><i>Istniejące boisko</i><b>Renowacja boisk</b><span>Nowa warstwa albo kolor na starym placu.</span></a></li>
     <li><a href="/budowa-boisk-sportowych/"><i>Pełny zakres</i><b>Budowa boisk</b><span>Płyta, nawierzchnia, konstrukcja i odbiór.</span></a></li>
   </ul>
-  <ul class="gfb-who" role="list"><li><a href="/boiska-do-pilki-noznej/">Boiska do piłki nożnej</a></li><li><a href="/boisko-do-koszykowki/">Boisko do koszykówki</a></li><li><a href="/boiska-wielofunkcyjne/">Boiska wielofunkcyjne</a></li><li><a href="/kort-tenisowy/">Kort tenisowy</a></li><li><a href="/malowanie-boisk/">Malowanie boisk</a></li><li><a href="/shop/#nawierzchnie">Nawierzchnie w sklepie</a></li></ul>
+  <ul class="gfb-who" role="list"><li><a href="/boiska-do-pilki-noznej/">Boiska do piłki nożnej</a></li><li><a href="/boisko-do-koszykowki/">Boisko do koszykówki</a></li><li><a href="/boisko-wielofunkcyjne/">Boisko wielofunkcyjne</a></li><li><a href="/kort-tenisowy/">Kort tenisowy</a></li><li><a href="/malowanie-boisk/">Malowanie boisk</a></li><li><a href="/shop/#nawierzchnie">Nawierzchnie w sklepie</a></li></ul>
 </div></section>
 
 <section class="gfa-cta"><div class="w">

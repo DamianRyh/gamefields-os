@@ -298,7 +298,7 @@ body = f"""
     <li><a href="/realizacje-dla-miast/"><i>Referencje</i><b>Realizacje dla miast</b><span>Trwałość, opinie, finansowanie.</span></a></li>
     <li><a href="/wymiary-boiska-wielofunkcyjnego/"><i>Poradnik</i><b>Wymiary boiska wielofunkcyjnego</b><span>Orlik, strefy i mały metraż.</span></a></li>
   </ul>
-  <ul class="gfb-who" role="list"><li><a href="/dla-miast/"><span>Dla</span>miast</a></li><li><a href="/boiska-wielofunkcyjne/">Boiska wielofunkcyjne</a></li><li><a href="/renowacja-boisk/">Renowacja boisk</a></li><li><a href="/budowa-boisk-sportowych/">Budowa boisk</a></li><li><a href="/boiska-street-football/">Modele i ceny</a></li></ul>
+  <ul class="gfb-who" role="list"><li><a href="/dla-miast/"><span>Dla</span>miast</a></li><li><a href="/boisko-wielofunkcyjne/">Boiska wielofunkcyjne</a></li><li><a href="/renowacja-boisk/">Renowacja boisk</a></li><li><a href="/budowa-boisk-sportowych/">Budowa boisk</a></li><li><a href="/boiska-street-football/">Modele i ceny</a></li></ul>
 </div></section>
 
 <section class="gfa-cta"><div class="w">
