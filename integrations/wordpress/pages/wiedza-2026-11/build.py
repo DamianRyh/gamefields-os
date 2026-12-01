@@ -228,6 +228,9 @@ SPORT_CARDS = [
     ("karty-sportow/pilka-uliczna-3x3", "Karta 02", "Piłka uliczna 3×3",
      "Gra drużynowa 3 na 3 na boisku z bandą: formaty, wymiary, teren, piłkochwyty i nawierzchnia.",
      UP + "2026/11/gf-street15-1200.webp", "fit", "#1F2A6B", ["15 × 10 m", "teren od 200 m²"]),
+    ("karty-sportow/koszykowka-3x3", "Karta 03", "Koszykówka 3×3",
+     "Gra 3 na 3 na jeden kosz: wymiary FIBA 3×3, odległość od okien, kosz na fundamencie, nawierzchnia i oświetlenie.",
+     UP + "2026/11/gamefields-lab-front-basketball-3x3-1.png", "", "#F3D49A", ["15 × 11 m", "kosz 3,05 m", "teren od 250 m²"]),
     ("karty-sportow", "Wszystkie karty", "Karty sportów",
      "Jeden sport na jednej karcie. Każdą wydrukujesz albo zapiszesz jako PDF do wniosku lub budżetu obywatelskiego.",
      UP + "2026/10/Gamefields-Panna-Play-wide-v3-default.webp", "fit", "#2457D6", ["druk i PDF", "do wniosku"]),
@@ -738,7 +741,7 @@ hub_body = f"""
 
 <section class="gfa-sec" id="karty"><div class="w">
   <div class="gfa-head"><h2 class="d">Karty sportów.</h2><p>Jeden sport na jednej karcie: na czym polega gra, dla kogo jest, ile potrzeba miejsca, gdzie boisko pasuje, a gdzie nie, jak je wykonać i utrzymać. Do druku albo PDF.</p></div>
-  <ul class="gfw-cards" role="list">{"".join(f"<li>{sport_card(c)}</li>" for c in SPORT_CARDS)}</ul>
+  <ul class="gfw-cards gfw-cards4" role="list">{"".join(f"<li>{sport_card(c)}</li>" for c in SPORT_CARDS)}</ul>
 </div></section>
 
 <section class="gfa-band" id="liczby"><div class="w">
@@ -771,7 +774,12 @@ hub_ld = {"@context": "https://schema.org", "@graph": [
      "hasPart": [{"@type": "Article", "headline": g[1], "url": SITE + g[0] + "/"} for g in GUIDES] +
                 [{"@type": "Article", "headline": "Karta sportu: " + c[2], "url": SITE + c[0] + "/"} for c in SPORT_CARDS[:-1]]},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
-HUB = page(hub_body, hub_ld)
+CARDS4_CSS = """.gfw-cards4 li,.gfw-cards4 li:first-child,.gfw-cards4 li:nth-child(2),.gfw-cards4 li:nth-child(n+4){grid-column:span 1;grid-row:auto}
+.gfw-cards4 li:first-child .ph{aspect-ratio:16/10;min-height:0;flex:none}
+.gfw-cards4 li:first-child .gfw-card b{font-size:clamp(21px,1.8vw,28px)}
+@media (min-width:1101px){.gfw-cards4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+"""  # sport cards: four equal tiles (only on /baza-wiedzy/, the guides keep their CSS)
+HUB = page(hub_body, hub_ld, EXTRA_CSS + CARDS4_CSS)
 
 OUT = {"baza-wiedzy": HUB, "ile-kosztuje-budowa-boiska-sportowego": ILE, "budowa-boiska-krok-po-kroku": KROK,
        "jak-wybrac-nawierzchnie-sportowa": NAW, "renowacja-czy-budowa-nowego-boiska": REN, "wymiary-boiska-wielofunkcyjnego": WYM, **NEW_OUT}
