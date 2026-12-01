@@ -8,22 +8,39 @@ import { lines, fieldPos } from './vendor/sport-lines.js';
 /* Gamefields Lab, one Lab per sport (owner 30.11.2026): ?sport=<id> from sports.json (the Studio's sport surfaces).
    The court, its lines and the equipment follow the discipline; the arrangements per sport are in aranzacje.json. */
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-const [SPORTS, ARR] = await Promise.all([fetch('./sports.json').then((r) => r.json()), fetch('./aranzacje.json').then((r) => r.json()).catch(() => ({}))]);
-const SPORT_ID = SPORTS[new URLSearchParams(location.search).get('sport')] ? new URLSearchParams(location.search).get('sport') : 'basketball-3x3';
+const [SPORTS, ARR, FAMILIES] = await Promise.all([fetch('./sports.json').then((r) => r.json()), fetch('./aranzacje.json').then((r) => r.json()).catch(() => ({})), fetch('./pattern-families.json').then((r) => { if (!r.ok) throw new Error('Nie udało się wczytać biblioteki wzorów'); return r.json(); })]);
+const WILD_MODE = new URLSearchParams(location.search).get('collection') === 'wild-bloom';
+document.body.classList.add('lab-workspace');
+if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('embed-mode');
+if (WILD_MODE) document.body.classList.add('wild-mode');
+/* v222: artist mode — an invited artist previews their own tile on the whole space. The file stays in the browser. */
+/* v223: painting price list = Gamefields Studio (default-arena, cennik malowania; Studio ?v=64, 01.12.2026).
+   Keep in sync with the Studio: same tiers, same 10% area margin, same rounding to 100 zł. */
+const PAINT_PRICES = {plain: {label: 'Jednokolorowa', netPerM2: 78}, 'plain-granulate': {label: 'Jednokolorowa z granulatem', netPerM2: 100}, pattern: {label: 'Wzór średni', netPerM2: 150}, 'pattern-advanced': {label: 'Wzór zaawansowany', netPerM2: 183}};
+const PAINT_NOTES = ['Ceny netto, do cen dolicza się VAT 23%.', 'Nie obejmuje napraw podłoża (wypełnianie rys, szlifowanie): wyceniamy po oględzinach.'];
+const paintArea = (m2) => Math.round(m2 * 1.1 * 10) / 10;
+const paintTotal = (area, rate) => Math.ceil(Math.round(area * rate * 100) / 1e4) * 100;
+/* Studio tiers: plain = 1 colour; pattern = 4–6 colours, geometric; pattern-advanced = 7+ colours or complex graphics (murals).
+   Wild Bloom (7 colours, mural-like), own images and artist tiles are advanced; Studio pattern families and Court Tattoo are medium. */
+function paintTierId() { if (state.pattern === 'plain' && !state.art) return 'plain'; if (state.pattern === 'bloom' || state.art || (typeof artistTile !== 'undefined' && artistTile)) return 'pattern-advanced'; return 'pattern'; }
+const ARTIST = WILD_MODE && new URLSearchParams(location.search).get('artysta') === '1';
+if (ARTIST) document.body.classList.add('artist-mode');
+let artistTile = null, artistTileM = 13;
+const SPORT_ID = WILD_MODE ? 'basketball-full' : SPORTS[new URLSearchParams(location.search).get('sport')] ? new URLSearchParams(location.search).get('sport') : 'basketball-3x3';
 const S = {id: SPORT_ID, ...SPORTS[SPORT_ID]};
 const L = S.length, W = S.width, F = fieldPos(S);
 const KIND = S.id.startsWith('basketball') || S.id === 'multisport' ? 'basket' : ['futsal', 'street-football-3x3'].includes(S.id) ? 'goals' : S.id === 'teqball' ? 'table' : 'net';
 const TURF = /trawa/i.test(S.material || '');
-const ARRANGEMENTS = (ARR[S.id] || []).filter((a) => a && a.name);
+const ARRANGEMENTS = WILD_MODE ? [] : (ARR[S.id] || []).filter((a) => a && a.name);
 
-const palettes = {wild: {name: 'Wild Bloom', note: 'energia i kolor', colors: ['#112455', '#ef3976', '#65c5dc', '#f36a43', '#f8ead8']}, sunset: {name: 'Sunset', note: 'ciepło i wyrazistość', colors: ['#592340', '#f76a2b', '#efb943', '#f7987e', '#f8ead8']}, forest: {name: 'Forest', note: 'spokój i zieleń', colors: ['#285f54', '#79aa82', '#b8d39c', '#d9a75f', '#f3eddb']}};
+const palettes = {wild: {name: 'Wild Bloom', note: 'oryginalna paleta kolekcji', colors: ['#14215A', '#F2457E', '#8DD3F0', '#FF6B2C', '#F4EAD7', '#6F7C3B']}, sunset: {name: 'Sunset', note: 'ciepło i wyrazistość', colors: ['#592340', '#f76a2b', '#efb943', '#f7987e', '#f8ead8']}, forest: {name: 'Forest', note: 'spokój i zieleń', colors: ['#285f54', '#79aa82', '#b8d39c', '#d9a75f', '#f3eddb']}};
 const studioPalette = (id) => { if (palettes[id]) return true; const sp = PRO_PALETTES.find((x) => x.id === id); if (!sp) return false; palettes[id] = {name: sp.name, note: 'paleta ze Studia 3D', colors: sp.colors, studio: true}; return true; };
-for (const id of ['simultane', 'burle-marx', 'albers']) studioPalette(id);
+for (const p of PRO_PALETTES) studioPalette(p.id);
 for (const a of ARRANGEMENTS) if (a.palette) studioPalette(a.palette);
 const lum = (h) => { const n = parseInt(h.slice(1), 16); return .2126 * (n >> 16) + .7152 * (n >> 8 & 255) + .0722 * (n & 255); };
 const baseOf = (id) => { const p = palettes[id]; return p.studio ? [...p.colors].sort((a, b) => lum(a) - lum(b))[0] : p.colors[0]; };
 const GF = [['pro-p-wycinanka', 3, 'Wycinanka'], ['pro-m-flora', 6, 'Flora'], ['pro-p-pasiak', 1, 'Pasiak'], ['pro-p-mozaika', 3, 'Mozaika'], ['pro-k-chevron', 1, 'Szewrony'], ['pro-p-witraz', 2, 'Witraż']];
-const familyName = (fam) => (GF.find((g) => g[0] === fam) || ARRANGEMENTS.find((a) => a.familyId === fam) || {})[2] || (ARRANGEMENTS.find((a) => a.familyId === fam)?.name) || fam;
+const familyName = (fam) => FAMILIES.find((f) => f.id === fam)?.name || (GF.find((g) => g[0] === fam) || {})[2] || (ARRANGEMENTS.find((a) => a.familyId === fam)?.name) || fam;
 const isGf = () => String(state.pattern).startsWith('gf:');
 const gfOf = () => { const [, fam, v] = String(state.pattern).split(':'); return {fam, v: Number(v) || 1, name: familyName(fam)}; };
 const gfCache = new Map();
@@ -37,11 +54,42 @@ function gfImage() {
 /* world coordinates: x along the length, z along the width, origin in the middle of the surface */
 const wx = (fx) => F.x + fx - L / 2, wz = (fy) => F.y + fy - W / 2;
 const SCALE = Math.max(L, W * 1.3) / 18;
-const CAM = Math.pow(SCALE, .85); // large fields (futsal, tennis): closer camera than the linear scale
-const seatDefaults = () => [-L / 4, 0, L / 4].map((x) => ({x: Math.round(x * 4) / 4, z: Math.round((W / 2 + 2.5) * 4) / 4, visible: true}));
-const initial = () => ({palette: 'wild', base: TURF ? S.zone || S.base : '#112455', pattern: TURF ? 'plain' : 'bloom', light: 'day', board: 'art', net: 'gradient', fence: true, trees: true, goal: KIND === 'goals', seatType: 'bench', seats: seatDefaults(), seatSelected: 0, art: null, arrangement: null});
+const CAM = Math.pow(SCALE, .85);
+/* v221: the Wild Bloom surroundings follow the client's plot (Układ → Twoje wymiary placu). Minimum: playing surface + 2 m. */
+const PLOT_MIN = {l: L + 4, w: W + 4};
+function plotSize() { const l = Number(state?.plot?.length) || 50, w = Number(state?.plot?.width) || 32; return {l, w, PX: Math.max(l, PLOT_MIN.l), PZ: Math.max(w, PLOT_MIN.w), fits: l >= PLOT_MIN.l && w >= PLOT_MIN.w}; }
+function canopySpots(n) { const {PX, PZ} = plotSize(), hx = PX / 2, hz = PZ / 2, sx = hx - L / 2, sz = hz - W / 2, out = [];
+  if (sx >= 8.5) { const x = L / 2 + sx / 2; out.push([-x, Math.min(8, hz - 5)], [-x, -Math.min(8, hz - 5)], [x, Math.min(8, hz - 5)]); }
+  else if (sz >= 8.5) { const z = W / 2 + sz / 2; out.push([-Math.min(10, hx - 5), z], [Math.min(10, hx - 5), z], [-Math.min(10, hx - 5), -z]); }
+  return out.slice(0, n); } // large fields (futsal, tennis): closer camera than the linear scale
+const seatDefaults = () => (WILD_MODE ? [[-20, -8], [-20, 8], [20, 1], [-10, 12], [0, 12], [10, 12]] : [-L / 4, 0, L / 4].map((x) => [x, W / 2 + 2.5])).map(([x,z]) => ({x: Math.round(x * 4) / 4, z: Math.round(z * 4) / 4, visible: true}));
+const initial = () => ({palette: 'wild', base: TURF ? S.zone || S.base : '#14215a', pattern: TURF ? 'plain' : 'bloom', light: 'day', board: 'art', net: 'gradient', fence: true, fenceType: 'welded', fenceColor: '#39424a', trees: true, goal: KIND === 'goals', seatType: WILD_MODE ? 'petal' : 'bench', seats: seatDefaults(), seatSelected: 0, art: null, arrangement: null, plot: {length: WILD_MODE ? 50 : L, width: WILD_MODE ? 32 : W}, wild: {mural: true, railing: true, canopy: true, canopyCount: 1, hoops: 2, goals: 2, seatCount: 3, treeCount: 8, accent: '#f2457e', muralTint: '#ffffff', railingColor: '#14215a', seatColor: '#f2457e', canopyColor: '#f2457e', treeColor: '#698d56'}});
 let state = initial(), selected = 0, scene, camera, renderer, controls, world, ambient, sun, lights, ground, artTexture, seatObjects = [];
 const view = $('#viewport');
+const autoKey = WILD_MODE ? 'gamefields-lab-wild-bloom-autosave-v1' : `gamefields-lab-${S.id}-autosave-v1`;
+let restoredProject = false;
+function restoreProject(value) {
+  if (!value || typeof value !== 'object' || !palettes[value.palette] || !Array.isArray(value.seats) || value.seats.length !== (WILD_MODE ? 6 : 3) || !value.wild || typeof value.wild !== 'object') return false;
+  if (!value.seats.every(s => Number.isFinite(s.x) && Number.isFinite(s.z) && Math.abs(s.x) <= (WILD_MODE ? 24 : L / 2 + 2) && Math.abs(s.z) <= (WILD_MODE ? 15 : W / 2 + 6) && typeof s.visible === 'boolean')) return false;
+  if (value.art !== null && (typeof value.art !== 'string' || !/^data:image\/(png|jpeg|webp);base64,/.test(value.art) || value.art.length > 1500000)) return false;
+  const next = {...initial(), ...value, wild: {...initial().wild, ...value.wild}, plot: {...initial().plot, ...value.plot}};
+  if (!/^#[a-f0-9]{6}$/i.test(next.base) || !/^#[a-f0-9]{6}$/i.test(next.fenceColor)) return false;
+  if (!['bloom','tattoo','plain'].includes(next.pattern) && !/^gf:[a-z0-9-]+:(?:[1-9]|1[0-2])$/.test(next.pattern)) return false;
+  state = next; return true;
+}
+{ try { const hash = new URLSearchParams(location.hash.slice(1)).get('projekt'); let restored = false; if (hash) { const raw = atob(hash.replace(/-/g,'+').replace(/_/g,'/')); restored = restoreProject(JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0))))); } if (!restored) restored = restoreProject(JSON.parse(localStorage.getItem(autoKey) || 'null')); restoredProject = restored; } catch (e) { console.warn('Nie udało się odczytać projektu.',e); } }
+let lastSnapshot = JSON.stringify(state), undoStack = [], redoStack = [], historyReady = false, historyTimer;
+function commitProject() { if (!historyReady) return; const now = JSON.stringify(state); if (now !== lastSnapshot) { undoStack.push(lastSnapshot); if (undoStack.length > 60) undoStack.shift(); redoStack = []; lastSnapshot = now; } try { localStorage.setItem(autoKey, now); } catch { $('#project-status').textContent = 'Nie udało się zapisać automatycznie — sprawdź ilość miejsca w przeglądarce.'; } $('#undo').disabled = !undoStack.length; $('#redo').disabled = !redoStack.length; }
+function moveHistory(from,to) { if (!from.length) return; to.push(JSON.stringify(state)); state = JSON.parse(from.pop()); selected = Math.min(selected,state.seats.length-1); lastSnapshot = JSON.stringify(state); rebuild(); commitProject(); }
+let renderPending = false;
+function requestRender() { if (!renderer || renderPending) return; renderPending = true; requestAnimationFrame(() => { renderPending = false; if (!renderer || !scene || !camera) return; controls?.update(); renderer.render(scene,camera); }); }
+
+const wildMaster = new Image();
+wildMaster.src = './wild-bloom/master.webp';
+wildMaster.onload = () => { if (ground && state.pattern === 'bloom') { applyCourt(); requestRender(); } };
+const wildCourt = new Image();
+wildCourt.src = './wild-bloom/court.webp';
+wildCourt.onload = () => { if (WILD_MODE && ground && state.pattern === 'bloom') { applyCourt(); requestRender(); } };
 function material(color, rough = .78, metal = 0) { return new THREE.MeshStandardMaterial({color, roughness: rough, metalness: metal}); }
 function box(group, w, h, d, x, y, z, mat) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; group.add(m); return m; }
 function cylinderBetween(group, a, b, r, mat) { const v = new THREE.Vector3(...b).sub(new THREE.Vector3(...a)), m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, v.length(), 8), mat); m.position.copy(new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(.5)); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()); m.castShadow = true; group.add(m); return m; }
@@ -53,18 +101,34 @@ function drawCourt(image, pat) {
   const c = document.createElement('canvas'); c.width = Math.round(L * K); c.height = Math.round(W * K);
   const x = c.getContext('2d'), p = palettes[state.palette].colors, fx = F.x * K, fy = F.y * K, fw = S.fieldLength * K, fh = S.fieldWidth * K;
   x.fillStyle = state.base; x.fillRect(0, 0, c.width, c.height);
+  if (ARTIST && artistTile) { const tile = artistTileM * K; for (let y = 0; y < c.height; y += tile) for (let x0 = 0; x0 < c.width; x0 += tile) x.drawImage(artistTile, x0, y, tile, tile);
+    x.save(); x.translate(fx, fy); x.scale(K, K); x.strokeStyle = '#fffdf4'; x.lineWidth = Math.max(.06, L / 190); x.lineJoin = 'round'; x.stroke(new Path2D(lines(S))); x.restore();
+    const at = new THREE.CanvasTexture(c); at.colorSpace = THREE.SRGBColorSpace; at.anisotropy = 4; if (artTexture) artTexture.dispose(); artTexture = at; return at; }
+  const fullWildCourt = WILD_MODE && !image && !pat && state.pattern === 'bloom' && wildCourt.complete && wildCourt.naturalWidth;
+  if (fullWildCourt) {
+    x.drawImage(wildCourt, 0, 0, c.width, c.height);
+    if (state.palette !== 'wild' || state.base.toLowerCase() !== '#14215a') {
+      const data = x.getImageData(0, 0, c.width, c.height), refs = ['#14215a','#f2457e','#8dd3f0','#ff6b2c','#f4ead7','#6f7c3b','#f47c6c'].map(hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)));
+      const targets = [state.base,p[1],p[2],p[3],p[4],p[3],p[1]].map(hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)));
+      for (let i=0;i<data.data.length;i+=4) { const a=data.data; if (a[i]>245 && a[i+1]>245 && a[i+2]>245) continue; let best=0,dist=Infinity; for(let j=0;j<refs.length;j++){const q=refs[j],d=(a[i]-q[0])**2+(a[i+1]-q[1])**2+(a[i+2]-q[2])**2;if(d<dist){dist=d;best=j}} if(dist<16000){const q=targets[best];a[i]=q[0];a[i+1]=q[1];a[i+2]=q[2]} }
+      x.putImageData(data, 0, 0);
+    }
+  }
+  const wildOriginal = state.pattern === 'bloom' && state.palette === 'wild' && wildMaster.complete && wildMaster.naturalWidth;
+  if (wildOriginal && !fullWildCourt) { const tile = 13 * K; for (let y = 0; y < c.height; y += tile) for (let x0 = 0; x0 < c.width; x0 += tile) x.drawImage(wildMaster, x0, y, tile, tile); }
   x.save(); x.beginPath(); x.rect(fx, fy, fw, fh); x.clip();
   if (image) x.drawImage(image, fx, fy, fw, fh);
   else if (pat) { const s = Math.max(fw / 600, fh / 400); x.drawImage(pat, fx + (fw - 600 * s) / 2, fy + (fh - 400 * s) / 2, 600 * s, 400 * s); }
-  else if (state.pattern === 'bloom') { const r = Math.min(fw, fh); drawFlower(x, fx + fw * .22, fy + fh * .64, r * .2, p); drawFlower(x, fx + fw * .68, fy + fh * .36, r * .22, p); drawFlower(x, fx + fw * .22, fy + fh * .24, r * .1, p); drawFlower(x, fx + fw * .8, fy + fh * .8, r * .09, p); }
+  else if (state.pattern === 'bloom' && !wildOriginal && !fullWildCourt) { const r = Math.min(fw, fh); drawFlower(x, fx + fw * .22, fy + fh * .64, r * .2, p); drawFlower(x, fx + fw * .68, fy + fh * .36, r * .22, p); }
   else if (state.pattern === 'tattoo') { const n = Math.max(6, Math.round(S.fieldLength / 1.6)); for (let i = 0; i < n; i++) { x.fillStyle = p[1 + i % 4]; x.save(); x.translate(fx + fw * (i + .5) / n, fy + fh / 2); x.rotate(Math.PI / 4); const q = Math.min(fw / n, fh) * .38; x.fillRect(-q, -q, 2 * q, 2 * q); x.restore(); } }
   x.restore();
-  x.save(); x.translate(fx, fy); x.scale(K, K); x.strokeStyle = '#fffdf4'; x.lineWidth = Math.max(.06, L / 190); x.lineJoin = 'round'; x.stroke(new Path2D(lines(S))); x.restore();
+  if (!fullWildCourt) { x.save(); x.translate(fx, fy); x.scale(K, K); x.strokeStyle = '#fffdf4'; x.lineWidth = Math.max(.06, L / 190); x.lineJoin = 'round'; x.stroke(new Path2D(lines(S))); x.restore(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (artTexture) artTexture.dispose(); artTexture = t; return t;
 }
+function artistTexture(rx, ry) { const t = new THREE.Texture(artistTile); t.needsUpdate = true; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; }
 function applyCourt() {
-  if (state.art) { const image = new Image(); image.onload = () => { if (state.art === image.src) { ground.material.map = drawCourt(image); ground.material.needsUpdate = true; } }; image.src = state.art; }
-  else if (isGf()) { const k = state.pattern + state.palette; gfImage().then((img) => { if (state.pattern + state.palette === k) { ground.material.map = drawCourt(null, img); ground.material.needsUpdate = true; } }); }
+  if (state.art) { const image = new Image(); image.onload = () => { if (state.art === image.src) { ground.material.map = drawCourt(image); ground.material.needsUpdate = true; requestRender(); } }; image.src = state.art; }
+  else if (isGf()) { const k = state.pattern + state.palette; gfImage().then((img) => { if (state.pattern + state.palette === k) { ground.material.map = drawCourt(null, img); ground.material.needsUpdate = true; requestRender(); } }); }
   else ground.material.map = drawCourt(null);
   ground.material.needsUpdate = true;
 }
@@ -72,7 +136,7 @@ function applyCourt() {
 /* equipment of the discipline */
 function patternPlane(g, w, h, x, y, z, ry, p) {
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .5})); plane.position.set(x, y, z); plane.rotation.y = ry; g.add(plane);
-  if (isGf()) gfImage().then((img) => { const c = document.createElement('canvas'); c.width = 900; c.height = Math.round(900 * h / w); const s = Math.max(900 / 600, c.height / 400); c.getContext('2d').drawImage(img, (900 - 600 * s) / 2, (c.height - 400 * s) / 2, 600 * s, 400 * s); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; plane.material.map = t; plane.material.needsUpdate = true; });
+  if (isGf()) gfImage().then((img) => { const c = document.createElement('canvas'); c.width = 900; c.height = Math.round(900 * h / w); const s = Math.max(900 / 600, c.height / 400); c.getContext('2d').drawImage(img, (900 - 600 * s) / 2, (c.height - 400 * s) / 2, 600 * s, 400 * s); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; plane.material.map = t; plane.material.needsUpdate = true; requestRender(); });
   else plane.material.color.set(p[1]);
 }
 /* a basketball hoop: (bx,bz) the rim's centre on the floor, (dx,dz) the direction from the baseline into the court */
@@ -105,7 +169,7 @@ function addTable(g, p) {
   const x = wx(S.fieldLength / 2), z = wz(S.fieldWidth / 2);
   box(g, 2.74, .06, 1.525, x, .76, z, material(state.board === 'plain' ? p[1] : '#ffffff', .4, .1));
   if (state.board !== 'plain') { const top = new THREE.Mesh(new THREE.PlaneGeometry(2.74, 1.525), new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .45})); top.rotation.x = -Math.PI / 2; top.position.set(x, .792, z); g.add(top);
-    if (isGf()) gfImage().then((img) => { const c = document.createElement('canvas'); c.width = 900; c.height = 500; c.getContext('2d').drawImage(img, 0, -50, 900, 600); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; top.material.map = t; top.material.needsUpdate = true; }); else top.material.color.set(p[2]); }
+    if (isGf()) gfImage().then((img) => { const c = document.createElement('canvas'); c.width = 900; c.height = 500; c.getContext('2d').drawImage(img, 0, -50, 900, 600); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; top.material.map = t; top.material.needsUpdate = true; requestRender(); }); else top.material.color.set(p[2]); }
   box(g, .04, .15, 1.525, x, .87, z, material('#e9ebe8', .4, .2));
   for (const dz of [-.5, .5]) box(g, .5, .74, .08, x, .37, z + dz, material('#30363c', .5, .5));
 }
@@ -120,38 +184,154 @@ function addGoals(g, p) {
   }
 }
 function addEquipment(g, p) {
+  if (!WILD_MODE) { const wrapper = new THREE.Group(); wrapper.name = KIND === 'basket' ? 'editor-hoop' : KIND === 'goals' ? 'editor-goal' : 'editor-equipment'; g.add(wrapper); g = wrapper; }
+  if (WILD_MODE) { addWildEquipment(g, p); return; }
   if (S.id === 'basketball-3x3') addHoop(g, p, wx(S.fieldLength / 2), wz(1.575), 0, 1);
   else if (S.id === 'basketball-full' || S.id === 'multisport') { addHoop(g, p, wx(1.575), wz(S.fieldWidth / 2), 1, 0); addHoop(g, p, wx(S.fieldLength - 1.575), wz(S.fieldWidth / 2), -1, 0); }
   else if (KIND === 'net') addNet(g, p);
   else if (KIND === 'table') addTable(g, p);
   else if (KIND === 'goals' && state.goal) addGoals(g, p);
 }
-function addFence(g) { const metal = material('#333b43', .6, .45), hx = L / 2 + .6; for (const z of [-W / 2 - .6, W / 2 + .6]) { for (let x = -hx; x <= hx + .01; x += 2.5) cylinderBetween(g, [x, 0, z], [x, 2.3, z], .035, metal); cylinderBetween(g, [-hx, 2.3, z], [hx, 2.3, z], .03, metal); for (let x = -hx; x <= hx; x += .3) cylinderBetween(g, [x, .1, z], [x, 2.25, z], .004, metal); for (let y = .2; y < 2.3; y += .25) cylinderBetween(g, [-hx, y, z], [hx, y, z], .004, metal); } }
-function addTree(g, x, z) { const bark = material('#584a35'); cylinderBetween(g, [x, 0, z], [x, 3.4, z], .16, bark); for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 1), material(['#587a4c', '#698d56', '#80995d'][i % 3])); m.position.set(x + Math.cos(i * 1.7) * .48, 3.5 + i * .26, z + Math.sin(i * 1.7) * .48); m.scale.set(1, .7, 1); m.castShadow = true; g.add(m); } }
-function treeSpots() { const tx = L / 2 + 4, tz = W / 2 + 4, out = []; for (let x = -tx; x <= tx; x += Math.max(6, L / 4)) out.push([x, -tz]); for (let z = -tz + 6; z <= tz; z += Math.max(6, W / 2.5)) { out.push([-tx, z]); out.push([tx, z]); } return out; }
-function addSeat(g, i, p) { const s = state.seats[i], group = new THREE.Group(); group.position.set(s.x, 0, s.z); group.visible = s.visible; group.userData.seat = i; if (state.seatType === 'bench') { box(group, 2.6, .25, .65, 0, .48, 0, material(p[1])); box(group, 2.4, .3, .5, 0, .22, 0, material('#30323a')); } else for (let j = 0; j < 5; j++) { const a = j * Math.PI * 2 / 5, m = new THREE.Mesh(new THREE.SphereGeometry(.38, 16, 12), material(p[1 + j % 4])); m.scale.set(1.35, .7, .75); m.position.set(Math.cos(a) * .42, .32, Math.sin(a) * .35); m.castShadow = true; group.add(m); } g.add(group); seatObjects.push(group); }
-function clearWorld() { if (!world) return; scene.remove(world); world.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) { if (m.map && m.map !== artTexture) m.map.dispose(); m.dispose(); } }); }
+function addWildEquipment(g, p) {
+  const opts = state.wild, frame = material(opts.accent, .5, .3), dark = material('#14215a', .5, .4);
+  for (let i = 0; i < 2; i++) {
+    const sign = i ? 1 : -1, x = sign * (L / 2 - .1);
+    if (i < opts.goals) {
+      const parent = g; g = new THREE.Group(); g.name = 'editor-goal'; parent.add(g);
+      for (const z of [-1.5, 1.5]) cylinderBetween(g, [x, .08, z], [x, 2.08, z], .055, frame);
+      cylinderBetween(g, [x, 2.08, -1.5], [x, 2.08, 1.5], .055, frame);
+      const netMat = new THREE.MeshBasicMaterial({color: state.net === 'gradient' ? p[2] : '#ffffff', wireframe: true, side: THREE.DoubleSide});
+      const net = new THREE.Mesh(new THREE.PlaneGeometry(3, 2, 15, 10), netMat);
+      net.rotation.y = Math.PI / 2; net.position.set(x + sign * .6, 1.08, 0); g.add(net);
+      for (const z of [-1.5, 1.5]) {
+        cylinderBetween(g, [x,.08,z], [x+sign*.6,.08,z], .035, frame);
+        cylinderBetween(g, [x,2.08,z], [x+sign*.6,2.08,z], .035, frame);
+        const sideNet = new THREE.Mesh(new THREE.PlaneGeometry(.6,2,4,10),netMat); sideNet.position.set(x+sign*.3,1.08,z); g.add(sideNet);
+      }
+      const roofNet = new THREE.Mesh(new THREE.PlaneGeometry(.6,3,4,15),netMat); roofNet.rotation.x=-Math.PI/2;roofNet.position.set(x+sign*.3,2.08,0);g.add(roofNet);
+      g = parent;
+    }
+    if (i < opts.hoops) {
+      const parent = g; g = new THREE.Group(); g.name = 'editor-hoop'; parent.add(g);
+      cylinderBetween(g, [x, opts.goals > i ? 2.08 : 0, 0], [x, 3.4, 0], .09, dark);
+      const bx = x - sign * .45; cylinderBetween(g, [x, 3.4, 0], [bx, 3.4, 0], .065, dark);
+      const boardMat = material(state.board === 'plain' ? '#f4ead7' : state.board === 'chromatic' ? p[2] : opts.accent, .45, .1);
+      if (state.board === 'chromatic') { boardMat.transparent = true; boardMat.opacity = .7; }
+      if (state.board === 'pattern') { const t = new THREE.TextureLoader().load('./wild-bloom/master.webp'); t.colorSpace = THREE.SRGBColorSpace; boardMat.map = t; boardMat.color.set('#ffffff'); }
+      if (ARTIST && artistTile && state.board !== 'plain') { boardMat.map = artistTexture(1.8 / 1.1, 1.05 / 1.1); boardMat.color.set('#ffffff'); boardMat.transparent = false; boardMat.opacity = 1; }
+      box(g, .1, 1.05, 1.8, bx, 3.4, 0, boardMat);
+      const white = material('#ffffff'), front = bx - sign * .06;
+      for (const z of [-.3,.3]) cylinderBetween(g,[front,3.08,z],[front,3.53,z],.016,white);
+      cylinderBetween(g,[front,3.53,-.3],[front,3.53,.3],.016,white);
+      cylinderBetween(g,[front,3.08,-.3],[front,3.08,.3],.016,white);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(.23, .025, 10, 32), material('#ff6b2c')); ring.rotation.x = Math.PI / 2; ring.position.set(bx - sign * .4, 3.05, 0); g.add(ring);
+      for (let j = 0; j < 12; j++) { const a = j * Math.PI / 6, b = a + Math.PI / 6; cylinderBetween(g, [ring.position.x + .23 * Math.cos(a), 3.05, .23 * Math.sin(a)], [ring.position.x + .12 * Math.cos(b), 2.65, .12 * Math.sin(b)], .008, material(state.net === 'gradient' ? p[1 + j % 2] : '#ffffff')); }
+      g = parent;
+    }
+  }
+}
+function addWildSurroundings(g, p) {
+  const opts = state.wild, pale = material('#f4ead7'), dark = material('#14215a', .65, .3);
+  const leaf = new THREE.TextureLoader().load('./wild-bloom/leaf-v2.webp'); leaf.colorSpace = THREE.SRGBColorSpace; leaf.wrapS = leaf.wrapT = THREE.RepeatWrapping; const {PX, PZ} = plotSize(), hx = PX / 2, hz = PZ / 2; leaf.repeat.set(PX / 6, PZ / 6);
+  const paving = new THREE.Mesh(new THREE.PlaneGeometry(PX, PZ), new THREE.MeshStandardMaterial({map: leaf, roughness: 1})); paving.rotation.x = -Math.PI / 2; paving.position.y = -.085; g.add(paving);
+  if (opts.mural) {
+    const parent = g; g = new THREE.Group(); g.name = 'editor-mural'; parent.add(g);
+    const texture = new THREE.TextureLoader().load('./wild-bloom/mural.png'); texture.colorSpace = THREE.SRGBColorSpace; texture.wrapS = THREE.RepeatWrapping; texture.repeat.set(36 / 16, 1);
+    const artistMap = ARTIST && artistTile ? artistTexture(36 / 4, 3.4 / 4) : null;
+    const mat = new THREE.MeshStandardMaterial({map: artistMap || texture, color: artistMap ? '#ffffff' : opts.muralTint, side: THREE.DoubleSide});
+    const fl = (hx - .2 - 1.2); for (const [x, z, length, angle] of [[0,-(hz-.2),PX-1,0],[-(hx-.2),0,PZ-.4,Math.PI/2],[hx-.2,0,PZ-.4,Math.PI/2],[-(1.2+fl/2),hz-.2,fl,0],[1.2+fl/2,hz-.2,fl,0]]) { const wall = new THREE.Mesh(new THREE.PlaneGeometry(length, 3.4), mat); wall.position.set(x, 1.7, z); wall.rotation.y = angle; g.add(wall); }
+    g = parent;
+  }
+  if (opts.railing) {
+    const parent = g; g = new THREE.Group(); g.name = 'editor-railing'; parent.add(g);
+    const mask = new THREE.TextureLoader().load('./wild-bloom/lace-mask.png');
+    const panelMats = [opts.railingColor, opts.accent, p[2]].map(col => new THREE.MeshStandardMaterial({color: col, alphaMap: mask, transparent: true, alphaTest: .4, side: THREE.DoubleSide, roughness: .55}));
+    const panels = (ax,az,bx,bz) => { const dx=bx-ax,dz=bz-az,length=Math.hypot(dx,dz),n=Math.ceil(length); for(let i=0;i<n;i++){const t=(i+.5)/n, panel=new THREE.Mesh(new THREE.PlaneGeometry(length/n,.98),panelMats[Math.floor(i/5)%3]);panel.position.set(ax+dx*t,.6,az+dz*t);panel.rotation.y=-Math.atan2(dz,dx);g.add(panel)} };
+    const rx = hx - .5, rz = hz - .5;
+    for (const z of [-rz, rz]) {
+      for (const range of (z > 0 ? [[-rx, -1.3], [1.3, rx]] : [[-rx, rx]])) {
+        cylinderBetween(g, [range[0], 1.1, z], [range[1], 1.1, z], .035, dark);
+        for (let x = range[0]; x <= range[1]; x += 2) cylinderBetween(g, [x, 0, z], [x, 1.1, z], .04, dark);
+        panels(range[0],z,range[1],z);
+      }
+    }
+    for (const x of [-rx, rx]) { cylinderBetween(g, [x,1.1,-rz], [x,1.1,rz], .035, dark); for (let z=-rz;z<=rz;z+=2) cylinderBetween(g,[x,0,z],[x,1.1,z],.04,dark); panels(x,-rz,x,rz); }
+    g = parent;
+  }
+  if (opts.canopy) {
+    for (const [cx,cz] of canopySpots(opts.canopyCount)) {
+      const parent = g; g = new THREE.Group(); g.name = 'editor-canopy'; parent.add(g);
+      cylinderBetween(g, [cx, 0, cz], [cx, 4, cz], .12, dark);
+      for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5, petal = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), material(i % 2 ? opts.canopyColor : p[2])); petal.scale.set(3.3, .12, 1.7); petal.rotation.y = -a; petal.position.set(cx + 2.1 * Math.cos(a), 4, cz + 2.1 * Math.sin(a)); g.add(petal); }
+      g = parent;
+    }
+  }
+}
+function addFence(g) {
+  // Conceptual perimeter with a clear, open 1.4 m entrance on the front long side, away from the seating.
+  const fence = new THREE.Group(); fence.name = 'editor-fence'; g.add(fence);
+  const color = /^#[0-9a-f]{6}$/i.test(state.fenceColor) ? state.fenceColor : '#39424a';
+  const type = ['welded', 'sports-net', 'vertical'].includes(state.fenceType) ? state.fenceType : 'welded';
+  const metal = material(color, .52, .62), foot = material('#737b7d', .72, .32);
+  const hx = L / 2 + .8, hz = W / 2 + .8, height = 2.4, opening = .7, entranceX = -hx + 1.5;
+  const wire = [];
+  const segment = (a, b) => { wire.push(...a, ...b); };
+  const post = (x, z) => { box(fence, .08, height, .08, x, height / 2, z, metal); box(fence, .22, .035, .22, x, .018, z, foot); box(fence, .09, .035, .09, x, height + .018, z, metal); };
+  const span = (ax, az, bx, bz) => {
+    const length = Math.hypot(bx - ax, bz - az), count = Math.max(1, Math.ceil(length / 2.5));
+    for (let i = 0; i <= count; i++) { const t = i / count; post(ax + (bx - ax) * t, az + (bz - az) * t); }
+    for (const y of [.08, 1.22, height]) cylinderBetween(fence, [ax, y, az], [bx, y, bz], .025, metal);
+    // A single line mesh keeps the fine welded grid inexpensive for all sports.
+    const spacing = type === 'sports-net' ? .20 : type === 'vertical' ? .12 : .12;
+    const columns = Math.ceil(length / spacing);
+    for (let i = 1; i < columns; i++) { const t = i / columns, x = ax + (bx - ax) * t, z = az + (bz - az) * t; segment([x, .08, z], [x, height, z]); }
+    if (type !== 'vertical') for (let y = .08 + spacing; y < height; y += spacing) segment([ax, y, az], [bx, y, bz]);
+  };
+  span(-hx, -hz, hx, -hz); span(-hx, -hz, -hx, hz); span(hx, -hz, hx, hz);
+  span(-hx, hz, entranceX - opening, hz); span(entranceX + opening, hz, hx, hz);
+  const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.Float32BufferAttribute(wire, 3));
+  const mesh = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({color, transparent: true, opacity: type === 'sports-net' ? .65 : .85})); mesh.name = 'fence-mesh'; fence.add(mesh);
+  fence.userData = {entranceWidth: opening * 2, entranceSide: 'front', type, color, conceptual: true};
+}
+function addTree(g, x, z) { const parent = g; g = new THREE.Group(); g.name = 'editor-tree'; parent.add(g); const bark = material('#584a35'); cylinderBetween(g, [x, 0, z], [x, 3.4, z], .16, bark); for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(WILD_MODE ? new THREE.SphereGeometry(1.3, 24, 16) : new THREE.IcosahedronGeometry(1.3, 1), material(WILD_MODE ? state.wild.treeColor : ['#587a4c', '#698d56', '#80995d'][i % 3])); m.position.set(x + Math.cos(i * 1.7) * .48, 3.5 + i * .26, z + Math.sin(i * 1.7) * .48); m.scale.set(1, .7, 1); m.castShadow = true; g.add(m); } }
+function treeSpots() { const lim = WILD_MODE ? plotSize() : null, tx = lim ? Math.min(L / 2 + 4, lim.PX / 2 - 1.6) : L / 2 + 4, tz = lim ? Math.min(W / 2 + 4, lim.PZ / 2 - 1.6) : W / 2 + 4, out = []; for (let x = -tx; x <= tx; x += Math.max(6, L / 4)) out.push([x, -tz]); for (let z = -tz + 6; z <= tz; z += Math.max(6, W / 2.5)) { out.push([-tx, z]); out.push([tx, z]); } return out; }
+function addSeat(g, i, p) { const s = state.seats[i], group = new THREE.Group(); { const lim = WILD_MODE ? plotSize() : null; group.position.set(lim ? Math.max(-lim.PX / 2 + 2, Math.min(lim.PX / 2 - 2, s.x)) : s.x, 0, lim ? Math.max(-lim.PZ / 2 + 2, Math.min(lim.PZ / 2 - 2, s.z)) : s.z); } group.visible = s.visible; group.userData.seat = i; group.name = 'editor-seat'; if (state.seatType === 'bench') { box(group, 2.6, .25, .65, 0, .48, 0, material(WILD_MODE ? state.wild.seatColor : p[1])); box(group, 2.4, .3, .5, 0, .22, 0, material('#30323a')); } else for (let j = 0; j < 5; j++) { const a = j * Math.PI * 2 / 5, f = WILD_MODE ? 3 : 1, m = new THREE.Mesh(new THREE.SphereGeometry(.38, 16, 12), material(WILD_MODE && j % 2 === 0 ? state.wild.seatColor : p[1 + j % 4])); m.scale.set(1.35 * f, .7, .75 * f); m.rotation.y = -a; m.position.set(Math.cos(a) * .42 * f, .32, Math.sin(a) * .35 * f); m.castShadow = true; group.add(m); } { const ring = new THREE.Mesh(new THREE.RingGeometry(1.55, 1.65, 48), new THREE.MeshBasicMaterial({color: 0x6336f5, side: THREE.DoubleSide, depthTest: false})); ring.rotation.x = -Math.PI / 2; ring.position.y = .025; ring.visible = i === selected; ring.userData.selectionRing = true; group.add(ring); } g.add(group); seatObjects.push(group); }
+function clearWorld() { if (!world) return; scene.remove(world); const geometries = new Set(), materials = new Set(), textures = new Set(); world.traverse((o) => { if (o.geometry) geometries.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) materials.add(m); }); for (const m of materials) { for (const t of [m.map,m.alphaMap]) if (t && t !== artTexture) textures.add(t); m.dispose(); } for (const t of textures) t.dispose(); for (const geo of geometries) geo.dispose(); }
 function rebuild() {
   clearWorld(); world = new THREE.Group(); scene.add(world); seatObjects = [];
   const p = palettes[state.palette].colors;
-  box(world, L + 24 * SCALE, .25, W + 20 * SCALE, 0, -.22, 0, material('#d0d1c8')); box(world, L, .12, W, 0, -.04, 0, material('#353944'));
+  { const ps = WILD_MODE ? plotSize() : null; box(world, ps ? ps.PX + 8 : L + 24 * SCALE, .25, ps ? ps.PZ + 8 : W + 20 * SCALE, 0, -.22, 0, material('#d0d1c8'));
+    if (ps && sun) { const sc = sun.shadow.camera, R = Math.max(ps.PX, ps.PZ) * .62 + 6; sc.left = sc.bottom = -R; sc.right = sc.top = R; sc.updateProjectionMatrix(); }
+    if (ps) $('#sport-eyebrow').textContent = `WILD BLOOM · POLE 28 × 15 M · NAWIERZCHNIA 32 × 19 M · PLAC ${String(ps.PX).replace('.', ',')} × ${String(ps.PZ).replace('.', ',')} M`; } box(world, L, .12, W, 0, -.04, 0, material('#353944'));
   ground = new THREE.Mesh(new THREE.PlaneGeometry(L, W), new THREE.MeshStandardMaterial({roughness: TURF ? .98 : .9})); ground.rotation.x = -Math.PI / 2; ground.position.y = .035; ground.receiveShadow = true; world.add(ground); applyCourt();
-  addEquipment(world, p); if (state.fence) addFence(world); if (state.trees) for (const [x, z] of treeSpots()) addTree(world, x, z);
-  for (let i = 0; i < 3; i++) addSeat(world, i, p);
+  if (WILD_MODE) addWildSurroundings(world, p);
+  addEquipment(world, p); if (state.fence) addFence(world); if (state.trees) for (const [x, z] of (WILD_MODE ? treeSpots().slice(0, state.wild.treeCount) : treeSpots())) addTree(world, x, z);
+  for (let i = 0; i < state.seats.length; i++) { addSeat(world, i, p); if (WILD_MODE && i >= state.wild.seatCount) seatObjects[i].visible = false; }
   ambient.intensity = state.light === 'night' ? .65 : 1.7; sun.intensity = state.light === 'night' ? .35 : 2.6; scene.background = new THREE.Color(state.light === 'night' ? '#434a59' : '#e8e8df'); lights.visible = state.light === 'night';
-  sync(); renderGf(); renderArrangements(); updateLinks();
+  sync(); renderGf(); renderArrangements(); updateLinks(); commitProject(); requestRender(); refreshElementPreview();
 }
 
 /* panel */
 function sync() {
-  for (const [id, key] of [['board', 'board'], ['net', 'net'], ['seat-type', 'seatType'], ['fence', 'fence'], ['trees', 'trees'], ['goal', 'goal']]) { const el = $('#' + id); if (!el) continue; if (el.type === 'checkbox') el.checked = !!state[key]; else el.value = state[key]; }
+  for (const [id, key] of [['board', 'board'], ['net', 'net'], ['seat-type', 'seatType'], ['fence', 'fence'], ['fence-type', 'fenceType'], ['fence-color', 'fenceColor'], ['trees', 'trees'], ['goal', 'goal']]) { const el = $('#' + id); if (!el) continue; if (el.type === 'checkbox') el.checked = !!state[key]; else el.value = state[key]; }
+  $('#fence-options').hidden = !state.fence;
+  if (WILD_MODE) for (const el of $$('[data-wild]')) { const value = state.wild[el.dataset.wild]; if (el.type === 'checkbox') el.checked = !!value; else el.value = String(value); }
   $('#base-color').value = state.base;
+  $('#plot-length').value = state.plot?.length ?? (WILD_MODE ? 50 : L); $('#plot-width').value = state.plot?.width ?? (WILD_MODE ? 32 : W);
+  const fits = Number($('#plot-length').value) >= L && Number($('#plot-width').value) >= W; if (WILD_MODE) { const ps = plotSize(), n = state.wild.canopy ? canopySpots(state.wild.canopyCount).length : 0; $('#plot-note').textContent = !ps.fits ? `Plac ${ps.l} × ${ps.w} m jest mniejszy niż nawierzchnia z obejściem (${PLOT_MIN.l} × ${PLOT_MIN.w} m). Model pokazuje minimum; potrzebne jest indywidualne dopasowanie.` : `Model dopasowany do placu ${ps.PX} × ${ps.PZ} m: mural, balustrada, drzewa i siedziska mieszczą się w jego granicach.` + (state.wild.canopy && n < state.wild.canopyCount ? ` Zadaszenia: mieści się ${n} z ${state.wild.canopyCount}.` : ''); }
+  else $('#plot-note').textContent = fits ? 'Wymiary zapisujemy do zapytania. Model zachowuje aktualny rozmiar.' : `Nawierzchnia ${L} × ${W} m nie mieści się w podanym placu. Potrzebne jest indywidualne dopasowanie; model pozostaje bez zmian.`;
+  const selectedPattern = isGf() ? gfOf() : null;
+  $('#studio-family').value = selectedPattern?.fam || '';
+  $('#studio-variant').value = String(selectedPattern?.v || 1);
+  $('#studio-variant').disabled = !selectedPattern;
   for (const id of ['pattern', 'light']) $$(`#${id} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === state[id])));
   $$('#seat-select button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.value) === selected)));
+  for (const o of seatObjects) o.children.filter(c => c.userData.selectionRing).forEach(c => { c.visible = o.userData.seat === selected; });
   const seat = state.seats[selected]; $('#seat-visible').checked = seat.visible; $('#seat-x').value = seat.x; $('#seat-z').value = seat.z; $('#remove-art').hidden = !state.art;
   renderPalettes(); renderSlots();
 }
-function renderPalettes() { $('#palettes').innerHTML = Object.entries(palettes).map(([id, p]) => `<button class="palette" data-palette="${id}" aria-pressed="${id === state.palette}"><span class="swatches">${p.colors.slice(0, 4).map((c) => `<i style="background:${c}"></i>`).join('')}</span><span><strong>${p.name}</strong><small>${p.note}</small></span></button>`).join(''); }
+let morePalettes = false;
+function renderPalettes() { const entries = Object.entries(palettes); const visible = WILD_MODE && !morePalettes ? entries.filter(([id],i) => i < 6 || id === state.palette) : entries; $('#palettes').innerHTML = visible.map(([id, p]) => `<button class="palette" data-palette="${id}" aria-pressed="${id === state.palette}"><span class="swatches">${p.colors.slice(0, 4).map((c) => `<i style="background:${c}"></i>`).join('')}</span><span><strong>${p.name}</strong><small>${p.note}</small></span></button>`).join('') + (WILD_MODE ? `<button type="button" class="palette-more" data-more-palettes>${morePalettes ? 'Mniej palet' : 'Więcej palet'}</button>` : ''); }
 function renderGf() { $('#gf-pattern').innerHTML = GF.map(([fam, v, name]) => `<button data-value="gf:${fam}:${v}" aria-pressed="${state.pattern === 'gf:' + fam + ':' + v}">${name}</button>`).join(''); }
 function renderArrangements() {
   const box = $('#arrangements'); if (!box) return; box.hidden = !ARRANGEMENTS.length;
@@ -176,21 +356,31 @@ function updateLinks() {
   if (KIND === 'net') parts.push(`siatka ${state.net === 'gradient' ? 'Color Net (paleta)' : 'jednolita'}`);
   if (KIND === 'table') parts.push(`stół ${state.board === 'plain' ? 'jednolity' : 'Art Table (wzór)'}`);
   if (KIND === 'goals' && state.goal) parts.push('bramki' + (state.board === 'pattern' ? ' z okleiną Goal Skins' : ''));
-  if (state.fence) parts.push('ogrodzenie'); parts.push(`siedziska: ${state.seatType === 'bench' ? 'ławki' : 'Petal Seat'}`);
+  if (state.fence) parts.push(`ogrodzenie: ${{welded: 'panel zgrzewany', 'sports-net': 'siatka sportowa', vertical: 'pionowe pręty'}[state.fenceType] || 'panel zgrzewany'}, kolor ${state.fenceColor}, wejście 1,4 m`); parts.push(`siedziska: ${state.seatType === 'bench' ? 'ławki' : 'Petal Seat'}`);
+  if (WILD_MODE) parts.push(`Wild Bloom: bramki ${state.wild.goals}, kosze ${state.wild.hoops}, siedziska ${state.wild.seatCount}, drzewa ${state.trees ? state.wild.treeCount : 0}, mural ${state.wild.mural ? 'tak' : 'nie'}, balustrada ${state.wild.railing ? 'tak' : 'nie'}, zadaszenia ${state.wild.canopy ? state.wild.canopyCount : 0}, kolory: bramki ${state.wild.accent}, mural ${state.wild.muralTint}, balustrada ${state.wild.railingColor}, siedziska ${state.wild.seatColor}, zadaszenie ${state.wild.canopyColor}, drzewa ${state.wild.treeColor}`);
+  if (state.plot) parts.push(`wymiary placu podane przez klienta ${state.plot.length} × ${state.plot.width} m`);
+  if (WILD_MODE) { const ps = plotSize(); parts.push(`model otoczenia ${ps.PX} × ${ps.PZ} m; pole gry 28 × 15 m; nawierzchnia 32 × 19 m`); }
   const arr = state.arrangement !== null && ARRANGEMENTS[state.arrangement] ? ` (aranżacja ${ARRANGEMENTS[state.arrangement].name})` : '';
-  $('#to-inquiry').href = 'https://www.gamefields.eu/kontakt/?produkt=' + encodeURIComponent(`Gamefields Lab · ${S.name} ${L} × ${W} m${arr}: ${parts.join(', ')}. Personalizacja do indywidualnej wyceny.`);
+  let projectLink = ''; if (JSON.stringify(state).length < 9000) { const bytes=new TextEncoder().encode(JSON.stringify(state)); let raw=''; for(const b of bytes) raw+=String.fromCharCode(b); const url=new URL(location.href); url.hash='projekt='+btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); projectLink=' Projekt: '+url.href; }
+  if (ARTIST) $('#price-estimate').innerHTML = ''; else { const area=paintArea(L*W), tier=paintTierId(), t=PAINT_PRICES[tier], total=paintTotal(area,t.netPerM2); $('#price-estimate').innerHTML=TURF ? 'Wycena nawierzchni i wyposażenia indywidualnie.' : `<strong>Malowanie od ${total.toLocaleString('pl-PL')} zł netto</strong> · ${t.label}, ${t.netPerM2} zł/m² × ${area.toLocaleString('pl-PL')} m² (z zapasem 10%). <span title="${PAINT_NOTES.join(' ')}">Netto + 23% VAT, bez napraw podłoża.</span> <a href="https://www.gamefields.eu/studio/?surface=${S.id}" target="_top">Cennik w Studio ↗</a>`; }
+  $('#to-inquiry').href = 'https://www.gamefields.eu/kontakt/?produkt=' + encodeURIComponent(`Gamefields Lab · ${S.name} ${L} × ${W} m${arr}: ${parts.join(', ')}. Personalizacja do indywidualnej wyceny.${projectLink}`);
 }
 /* saved variants: per sport; basketball 3×3 keeps the first Lab's keys */
-function slotKey(i) { return S.id === 'basketball-3x3' ? 'gamefields-lab-prototype-v1-' + i : `gamefields-lab-${S.id}-v1-` + i; }
+function slotKey(i) { return WILD_MODE ? 'gamefields-lab-wild-bloom-v1-' + i : S.id === 'basketball-3x3' ? 'gamefields-lab-prototype-v1-' + i : `gamefields-lab-${S.id}-v1-` + i; }
 function slotRead(i) { try { return JSON.parse(localStorage.getItem(slotKey(i)) || 'null'); } catch { return null; } }
 function renderSlots() { $('#slots').innerHTML = [1, 2, 3].map((i) => { const s = slotRead(i); return `<div class="slot"><div>Wariant ${i}<small>${s ? 'Zapisany na tym urządzeniu' : 'Puste miejsce'}</small></div><button data-save="${i}">Zapisz</button><button data-load="${i}" ${s ? '' : 'disabled'}>Wczytaj</button></div>`; }).join(''); }
 function save(i) { try { localStorage.setItem(slotKey(i), JSON.stringify({version: 1, sport: S.id, state})); $('#storage-status').textContent = 'Zapisano wariant ' + i + '.'; renderSlots(); } catch { $('#storage-status').textContent = 'Nie udało się zapisać. Zmniejsz obraz lub zwolnij miejsce w przeglądarce.'; } }
-function load(i) { const v = slotRead(i); if (!v || v.version !== 1 || !v.state || !Array.isArray(v.state.seats)) return; state = {...initial(), ...v.state}; if (!palettes[state.palette]) state.palette = 'wild'; selected = 0; rebuild(); $('#storage-status').textContent = 'Wczytano wariant ' + i + '.'; }
+function load(i) { const v = slotRead(i); if (!v || v.version !== 1 || !v.state || !Array.isArray(v.state.seats)) return; state = {...initial(), ...v.state, wild: {...initial().wild, ...v.state.wild}}; if (!palettes[state.palette]) state.palette = 'wild'; selected = 0; rebuild(); $('#storage-status').textContent = 'Wczytano wariant ' + i + '.'; }
 function tab(id) { $$('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id))); $$('[data-body]').forEach((s) => { s.hidden = s.dataset.body !== id; }); }
 
 /* sport-specific labels and controls */
-document.title = `Gamefields Lab · ${S.name}`;
-$('#sport-eyebrow').textContent = `TWOJA PRZESTRZEŃ · ${S.name.toUpperCase()} · ${String(L).replace('.', ',')} × ${String(W).replace('.', ',')} M`;
+let elementPreview = null, elementChoice = null;
+setupElementEditor();
+document.title = WILD_MODE ? 'Gamefields Lab · Wild Bloom' : `Gamefields Lab · ${S.name}`;
+$('#wild-controls').hidden = !WILD_MODE;
+if (WILD_MODE) $('#seat-select').innerHTML = Array.from({length: 6}, (_, i) => `<button data-value="${i}">${i + 1}</button>`).join('');
+if (WILD_MODE) { $('#to-studio').textContent = 'Otwórz boisko w Studio 3D'; $('#to-studio').title = 'Studio nie przenosi jeszcze wszystkich elementów otoczenia z Lab.'; }
+$('#sport-eyebrow').textContent = WILD_MODE ? 'WILD BLOOM · POLE 28 × 15 M · NAWIERZCHNIA 32 × 19 M · OTOCZENIE 50 × 32 M' : `TWOJA PRZESTRZEŃ · ${S.name.toUpperCase()} · ${String(L).replace('.', ',')} × ${String(W).replace('.', ',')} M`;
 const boardSel = $('#board'), boardLabel = boardSel.closest('label');
 if (KIND === 'basket') { /* unchanged */ }
 else if (KIND === 'table') { boardLabel.firstChild.textContent = 'Stół'; boardSel.innerHTML = '<option value="pattern">Art Table · wzór z boiska</option><option value="plain">Jednolity</option>'; }
@@ -200,34 +390,128 @@ const netLabel = $('#net').closest('label'); netLabel.firstChild.textContent = K
 if (KIND === 'table') netLabel.hidden = true;
 $('#goal').closest('label').hidden = KIND !== 'goals';
 $('#kit-heading').textContent = {basket: 'Tablica i siatka', net: 'Siatka', table: 'Stół do teqballa', goals: 'Bramki i siatki'}[KIND];
-for (const [id, lo, hi] of [['seat-x', -L / 2 - 2, L / 2 + 2], ['seat-z', -W / 2 - 6, W / 2 + 6]]) { $('#' + id).min = String(Math.floor(lo)); $('#' + id).max = String(Math.ceil(hi)); }
+for (const [id, lo, hi] of (WILD_MODE ? [['seat-x', -24, 24], ['seat-z', -15, 15]] : [['seat-x', -L / 2 - 2, L / 2 + 2], ['seat-z', -W / 2 - 6, W / 2 + 6]])) { $('#' + id).min = String(Math.floor(lo)); $('#' + id).max = String(Math.ceil(hi)); }
 if (TURF) { $('#pattern').hidden = true; $('#gf-pattern').hidden = true; $$('.gf-sub').forEach((e) => { e.hidden = true; }); }
+$('#studio-family').innerHTML = '<option value="">Wybierz wzór</option>' + FAMILIES.map((f) => `<option value="${f.id}">${f.name}</option>`).join('');
+$('#studio-variant').innerHTML = Array.from({length: 12}, (_, i) => `<option value="${i + 1}">Wariant ${i + 1}</option>`).join('');
+$('#studio-family').closest('.studio-catalog').hidden = TURF;
 
 try {
   scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(36, 1, .1, 400); camera.position.set(25 * CAM, 27 * CAM, 34 * CAM);
-  renderer = new THREE.WebGLRenderer({antialias: true, alpha: false}); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2; view.appendChild(renderer.domElement);
+  renderer = new THREE.WebGLRenderer({antialias: true, alpha: false}); renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2; view.appendChild(renderer.domElement);
   controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 0, 0); controls.enableDamping = true; controls.minDistance = 15 * CAM; controls.maxDistance = 65 * SCALE; controls.maxPolarAngle = Math.PI * .48;
   ambient = new THREE.HemisphereLight('#e5eeff', '#60554f', 1.7); scene.add(ambient);
-  sun = new THREE.DirectionalLight('#fff3de', 2.6); sun.position.set(-15 * SCALE, 25 * SCALE, 12 * SCALE); sun.shadow.bias = -.0002; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera, R = Math.max(L, W) * 1.1 + 8; sc.left = sc.bottom = -R; sc.right = sc.top = R; sc.far = 120 * SCALE; scene.add(sun);
+  sun = new THREE.DirectionalLight('#fff3de', 2.6); sun.position.set(-15 * SCALE, 25 * SCALE, 12 * SCALE); sun.shadow.bias = -.0002; sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); const sc = sun.shadow.camera, R = Math.max(L, W) * 1.1 + 8; sc.left = sc.bottom = -R; sc.right = sc.top = R; sc.far = 120 * SCALE; scene.add(sun);
   lights = new THREE.Group(); for (const [x, z] of [[-L / 2 - 1, -W / 2 - 1], [L / 2 + 1, -W / 2 - 1], [-L / 2 - 1, W / 2 + 1], [L / 2 + 1, W / 2 + 1]]) { const l = new THREE.PointLight('#dce6ff', 90, 28 * SCALE); l.position.set(x, 6, z); lights.add(l); } scene.add(lights);
-  const resize = () => { const w = view.clientWidth, h = view.clientHeight; if (!w || !h) return; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); }; new ResizeObserver(resize).observe(view); resize();
-  rebuild(); renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  const resize = () => { const w = view.clientWidth, h = view.clientHeight; if (!w || !h) return; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); requestRender(); }; new ResizeObserver(resize).observe(view); resize();
+  frameFront();
+  controls.addEventListener('change', requestRender); THREE.DefaultLoadingManager.onLoad = requestRender; rebuild(); historyReady = true; lastSnapshot = JSON.stringify(state); commitProject(); requestRender();
 } catch (e) { console.error(e); $('#fallback').hidden = false; }
 
 $$('[data-tab]').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
 $('#save-shortcut').addEventListener('click', () => tab('warianty'));
-$('#palettes').addEventListener('click', (e) => { const b = e.target.closest('[data-palette]'); if (!b) return; state.palette = b.dataset.palette; state.base = TURF ? state.base : baseOf(state.palette); state.arrangement = null; rebuild(); });
+$('#palettes').addEventListener('click', (e) => { if(e.target.closest('[data-more-palettes]')) { morePalettes = !morePalettes; renderPalettes(); return; } const b = e.target.closest('[data-palette]'); if (!b) return; state.palette = b.dataset.palette; state.base = TURF ? state.base : baseOf(state.palette); state.arrangement = null; rebuild(); });
 $('#arrangement-list')?.addEventListener('click', (e) => { const b = e.target.closest('[data-arrangement]'); if (b) applyArrangement(Number(b.dataset.arrangement)); });
 $('#gf-pattern').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.pattern = b.dataset.value; state.art = null; state.arrangement = null; if (KIND === 'basket' && state.board === 'art') state.board = 'pattern'; rebuild(); });
-$('#base-color').addEventListener('input', (e) => { state.base = e.target.value; applyCourt(); });
+function selectStudioPattern() { const family = $('#studio-family').value; if (!FAMILIES.some((f) => f.id === family)) return; const variant = Math.max(1, Math.min(12, Number($('#studio-variant').value) || 1)); state.pattern = `gf:${family}:${variant}`; state.art = null; state.arrangement = null; if (KIND === 'basket' && state.board === 'art') state.board = 'pattern'; rebuild(); }
+$('#studio-family').addEventListener('change', selectStudioPattern);
+$('#studio-variant').addEventListener('change', selectStudioPattern);
+$('#base-color').addEventListener('input', (e) => { state.base = e.target.value; applyCourt(); requestRender(); });
 for (const id of ['pattern', 'light']) $('#' + id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state[id] = b.dataset.value; if (id === 'pattern') { state.art = null; state.arrangement = null; } rebuild(); });
-for (const [id, key] of [['board', 'board'], ['net', 'net'], ['seat-type', 'seatType'], ['fence', 'fence'], ['trees', 'trees'], ['goal', 'goal']]) $('#' + id).addEventListener('change', (e) => { state[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; rebuild(); });
-$('#seat-select').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; selected = Number(b.dataset.value); sync(); });
-for (const [id, key] of [['seat-x', 'x'], ['seat-z', 'z'], ['seat-visible', 'visible']]) $('#' + id).addEventListener('input', (e) => { state.seats[selected][key] = e.target.type === 'checkbox' ? e.target.checked : Number(e.target.value); const o = seatObjects[selected]; if (o) { o.position.set(state.seats[selected].x, 0, state.seats[selected].z); o.visible = state.seats[selected].visible; } });
+for (const [id, key] of [['board', 'board'], ['net', 'net'], ['seat-type', 'seatType'], ['fence', 'fence'], ['fence-type', 'fenceType'], ['fence-color', 'fenceColor'], ['trees', 'trees'], ['goal', 'goal']]) $('#' + id).addEventListener('change', (e) => { state[key] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; rebuild(); });
+$('#wild-controls').addEventListener('change', (e) => { const el = e.target.closest('[data-wild]'); if (!el) return; const key = el.dataset.wild; state.wild[key] = el.type === 'checkbox' ? el.checked : el.tagName === 'SELECT' ? Number(el.value) : el.value; rebuild(); });
+for (const [id,key] of [['plot-length','length'],['plot-width','width']]) $('#'+id).addEventListener('change', e=>{const v=Number(e.target.value); if(!Number.isFinite(v)||v<1||v>300){sync();return;} state.plot={...state.plot,[key]:v}; if (WILD_MODE) { rebuild(); frameFront(); } else { sync();updateLinks();commitProject(); } });
+$('#seat-select').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; selected = Number(b.dataset.value); sync(); requestRender(); });
+for (const [id, key] of [['seat-x', 'x'], ['seat-z', 'z'], ['seat-visible', 'visible']]) $('#' + id).addEventListener('input', (e) => { state.seats[selected][key] = e.target.type === 'checkbox' ? e.target.checked : Number(e.target.value); const o = seatObjects[selected]; if (o) { o.position.set(state.seats[selected].x, 0, state.seats[selected].z); o.visible = state.seats[selected].visible; } requestRender(); });
 $('#slots').addEventListener('click', (e) => { if (e.target.dataset.save) save(Number(e.target.dataset.save)); if (e.target.dataset.load) load(Number(e.target.dataset.load)); });
 $('#reset').addEventListener('click', () => { state = initial(); selected = 0; rebuild(); });
-$('#view-reset').addEventListener('click', () => { camera.position.set(25 * CAM, 27 * CAM, 34 * CAM); controls.target.set(0, 0, 0); controls.update(); });
+function frameFront() { const d = 1.15 * (WILD_MODE ? Math.max(plotSize().PX, plotSize().PZ * 1.45) : L) * Math.max(1, 1.4 / camera.aspect); camera.position.set(0, d, d); controls.target.set(0, 0, 0); controls.update(); }
+$('#view-reset').addEventListener('click', frameFront);
 $('#top-view').addEventListener('click', () => { camera.position.set(0, 42 * CAM, .01); controls.target.set(0, 0, 0); controls.update(); });
-$('#art-file').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (!f) return; if (f.size > 1024 * 1024 || !['image/png', 'image/jpeg', 'image/webp'].includes(f.type)) { alert('Wybierz plik PNG, JPG lub WebP o wielkości do 1 MB.'); e.target.value = ''; return; } const r = new FileReader(); r.onload = () => { state.art = r.result; state.arrangement = null; applyCourt(); sync(); }; r.readAsDataURL(f); });
-$('#remove-art').addEventListener('click', () => { state.art = null; $('#art-file').value = ''; applyCourt(); sync(); });
-if (ARRANGEMENTS.length && new URLSearchParams(location.search).has('sport')) applyArrangement(0);
+$('#art-file').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (!f) return; if (f.size > 1024 * 1024 || !['image/png', 'image/jpeg', 'image/webp'].includes(f.type)) { alert('Wybierz plik PNG, JPG lub WebP o wielkości do 1 MB.'); e.target.value = ''; return; } const r = new FileReader(); r.onload = () => { state.art = r.result; state.arrangement = null; applyCourt(); sync(); commitProject(); requestRender(); }; r.readAsDataURL(f); });
+$('#remove-art').addEventListener('click', () => { state.art = null; $('#art-file').value = ''; applyCourt(); sync(); commitProject(); requestRender(); });
+if (!restoredProject && ARRANGEMENTS.length && new URLSearchParams(location.search).has('sport')) applyArrangement(0);
+
+{
+  document.addEventListener('input', () => { clearTimeout(historyTimer); historyTimer = setTimeout(commitProject, 250); });
+  document.addEventListener('change', () => { clearTimeout(historyTimer); historyTimer = setTimeout(commitProject, 250); });
+  $('#undo').addEventListener('click', () => moveHistory(undoStack,redoStack));
+  $('#redo').addEventListener('click', () => moveHistory(redoStack,undoStack));
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='z' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); e.shiftKey ? moveHistory(redoStack,undoStack) : moveHistory(undoStack,redoStack); } });
+  $('#reset').addEventListener('click', () => { $('#project-status').textContent = 'Zresetowano. Możesz cofnąć zmianę.'; });
+  $('#copy-project').addEventListener('click', async () => { const bytes = new TextEncoder().encode(JSON.stringify(state)); if (bytes.length > 12000) { $('#project-status').textContent = 'Własny obraz jest za duży do linku. Usuń obraz, aby udostępnić pozostałe ustawienia.'; return; } let raw=''; for (const b of bytes) raw+=String.fromCharCode(b); const url=new URL(location.href); url.hash='projekt='+btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); try { await navigator.clipboard.writeText(url.href); $('#project-status').textContent='Skopiowano link do projektu.'; } catch { $('#project-status').textContent='Nie udało się skopiować linku w tej przeglądarce.'; } });
+  document.querySelector('.tabs').addEventListener('keydown',e=>{ if (!['ArrowLeft','ArrowRight'].includes(e.key)) return; const buttons=$$('[data-tab]'), i=buttons.indexOf(document.activeElement); if(i<0)return; e.preventDefault(); const b=buttons[(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length]; b.focus(); tab(b.dataset.tab); });
+}
+$$('[data-camera]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.camera, d=WILD_MODE?50:L; if(k==='perspective') return frameFront(); if(k==='top') camera.position.set(0,d*1.35,.01); if(k==='bench') camera.position.set(0,5,d*.55); if(k==='balcony') camera.position.set(-d*.45,d*.65,d*.6); controls.target.set(0,0,0); controls.update(); requestRender(); }));
+if (renderer) {
+  const canvas=renderer.domElement, ray=new THREE.Raycaster(), pointer=new THREE.Vector2(), plane=new THREE.Plane(new THREE.Vector3(0,1,0),0), point=new THREE.Vector3();
+  let dragging=false;
+  function setRay(e){const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);}
+  canvas.addEventListener('pointerdown',e=>{ if(e.button!==0)return; setRay(e); const hits=ray.intersectObjects(seatObjects.filter(o=>o.visible),true); if(!hits.length)return; let o=hits[0].object;while(o && o.userData.seat===undefined)o=o.parent;if(!o)return; selected=o.userData.seat;dragging=true;controls.enabled=false;canvas.setPointerCapture(e.pointerId);sync();e.stopImmediatePropagation(); },true);
+  canvas.addEventListener('pointermove',e=>{if(!dragging)return;setRay(e);if(!ray.ray.intersectPlane(plane,point))return;const seat=state.seats[selected];seat.x=Math.max(WILD_MODE ? -24 : -L/2-2,Math.min(WILD_MODE ? 24 : L/2+2,Math.round(point.x*2)/2));seat.z=Math.max(WILD_MODE ? -15 : -W/2-6,Math.min(WILD_MODE ? 15 : W/2+6,Math.round(point.z*2)/2));seatObjects[selected].position.set(seat.x,0,seat.z);$('#seat-x').value=seat.x;$('#seat-z').value=seat.z;requestRender();},true);
+  function endDrag(){if(!dragging)return;dragging=false;controls.enabled=true;commitProject();}canvas.addEventListener('pointerup',endDrag,true);canvas.addEventListener('pointercancel',endDrag,true);
+}
+
+/* An isolated view uses the same meshes and materials as the live scene. */
+
+function setupElementEditor() {
+  const host = document.querySelector('[data-body="elementy"]');
+  host.insertAdjacentHTML('afterbegin', `<div class="element-editor"><div class="section-label"><span>EDYTOR ELEMENTÓW</span><strong>Wybierz element</strong></div><div class="element-choices" role="group" aria-label="Wybór elementu"><button type="button" data-element="hoop">Kosz</button><button type="button" data-element="goal">Bramka</button><button type="button" data-element="fence">Ogrodzenie</button><button type="button" data-element="seat">Siedzisko</button><button type="button" data-element="tree">Zieleń</button>${WILD_MODE ? '<button type="button" data-element="mural">Mural</button><button type="button" data-element="railing">Balustrada</button><button type="button" data-element="canopy">Zadaszenie</button>' : ''}</div><div id="element-preview" hidden><div class="element-preview-heading"><strong id="element-title"></strong><span>Obracaj model palcem lub myszą</span></div><div id="element-canvas" aria-label="Podgląd 3D wybranego elementu"></div><p id="element-empty" class="hint" hidden>Ten element jest wyłączony lub nie występuje w wybranej dyscyplinie.</p><div id="element-options"></div></div><div class="divider"></div></div>`);
+  host.querySelector('.element-choices').addEventListener('click',e=>{const b=e.target.closest('[data-element]'); if(!b)return; elementChoice=b.dataset.element; refreshElementPreview();});
+}
+function refreshElementPreview() {
+  if (!elementChoice || !world || !renderer) return;
+  const host=$('#element-preview'), canvasHost=$('#element-canvas'), empty=$('#element-empty');host.hidden=false;
+  const names={hoop:'Kosz',goal:'Bramka',fence:'Ogrodzenie',seat:'Siedzisko',tree:'Zieleń',mural:'Mural',railing:'Balustrada',canopy:'Zadaszenie'}; $('#element-title').textContent=names[elementChoice];
+  $$('.element-choices button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.element===elementChoice)));
+  let source=null;world.traverse(o=>{if(!source && o.name==='editor-'+elementChoice && o.visible)source=o;});
+  const enabled=!!source && source.children.length>0; empty.hidden=enabled;canvasHost.hidden=!enabled;
+  if (elementPreview) { elementPreview.controls.dispose(); elementPreview.renderer.dispose(); canvasHost.replaceChildren(); elementPreview=null; }
+  const opts=$('#element-options'); opts.replaceChildren();
+  function control(label,original) { if (!original) return; const wrapper=document.createElement('label'); wrapper.textContent=label; const copy=original.cloneNode(true); copy.removeAttribute('id'); if(copy.type==='checkbox')copy.checked=original.checked; else copy.value=original.value; copy.addEventListener('change',()=>{if(original.type==='checkbox')original.checked=copy.checked;else original.value=copy.value;original.dispatchEvent(new Event('change',{bubbles:true}));}); wrapper.append(copy); opts.append(wrapper); }
+  if(elementChoice==='fence'){control('Pokaż ogrodzenie',$('#fence'));control('Rodzaj ogrodzenia',$('#fence-type'));control('Kolor ogrodzenia',$('#fence-color'));}
+  if(elementChoice==='hoop'){if(WILD_MODE)control('Liczba koszy',$('[data-wild="hoops"]')); control('Tablica',$('#board'));control('Siatka',$('#net'));}
+  if(elementChoice==='goal'){if(WILD_MODE){control('Liczba bramek',$('[data-wild="goals"]'));control('Kolor bramki',$('[data-wild="accent"]'));}else if(KIND==='goals'){control('Pokaż bramki',$('#goal'));control('Wykończenie',$('#board'));}control('Siatka',$('#net'));}
+  if(elementChoice==='seat'){control('Typ siedziska',$('#seat-type'));if(WILD_MODE){control('Liczba siedzisk',$('[data-wild="seatCount"]'));control('Kolor siedziska',$('[data-wild="seatColor"]'));}}
+  if(elementChoice==='tree'){control('Pokaż drzewa',$('#trees'));if(WILD_MODE){control('Liczba drzew',$('[data-wild="treeCount"]'));control('Kolor drzew',$('[data-wild="treeColor"]'));}}
+  if(elementChoice==='mural'){control('Pokaż mural',$('[data-wild="mural"]'));control('Odcień muralu',$('[data-wild="muralTint"]'));}
+  if(elementChoice==='railing'){control('Pokaż balustradę',$('[data-wild="railing"]'));control('Kolor balustrady',$('[data-wild="railingColor"]'));}
+  if(elementChoice==='canopy'){control('Pokaż zadaszenie',$('[data-wild="canopy"]'));control('Liczba zadaszeń',$('[data-wild="canopyCount"]'));control('Kolor zadaszenia',$('[data-wild="canopyColor"]'));}
+  if(!enabled)return;
+  try {
+    const scene2=new THREE.Scene(); scene2.background=new THREE.Color('#f3f0eb');const clone=source.clone(true);clone.traverse(o=>{if(o.userData.selectionRing)o.visible=false;});const bbox=new THREE.Box3().setFromObject(clone),center=bbox.getCenter(new THREE.Vector3()),size=bbox.getSize(new THREE.Vector3());clone.position.sub(center);scene2.add(clone);
+    scene2.add(new THREE.HemisphereLight('#ffffff','#81766a',2));const lamp=new THREE.DirectionalLight('#ffffff',2);lamp.position.set(5,8,7);scene2.add(lamp);
+    const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.outputColorSpace=THREE.SRGBColorSpace;canvasHost.append(r.domElement);const camera2=new THREE.PerspectiveCamera(35,1,.01,500);const extent=Math.max(size.x,size.y,size.z,1);camera2.position.set(extent*1.25,extent*.65,extent*1.55);const c=new OrbitControls(camera2,r.domElement);c.enableDamping=true;
+    let pending=false;const draw=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;if(!elementPreview)return;c.update();r.render(scene2,camera2);});};c.addEventListener('change',draw);const width=canvasHost.clientWidth||280,height=canvasHost.clientHeight||190;r.setSize(width,height,false);camera2.aspect=width/height;camera2.updateProjectionMatrix();elementPreview={renderer:r,controls:c,draw};draw();
+  } catch(e){console.error('Podgląd elementu:',e);empty.hidden=false;empty.textContent='Nie udało się uruchomić podglądu elementu.';}
+}
+if (renderer) {
+  const canvas=renderer.domElement, ray=new THREE.Raycaster(), pointer=new THREE.Vector2(); let down=null;
+  canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
+  canvas.addEventListener('pointerup',e=>{if(!down || Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){down=null;return;}down=null;const rect=canvas.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(world.children,true);for(const hit of hits){let o=hit.object;while(o && o!==world && !/^editor-(hoop|goal|fence|seat|tree|mural|railing|canopy)$/.test(o.name))o=o.parent;if(o && o!==world){elementChoice=o.name.slice(7);tab('elementy');refreshElementPreview();break;}}});
+}
+
+/* v222: artist mode handlers */
+if (ARTIST) {
+  const status = (t) => { $('#artist-status').textContent = t; };
+  $('#artist-file').addEventListener('change', (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    if (f.size > 8 * 1024 * 1024) { status('Plik jest większy niż 8 MB. Wgraj lżejszy podgląd kafla.'); return; }
+    const img = new Image();
+    img.onload = () => {
+      artistTile = img; state.pattern = 'bloom'; state.art = null; if (KIND === 'basket' && state.board === 'plain') state.board = 'pattern';
+      rebuild();
+      const w = img.naturalWidth, h = img.naturalHeight, notes = [];
+      if (w && h && Math.abs(w - h) > 2) notes.push('kafel nie jest kwadratowy — zostanie rozciągnięty');
+      if (w && w < 1000) notes.push('rozdzielczość poniżej 1000 px — podgląd może być nieostry');
+      status(`Wczytano: ${f.name}${w ? ` (${w} × ${h} px)` : ''}.` + (notes.length ? ' Uwaga: ' + notes.join('; ') + '.' : ' Sprawdź łączenia kafli na boisku i muralu.'));
+    };
+    img.onerror = () => status('Nie udało się odczytać pliku. Użyj PNG, JPG, WebP lub SVG.');
+    img.src = URL.createObjectURL(f);
+  });
+  $('#artist-size').addEventListener('input', (e) => { artistTileM = Number(e.target.value); $('#artist-size-val').textContent = String(artistTileM).replace('.', ',') + ' m'; if (artistTile) { ground.material.map = drawCourt(null); ground.material.needsUpdate = true; requestRender(); } });
+  $('#artist-shot').addEventListener('click', () => {
+    try { renderer.render(scene, camera); const a = document.createElement('a'); a.href = renderer.domElement.toDataURL('image/png'); a.download = 'gamefields-podglad-wzoru.png'; document.body.append(a); a.click(); a.remove(); status('Zapisano podgląd PNG. Dołącz go do zgłoszenia.'); }
+    catch { status('Nie udało się zapisać podglądu w tej przeglądarce.'); }
+  });
+}

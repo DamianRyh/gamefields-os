@@ -107,7 +107,7 @@ for i, sid in enumerate(ORDER):
         else:
             studio = f"/studio/?surface={sid}&pattern={lk['familyId']}&variant={lk['variant']}&palette={lk['paletteId']}"
             label, sw = f"{lk['name']} · {PAL[lk['paletteId']]['name']}", sorted(PAL[lk["paletteId"]]["colors"], key=lum)
-        looks.append({"src": UP + lk["file"], "alt": f"{name}: nawierzchnia {label}", "bg": bg, "ink": ink, "name": label, "studio": studio, "sw": sw})
+        looks.append({"src": UP.replace("2026/11/", lk.get("dir", "2026/11") + "/") + lk["file"], "alt": f"{name}: nawierzchnia {label}", "bg": bg, "ink": ink, "name": label, "studio": studio, "sw": sw})
     cards.append({"i": i + 1, "id": sid, "name": name, "s": s, "area": area, "plain": plain, "painted": painted, "looks": looks})
 
 

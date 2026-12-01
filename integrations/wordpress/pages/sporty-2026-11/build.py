@@ -28,6 +28,7 @@ STUDIO = HERE.parents[2] / "studio"
 CAT = {s["id"]: s for s in json.loads((STUDIO / "canvas-editor" / "public" / "sport-surfaces" / "catalog.json").read_text(encoding="utf-8"))["items"]}
 LOOKS = json.loads((HERE.parents[1] / "homepage" / "sporty-2026-11" / "renders" / "looks.json").read_text(encoding="utf-8"))
 IMG = UP + "2026/11/"
+img_url = lambda lk: UP + lk.get("dir", "2026/11") + "/" + lk["file"]  # media library folder = upload month (looks.json "dir")
 RATE = BASE["rateNetPerM2"]
 PAINT = {v["id"]: v for v in FIN["variants"]}
 TIER = ["Standard", "Standard+", "Premium"]
@@ -141,8 +142,6 @@ def plan_svg(s):
 EXTRA = """
 .gsp2-hero figure{margin:0;border-radius:22px;background:var(--card);display:grid;place-items:center;padding:clamp(12px,2vw,28px);min-height:clamp(280px,32vw,460px)}
 .gsp2-hero figure img{width:100%;height:auto;max-height:430px;object-fit:contain;filter:drop-shadow(0 26px 34px rgba(28,9,18,.18))}
-.gsp2-lab{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}.gsp2-lab iframe{display:block;width:100%;height:min(820px,88vh);border:0}
-@media (max-width:760px){.gsp2-lab iframe{height:1100px}}
 .gsp2-looks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .gsp2-looks a{display:grid;height:100%;border-radius:18px;overflow:hidden;text-decoration:none;background:var(--c);color:#1C0912;transition:transform .25s ease}
 .gsp2-looks a:hover{transform:translateY(-3px)}
@@ -205,6 +204,19 @@ if(fit){var o=fit.querySelector('output');fit.addEventListener('input',function(
 </script>"""
 
 
+LAB_CSS = ".gf-sport-lab .gf-lab-intro{max-width:780px;margin-bottom:24px}.gf-sport-lab .gf-lab-intro h2{margin-bottom:12px}.gf-sport-lab .gf-lab-frame{display:block;width:100%;height:1050px;border:1px solid #dfd4d9;border-radius:20px;background:#fff}.gf-sport-lab .gf-lab-link{display:inline-block;margin-top:14px;color:#6035ff;font-weight:700}.gf-sport-lab .gf-lab-note{font-size:14px;margin-top:12px}@media(max-width:700px){.gf-sport-lab .gf-lab-frame{height:1550px}}"
+
+
+def lab_section(sid):
+    """Gamefields Lab of the sport (added by ChatGPT on the live pages 30.11.2026; same markup for every sport)."""
+    what = "boiska " + DO[sid]
+    return (f'<section class="gfa-sec gf-sport-lab" id="studio-lab"><div class="w">\n<style>{LAB_CSS}</style>\n'
+            f'<div class="gf-lab-intro"><h2 class="d">Zaprojektuj przestrzeń w Gamefields Lab.</h2><p>Wybierz wzór, kolory i wyposażenie {what}, a następnie dopasuj jego otoczenie.</p></div>\n'
+            f'<iframe class="gf-lab-frame" title="Gamefields Lab — projekt {what}" src="{LAB}index.html?sport={sid}" loading="eager" allow="fullscreen" allowfullscreen></iframe>\n'
+            f'<a class="gf-lab-link" href="/gamefields-lab/?sport={sid}">Otwórz Gamefields Lab w pełnym widoku ↗</a><p class="gf-lab-note">Wizualizacja ma charakter koncepcyjny. Zapisane warianty pozostają w tej przeglądarce na tym urządzeniu.</p>\n'
+            '</div></section>\n')
+
+
 def page(sid):
     s = CAT[sid]
     slug, h1, short, pod, who, intro = PAGES[sid]
@@ -217,12 +229,12 @@ def page(sid):
     std = FIN["acrylic"]["variants"][0]["netPerM2"]
     pat = base + up100(area * std) + up100(area * SUR["pattern"])  # each item rounded, as in the Studio
     from_price = plain if turf else pat
-    hero_img = IMG + looks[0]["file"]
+    hero_img = img_url(looks[0])
     card = "#E9EFE6" if turf else "#F2E7D6"
 
     look_cards = "".join(
         f'<li><a href="/studio/?surface={sid}' + ("" if "turf" in lk else f'&amp;pattern={lk["familyId"]}&amp;variant={lk["variant"]}&amp;palette={lk["paletteId"]}') + f'" style="--c:{"#EDE9E3"}">'
-        f'<img src="{IMG}{lk["file"]}" alt="{html.escape(h1)}: {html.escape(lk["name"])}" width="1600" height="1000" loading="lazy" decoding="async">'
+        f'<img src="{img_url(lk)}" alt="{html.escape(h1)}: {html.escape(lk["name"])}" width="1600" height="1000" loading="lazy" decoding="async">'
         f'<span class="tx">{html.escape(lk["name"])}<span>Otwórz w Studio ↗</span></span></a></li>' for lk in looks)
 
     radio = lambda name, val, label, note, checked: (f'<label><input type="radio" name="{name}" value="{val}"{" checked" if checked else ""}>'
@@ -271,11 +283,12 @@ def page(sid):
           else "Kort do padla robię na sztucznej trawie: kolor trawy do wyboru, bez malowanego wzoru. Wzory Gamefields są dostępne na nawierzchniach malowanych i akrylowych.")),
     ]
     others = "".join(
-        f'<li><a href="/{PAGES[o][0]}/" style="--c:#EDE9E3"><img src="{IMG}{LOOKS[o][0]["file"]}" alt="" width="1600" height="1000" loading="lazy" decoding="async"><b>{html.escape(PAGES[o][1])}</b>'
+        f'<li><a href="/{PAGES[o][0]}/" style="--c:#EDE9E3"><img src="{img_url(LOOKS[o][0])}" alt="" width="1600" height="1000" loading="lazy" decoding="async"><b>{html.escape(PAGES[o][1])}</b>'
         f'<small>{num(CAT[o]["length"])} × {num(CAT[o]["width"])} m</small></a></li>' for o in ORDER if o != sid)
 
     body = f"""
 <div data-gsp2="{html.escape(json.dumps(data, ensure_ascii=False))}">
+{lab_section(sid)}
 <section class="gfb-hero gsp2-hero"><div class="w top">
   <div>
     <p class="gfb-crumbs"><a href="/nawierzchnie-sportowe/">Nawierzchnie sportowe</a> / {html.escape(short)}</p>
@@ -293,7 +306,7 @@ def page(sid):
   <div><dt>Gwarancja</dt><dd>12 mies.<small>i opieka po odbiorze</small></dd></div>
 </dl></div></section>
 
-<nav class="gfb-jump" aria-label="Na tej stronie"><div class="w"><ul><li><a href="#wyglad">Wygląd</a></li><li><a href="#lab">Studio Lab</a></li><li><a href="#wycena">Wycena</a></li><li><a href="#wymiary">Wymiary</a></li><li><a href="#zakres">Zakres</a></li><li><a href="#proces">Jak to działa</a></li><li><a href="#pytania">Pytania</a></li></ul></div></nav>
+<nav class="gfb-jump" aria-label="Na tej stronie"><div class="w"><ul><li><a href="#studio-lab">Gamefields Lab</a></li><li><a href="#wyglad">Wygląd</a></li><li><a href="#wycena">Wycena</a></li><li><a href="#wymiary">Wymiary</a></li><li><a href="#zakres">Zakres</a></li><li><a href="#proces">Jak to działa</a></li><li><a href="#pytania">Pytania</a></li></ul></div></nav>
 
 <section class="gfa-sec" id="wyglad"><div class="w">
   <div class="gfa-head"><h2 class="d">{"Trzy kolory trawy." if turf else "Twój wzór na polu gry."}</h2><p>{"Kort do padla na sztucznej trawie w kolorze do wyboru. Linie białe, czytelne z każdej strony siatki." if turf else "Trzy przykłady z kolekcji Gamefields. W Studio 3D zmienisz wzór, kompozycję i kolory, a cena policzy się sama. Ponad 1000 wzorów w kolekcji."}</p></div>
@@ -301,11 +314,7 @@ def page(sid):
   <ul class="gfa-links"><li><a href="/wzory-na-boisko/">Wszystkie wzory na boisko →</a></li></ul>
 </div></section>
 
-<section class="gfa-sec" id="lab"><div class="w">
-  <div class="gfa-head"><div><p class="k">Gamefields Lab · {html.escape(short)}</p><h2 class="d">Zaaranżuj swoje boisko.</h2></div><p>Boisko {DO[sid]} w 3D: wymiary i linie tej dyscypliny, {LAB_KIT[sid]}, ogrodzenie i siedziska. Wybierz aranżację albo wzór i paletę ze Studia, potem przenieś projekt do Studia 3D albo wyślij zapytanie. Wizualizacja koncepcyjna.</p></div>
-  <div class="gsp2-lab"><iframe src="{LAB}?sport={sid}&amp;v={LAB_V}" title="Gamefields Lab: {html.escape(h1)}" loading="lazy" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <ul class="gfa-links"><li><a href="{LAB}?sport={sid}&amp;v={LAB_V}" target="_blank" rel="noopener">Otwórz Lab na pełnym ekranie ↗</a></li></ul>
-</div></section>
+
 
 <section class="gfa-sec" id="wycena"><div class="w">
   <div class="gfa-head"><h2 class="d">Wycena w 30 sekund.</h2><p>Wybierz wykończenie i podłoże. Wynik możesz od razu wysłać w zapytaniu: dostanę wymiary, wariant i kwotę.</p></div>
