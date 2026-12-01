@@ -16,53 +16,10 @@ import math
 import pathlib
 import re
 
-HERE = pathlib.Path(__file__).resolve().parent
-TPL = (HERE / "koszykowka-3x3.live.html").read_text(encoding="utf-8")
-STYLE = re.search(r"<style>.*?</style>", TPL, re.S).group(0)
-FONT = 'font-family="GHInter,Inter,Arial,sans-serif"'
-INK, MUTED, LIME, GREEN, COURT, GRASS = "#47132D", "#6F5A66", "#D8FF77", "#28554F", "#2F6FB0", "#B9D98F"
-TABLE, NET, ORANGE, PINK = "#F4F1EC", "#47132D", "#F08A3C", "#F2457E"
-f = lambda v: f"{v:.1f}"
+from cards_common import *  # noqa: F401,F403  (STYLE, palette, svg/text/dim/badge/table_top, lvl/ul/leg/prof)
+import cards_common
 SLUG = "karty-sportow/teqball"
 URL = "https://www.gamefields.eu/" + SLUG + "/"
-
-
-def svg(vb, label, body, extra=""):
-    return f'<svg viewBox="{vb}" role="img" aria-label="{html.escape(label)}" {FONT}{extra}>{body}</svg>'
-
-
-def text(x, y, s, size=13, w=700, fill=INK, anchor="middle", extra=""):
-    return f'<text x="{f(x)}" y="{f(y)}" font-size="{size}" font-weight="{w}" fill="{fill}" text-anchor="{anchor}"{extra}>{html.escape(s)}</text>'
-
-
-def dim_h(x1, x2, y, label, below=True):
-    t = y + 18 if below else y - 8
-    return (f'<g stroke="{MUTED}" stroke-width="1.5"><line x1="{f(x1)}" y1="{f(y)}" x2="{f(x2)}" y2="{f(y)}"/>'
-            f'<line x1="{f(x1)}" y1="{f(y-6)}" x2="{f(x1)}" y2="{f(y+6)}"/><line x1="{f(x2)}" y1="{f(y-6)}" x2="{f(x2)}" y2="{f(y+6)}"/></g>'
-            + text((x1 + x2) / 2, t, label, 14, 800))
-
-
-def dim_v(x, y1, y2, label, right=True):
-    return (f'<g stroke="{MUTED}" stroke-width="1.5"><line x1="{f(x)}" y1="{f(y1)}" x2="{f(x)}" y2="{f(y2)}"/>'
-            f'<line x1="{f(x-6)}" y1="{f(y1)}" x2="{f(x+6)}" y2="{f(y1)}"/><line x1="{f(x-6)}" y1="{f(y2)}" x2="{f(x+6)}" y2="{f(y2)}"/></g>'
-            + text(x + (10 if right else -10), (y1 + y2) / 2 + 5, label, 14, 800, anchor="start" if right else "end"))
-
-
-def badge(x, y, n, fill=INK):
-    return f'<circle cx="{f(x)}" cy="{f(y)}" r="12" fill="{fill}" stroke="#fff" stroke-width="2"/>' + text(x, y + 4.5, str(n), 13, 800, "#fff")
-
-
-def table_top(cx, cy, s, rot=False):
-    """Table seen from above: 3 × 1,5 m top, net 1,7 m across the middle. s = px per metre."""
-    L, W = 3 * s, 1.5 * s
-    if rot:
-        L, W = W, L
-    out = f'<rect x="{f(cx-L/2)}" y="{f(cy-W/2)}" width="{f(L)}" height="{f(W)}" rx="{f(0.12*s)}" fill="{TABLE}" stroke="{INK}" stroke-width="2.5"/>'
-    if rot:
-        out += f'<rect x="{f(cx-0.85*s)}" y="{f(cy-0.05*s-1.5)}" width="{f(1.7*s)}" height="{f(0.1*s+3)}" fill="{NET}"/>'
-    else:
-        out += f'<rect x="{f(cx-0.05*s-1.5)}" y="{f(cy-0.85*s)}" width="{f(0.1*s+3)}" height="{f(1.7*s)}" fill="{NET}"/>'
-    return out
 
 
 # ---------- 1. hero: isometric zone with the table ----------
@@ -289,29 +246,6 @@ FAQ = [
     ("Czy jest norma dla takiego boiska?", "Wymiary stołu i pola gry opisują przepisy FITEQ. Dla stołów do teqballa nie ma osobnej normy PN-EN. Pomocne są PN-EN 15312 (ogólnodostępne urządzenia sportowe), dla nawierzchni PN-EN 14877, a dla przeglądów PN-EN 1176-7."),
 ]
 
-lvl = lambda n: '<p class="gsp-lvl" aria-hidden="true">' + "".join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(5)) + "</p>"
-PROF = [("Kto gra", None, "Dzieci, młodzież, dorośli", "Gra jeden na jednego albo dwóch na dwóch. Piłkarze ćwiczą przy stole technikę."),
-        ("Próg wejścia", 2, "Niski", "Wystarczy piłka nożna. Zasady są proste, a gra nie wymaga dużo biegania."),
-        ("Infrastruktura", 2, "Stół, nawierzchnia", "Stół zewnętrzny przykręcony do podłoża i równa, utwardzona strefa wokół."),
-        ("Sezon", None, "Większość roku", "Gra przy suchej pogodzie. Na mokrym blacie piłka odbija się gorzej."),
-        ("Hałas", 2, "Niski", "Piłka odbija się tylko od stołu. Słychać uderzenia w blat i głosy graczy."),
-        ("Utrzymanie", 2, "Niskie", "Przeglądy stołu, mocowań i siatki, czyszczenie blatu, odnawianie nawierzchni co kilka lat."),
-        ("Krajobraz", 1, "Obiekt niski", "Stół ma ok. 90 cm wysokości. Strefa jest płaska i łatwo wpisuje się w otoczenie."),
-        ("Przyroda", None, "Nawierzchnia utwardzona", "Ok. 80–100 m² utwardzonej nawierzchni. Wodę deszczową trzeba odprowadzić."),
-        ("Wartość społeczna", 4, "Wysoka", "Gra międzypokoleniowa, turnieje osiedlowe, trening techniki dla klubów piłkarskich i lekcje WF.")]
-
-
-def prof():
-    out = []
-    for dt, n, b, t in PROF:
-        out.append(f"<div><dt>{dt}</dt>{lvl(n) if n else ''}<dd><b>{b}</b>{t}</dd></div>")
-    return '<dl class="gsp-prof">' + "".join(out) + "</dl>"
-
-
-ul = lambda items, cls="gsp-list": f'<ul class="{cls}">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
-leg = lambda items, colored=False: '<ol class="gsp-leg">' + "".join(
-    f'<li><b{f" class=\"c{k+1}\"" if colored else ""}>{k+1}</b><span>{t}</span></li>' for k, t in enumerate(items)) + "</ol>"
-
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Gamefields", "item": "https://www.gamefields.eu/"},
@@ -339,7 +273,7 @@ BODY = f"""<div class="gfa gfb gsp">
 <section class="gfa-sec" id="opis"><div class="w"><div class="gfa-head"><h2 class="d">Na czym polega gra.</h2><p>Piłkę odbija się nad siatką na stronę rywala tak, żeby odbiła się raz od jego połowy stołu. Na odegranie gracz albo drużyna ma najwyżej trzy dotknięcia, każdą częścią ciała poza rękami. Nie wolno dotknąć piłki tą samą częścią ciała dwa razy z rzędu ani odegrać jej tą samą częścią ciała dwa razy pod rząd. Set trwa do 12 punktów, mecz do dwóch wygranych setów. Serwis ma dwie próby i zmienia się co cztery punkty.</p></div>
 <figure class="gsp-fig">{game()}<figcaption><b>Jak wygląda gra.</b> Piłka odbija się raz od stołu po stronie gracza (1). Gracz ma do trzech dotknięć bez użycia rąk (2) i odgrywa piłkę na połowę rywala (3). Piłka nie może dotknąć ziemi.</figcaption></figure><p class="gsp-tip">Spotyka się dwa formaty. <b>Strefa rekreacyjna</b> ok. 10 × 8 m ze stołem pośrodku mieści się na osiedlu, w parku i przy szkole. <b>Pole zawodów</b> według przepisów FITEQ ma min. 16 × 12 m. Na tym samym stole gra się też w teqpong i teqis, rakietkami i mniejszą piłką.</p></div></section>
 <section class="gfa-sec" id="profil"><div class="w"><div class="gfa-head"><h2 class="d">W skrócie.</h2><p>Dla kogo jest strefa, ile wymaga i co daje okolicy. Paski pokazują poziom w skali 1–5.</p></div>
-{prof()}</div></section>
+{prof(PROF)}</div></section>
 <section class="gfa-sec" id="gdzie"><div class="w"><div class="gfa-head"><h2 class="d">Gdzie ją zbudować.</h2><p>Stół zajmuje mało miejsca i jest cichy, więc pasuje tam, gdzie duże boisko się nie zmieści.</p></div>
 <figure class="gsp-fig">{site()}<figcaption><b>Plan sytuacyjny, przykład.</b> Strefa stoi poza pasami 10 m od okien i ulicy, a najlepiej 15 m od okien mieszkań. Przy strefie są ławki, a prowadzi do niej utwardzone dojście, którym dojadą też służby.</figcaption>{leg(["Strefa 10 × 8 m ze stołem pośrodku, nawierzchnia utwardzona", "Strefa bez boiska: min. 10 m od okien, ulicy i miejsc na odpady", "Zalecana granica: 15 m od okien mieszkań", "Ławka dla czekających na grę", "Utwardzone dojście, min. 1,8 m szerokości", "Dojazd pogotowia i służb"], True)}</figure>
 <div class="gsp-two"><div><h3>Dobre miejsca</h3>{ul(["osiedla, także między blokami, gdzie nie zmieści się boisko", "tereny przy szkołach i boiskach piłkarskich: trening techniki", "parki, z wyjątkiem parków historycznych, i skwery", "ośrodki sportu i rekreacji, kluby piłkarskie", "strefy sportu razem z boiskiem do piłki ulicznej, koszykówki albo kalisteniki", "bulwary, plaże miejskie i place: także w wersji mobilnej na wydarzenia", "przestrzenie pod estakadami i mostami, gdzie dach chroni stół przed deszczem"])}</div><div><h3>Lepiej unikać</h3>{ul(["parki historyczne, polany parkowe i osie widokowe", "bezpośrednie sąsiedztwo ruchliwych ulic, parkingów i dróg rowerowych: piłka wypada poza strefę", "miejsca pod koronami drzew: liście, owoce i ptaki brudzą blat", "miejsca w zagłębieniach terenu, gdzie stoi woda"], "gsp-list no")}</div></div></div></section>
