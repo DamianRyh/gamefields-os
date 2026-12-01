@@ -1,0 +1,46 @@
+{
+  "source": "integrations/wordpress/pages/sporty-2026-11/boisko-do-pickleballa.html",
+  "sourceBlob": "95234f00567637530dcf084e2a9209d97b72f660",
+  "attribute": "data-gsp2",
+  "status": "partial review; integration and browser QA pending",
+  "checks": {
+    "nonLabelFieldsIdentical": true
+  },
+  "data": {
+    "name": "Pickleball court",
+    "slug": "/boisko-do-pickleballa/",
+    "L": 18.288,
+    "W": 9.144,
+    "fl": 13.4112,
+    "fw": 6.096,
+    "rate": 283,
+    "opts": {
+      "acrylic-0": {
+        "n": "Standard acrylic",
+        "r": 200
+      },
+      "acrylic-1": {
+        "n": "Standard+ acrylic",
+        "r": 267
+      },
+      "acrylic-2": {
+        "n": "Premium acrylic",
+        "r": 342
+      }
+    },
+    "looks": {
+      "plain": {
+        "n": "Solid colour",
+        "r": 0
+      },
+      "pattern": {
+        "n": "Gamefields design",
+        "r": 50
+      },
+      "pattern-advanced": {
+        "n": "Advanced design",
+        "r": 83
+      }
+    }
+  }
+}
