@@ -10,6 +10,7 @@ Sekcję zbudował ChatGPT bezpośrednio na stronie 1.12.2026: jeden sport na jed
 | `pilka-uliczna-panna.live.html` | karta 01 | 5532 |
 | `pilka-uliczna-3x3.live.html` | karta 02 | 5538 |
 | `koszykowka-3x3.live.html` | karta 03 (szkic ChatGPT, publikowana bez zmian treści) | 5542 |
+| `teqball.html` | karta 05 Teqball, generowana przez `build_teqball.py` (CSS z karty 03, treść i rysunki nowe); `teqball-tile.svg` to schemat na kafelek | 5574 |
 
 `*.live.html` to kopie treści z WordPressa (pole `content.raw`). Przy zmianie karty: pobrać aktualną treść, porównać z kopią, zmienić, opublikować.
 Karty są też w Bazie wiedzy (sekcja `#karty`, `pages/wiedza-2026-11/build.py`, lista `SPORT_CARDS`) i w galerii sportów na stronie głównej (karta „Panna 1×1”).

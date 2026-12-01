@@ -231,6 +231,9 @@ SPORT_CARDS = [
     ("karty-sportow/koszykowka-3x3", "Karta 03", "Koszykówka 3×3",
      "Gra 3 na 3 na jeden kosz: wymiary FIBA 3×3, odległość od okien, kosz na fundamencie, nawierzchnia i oświetlenie.",
      UP + "2026/11/gamefields-lab-front-basketball-3x3-1.png", "", "#F3D49A", ["15 × 11 m", "kosz 3,05 m", "teren od 250 m²"]),
+    ("karty-sportow/teqball", "Karta 05", "Teqball",
+     "Gra przy zakrzywionym stole, 1 na 1 albo 2 na 2: wymiary stołu, strefa rekreacyjna i zawodów, montaż, nawierzchnia.",
+     UP + "2026/11/gamefields-lab-front-teqball-1.png", "", "#F3D49A", ["stół 3 × 1,7 m", "strefa 10 × 8 m", "teren od 100 m²"]),
     ("karty-sportow", "Wszystkie karty", "Karty sportów",
      "Jeden sport na jednej karcie. Każdą wydrukujesz albo zapiszesz jako PDF do wniosku lub budżetu obywatelskiego.",
      UP + "2026/10/Gamefields-Panna-Play-wide-v3-default.webp", "fit", "#2457D6", ["druk i PDF", "do wniosku"]),
@@ -774,10 +777,10 @@ hub_ld = {"@context": "https://schema.org", "@graph": [
      "hasPart": [{"@type": "Article", "headline": g[1], "url": SITE + g[0] + "/"} for g in GUIDES] +
                 [{"@type": "Article", "headline": "Karta sportu: " + c[2], "url": SITE + c[0] + "/"} for c in SPORT_CARDS[:-1]]},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
-CARDS4_CSS = """.gfw-cards4 li,.gfw-cards4 li:first-child,.gfw-cards4 li:nth-child(2),.gfw-cards4 li:nth-child(n+4){grid-column:span 1;grid-row:auto}
+CARDS4_CSS = """.gfw-cards4{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.gfw-cards4 li,.gfw-cards4 li:first-child,.gfw-cards4 li:nth-child(2),.gfw-cards4 li:nth-child(n+4){grid-column:auto;grid-row:auto}
 .gfw-cards4 li:first-child .ph{aspect-ratio:16/10;min-height:0;flex:none}
 .gfw-cards4 li:first-child .gfw-card b{font-size:clamp(21px,1.8vw,28px)}
-@media (min-width:1101px){.gfw-cards4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 """  # sport cards: four equal tiles (only on /baza-wiedzy/, the guides keep their CSS)
 HUB = page(hub_body, hub_ld, EXTRA_CSS + CARDS4_CSS)
 
