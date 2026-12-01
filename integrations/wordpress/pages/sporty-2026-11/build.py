@@ -42,6 +42,10 @@ LAB_KIT = {"multisport": "dwa kosze z tablicami (Art Board) i siatkami w palecie
 from gfb_sports import DO, ORDER, PAGES  # noqa: E402  (shared with the "Według sportu" cards on the service pages)
 
 
+# Sport cards (/karty-sportow/, 1.12.2026): id -> (card slug, number). The offer page links to its card.
+SPORT_CARD = {"street-football-3x3": ("pilka-uliczna-3x3", "02"), "basketball-3x3": ("koszykowka-3x3", "03"),
+              "teqball": ("teqball", "05"), "multisport": ("boisko-wielofunkcyjne", "06")}
+
 def up100(x):
     return math.ceil(round(x * 100) / 10000) * 100
 
@@ -295,7 +299,7 @@ def page(sid):
     <p class="k">Nawierzchnia sportowa · {html.escape(short)}</p>
     <h1 class="d">{html.escape(h1)}.</h1>
     <p class="lead">{html.escape(intro)} Płyta, {"sztuczna trawa" if turf else "nawierzchnia albo malowany wzór Gamefields"} i linie w wymiarach dyscypliny, z ceną od razu.</p>
-    <div class="gfa-btns"><a class="gfa-btn" href="#wycena">Policz wycenę ↓</a><a class="gfa-btn alt" href="/studio/?surface={sid}">Zaprojektuj w Studio ↗</a></div>
+    <div class="gfa-btns"><a class="gfa-btn" href="#wycena">Policz wycenę ↓</a><a class="gfa-btn alt" href="/studio/?surface={sid}">Zaprojektuj w Studio ↗</a>{f'<a class="gfa-btn alt" href="/karty-sportow/{SPORT_CARD[sid][0]}/">Karta sportu →</a>' if sid in SPORT_CARD else ""}</div>
   </div>
   <figure style="--card:{card}"><img src="{hero_img}" alt="{html.escape(h1)}: {html.escape(looks[0]['name'])}" width="1600" height="1000" loading="eager" decoding="async"></figure>
 </div>
@@ -329,7 +333,7 @@ def page(sid):
       <output aria-live="polite">Wpisz wymiary placu.</output>
       <p style="margin:0;font-size:14px;color:var(--muted)">Za mało miejsca? Sprawdź <a href="/boisko-do-pickleballa/">pickleball</a>, <a href="/boisko-do-koszykowki-3x3/">koszykówkę 3×3</a> albo <a href="/boiska-street-football/">areny do panny</a> od Ø 5 m.</p></div>
   </div>
-</div></section>
+{f'  <ul class="gfa-links"><li><a href="/karty-sportow/{SPORT_CARD[sid][0]}/">Karta sportu {SPORT_CARD[sid][1]}: gdzie zbudować, ile terenu, odległości od okien, nawierzchnia, oświetlenie. Do druku i do wniosku →</a></li></ul>' + chr(10) if sid in SPORT_CARD else ""}</div></section>
 
 <section class="gfa-sec" id="zakres"><div class="w">
   <div class="gfa-head"><h2 class="d">Co dostajesz.</h2><p>Robię podłoże pod grę. Wyposażenie dobiera i montuje jego dostawca.</p></div>
