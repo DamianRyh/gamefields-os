@@ -176,5 +176,25 @@
    "variant": 4,
    "palette": "vasarely"
   }
+ ],
+ "multisport": [
+  {
+   "name": "Strefy gry",
+   "familyId": "pro-k-zones",
+   "variant": 1,
+   "palette": "stijl"
+  },
+  {
+   "name": "Wycinanka",
+   "familyId": "pro-p-wycinanka",
+   "variant": 3,
+   "palette": "simultane"
+  },
+  {
+   "name": "Garden Plan",
+   "familyId": "pro-garden",
+   "variant": 3,
+   "palette": "burle-marx"
+  }
  ]
 }

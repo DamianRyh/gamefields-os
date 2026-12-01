@@ -34,5 +34,9 @@
   "teqball": {
     "standalone": "ed8d6ec1a5c9faacb2b2b7be9aa3b2cd9cc85f3f11a4ad5c2d760f45539af463",
     "street15": "a4acdbcd5b7460fc897c099fa144b00780103b610d2b50fec53c79a60b5b0f7f"
+  },
+  "multisport": {
+    "standalone": "8f535c90ce25b59d96485bcfa17433ddbac6a0eab9e4b35c18ba70c588f742b2",
+    "street15": "136f2d34af3f6212e5d7307c584199a2a322812ccbd26f0fe86d59f4eae56e80"
   }
 }

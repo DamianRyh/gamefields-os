@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(new URL(import.meta.url).pathname);
-const [esbuild, threePath] = process.argv.slice(2);
+const [esbuild, threePath, ...only] = process.argv.slice(2); // optional: sport ids to render, the others keep their images
 const OUT = path.join(HERE, 'renders');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -36,9 +36,10 @@ const LOOKS = {
   'basketball-full': ['pro-munich', 'pro-p-pasiak', 'pro-supergraphic'],
   'futsal': ['pro-k-zones', 'pro-garden', 'pro-p-mozaika'],
   'street-football-3x3': ['pro-ndebele', 'pro-m-cutouts', 'pro-p-neon'],
+  'multisport': ['pro-k-zones', 'pro-p-wycinanka', 'pro-garden'],
   'padel': [['#2F6DB5', '#1F4E8A', 'niebieska'], ['#2E8B57', '#1F6B42', 'zielona'], ['#C4643B', '#9C4A28', 'terakota']],
 };
-const sports = catalog.map((s) => ({ ...s, looks: LOOKS[s.id].map((l) => Array.isArray(l) ? { turf: l[0], zone: l[1], name: 'Trawa ' + l[2] } : { familyId: l, variant: PRESET[l].variant, paletteId: PRESET[l].paletteId, name: PRESET[l].name }) }));
+const sports = catalog.filter((s) => !only.length || only.includes(s.id)).map((s) => ({ ...s, looks: LOOKS[s.id].map((l) => Array.isArray(l) ? { turf: l[0], zone: l[1], name: 'Trawa ' + l[2] } : { familyId: l, variant: PRESET[l].variant, paletteId: PRESET[l].paletteId, name: PRESET[l].name }) }));
 
 const page = `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body>
 <script>${fs.readFileSync(threePath, 'utf8')}</script><script>${engine}</script>
@@ -87,10 +88,10 @@ window.shot = function (s, look) {
 fs.writeFileSync(path.join(HERE, '.render.html'), page);
 
 const { chromium } = require('playwright');
-const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], ...(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH } : {}) });
 const p = await b.newPage({ viewport: { width: 2400, height: 1500 } });
 await p.goto('file://' + path.join(HERE, '.render.html'));
-const looks = {};
+const looks = only.length ? JSON.parse(fs.readFileSync(path.join(OUT, 'looks.json'), 'utf8')) : {};
 for (const s of sports) {
   looks[s.id] = [];
   for (let i = 0; i < s.looks.length; i++) {

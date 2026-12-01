@@ -238,7 +238,7 @@ body = f"""
 </div></section>
 
 <section class="gfa-sec" id="sporty"><div class="w">
-  <div class="gfa-head"><div><p class="k">Według sportu</p><h2 class="d">Podłoże pod każdą grę.</h2></div><p>Poza panną i street footballem przygotowuję nawierzchnie pod dziewięć dyscyplin. Na stronie każdej: wymiary, plan, trzy wyglądy i wycena w 30 sekund.</p></div>
+  <div class="gfa-head"><div><p class="k">Według sportu</p><h2 class="d">Podłoże pod każdą grę.</h2></div><p>Poza panną i street footballem przygotowuję nawierzchnie pod dziesięć dyscyplin. Na stronie każdej: wymiary, plan, trzy wyglądy i wycena w 30 sekund.</p></div>
   {sports_cards()}
 </div></section>
 

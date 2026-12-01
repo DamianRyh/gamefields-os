@@ -20,3 +20,8 @@ adres osadzenia do ?v=3. Strony sportów dostaną sekcję „Studio Lab” — w
 Kontrola: /gamefields-lab/?sport=volleyball → siatkówka 24 × 15 m z siatką na środku i aranżacjami Pejzaż,
 Szewrony, Kilim; ?sport=teqball → stół na środku; ?sport=futsal → dwie bramki; ?sport=basketball-full → dwa kosze.
 Aranżacje zmienia się w integrations/studio/canvas-editor/public/gamefields-lab/aranzacje.json (nie na serwerze).
+
+10. sport: boisko wielofunkcyjne (1.12.2026, PR „Boisko wielofunkcyjne”)
+Publikacja Studia z najnowszego main obejmuje: nawierzchnię „Boisko wielofunkcyjne” w Studiu (Sport → 32 × 19 m, linie
+koszykówki i siatkówki, dwa kosze) oraz Lab ?sport=multisport. Podbij adres Studia na /studio/ i Laba na /gamefields-lab/.
+Kontrola: Studio /?surface=multisport → boisko 32 × 19 m z dwoma koszami; Lab /gamefields-lab/?sport=multisport.

@@ -34,7 +34,7 @@ TIER = ["Standard", "Standard+", "Premium"]
 
 LAB = "https://gamefields-studio.ryhfs90.chatgpt.site/gamefields-lab/"  # Gamefields Lab, one per sport (?sport=), canvas-editor/public/gamefields-lab
 LAB_V = 3  # raise after each Lab publication
-LAB_KIT = {"basketball-3x3": "kosz z tablicą (Art Board) i siatką w palecie", "basketball-full": "dwa kosze z tablicami (Art Board) i siatkami w palecie",
+LAB_KIT = {"multisport": "dwa kosze z tablicami (Art Board) i siatkami w palecie", "basketball-3x3": "kosz z tablicą (Art Board) i siatką w palecie", "basketball-full": "dwa kosze z tablicami (Art Board) i siatkami w palecie",
            "tennis": "siatka w palecie (Color Net)", "padel": "siatka w palecie (Color Net)", "volleyball": "siatka w palecie (Color Net)",
            "pickleball": "siatka w palecie (Color Net)", "teqball": "stół we wzorze (Art Table)", "futsal": "bramki z okleiną w palecie (Goal Skins)",
            "street-football-3x3": "bramki z okleiną w palecie (Goal Skins)"}
@@ -93,7 +93,9 @@ def lines(s):
     if i == "pickleball":
         k = 2.1336
         ln(L / 2, 0, L / 2, W); ln(L / 2 - k, 0, L / 2 - k, W); ln(L / 2 + k, 0, L / 2 + k, W); ln(0, W / 2, L / 2 - k, W / 2); ln(L / 2 + k, W / 2, L, W / 2)
-    if i == "basketball-full":
+    if i == "multisport":
+        rect(L / 2 - 9, W / 2 - 4.5, 18, 9); ln(L / 2 - 3, W / 2 - 4.5, L / 2 - 3, W / 2 + 4.5); ln(L / 2 + 3, W / 2 - 4.5, L / 2 + 3, W / 2 + 4.5)
+    if i in ("basketball-full", "multisport"):
         ln(L / 2, 0, L / 2, W); circ(L / 2, W / 2, 1.8)
         def half(X, Y):
             o.append(f"M{f(X(0))} {f(Y(W / 2 - 2.45))}L{f(X(5.8))} {f(Y(W / 2 - 2.45))}L{f(X(5.8))} {f(Y(W / 2 + 2.45))}L{f(X(0))} {f(Y(W / 2 + 2.45))}")

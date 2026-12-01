@@ -161,6 +161,24 @@
         "https://cdn.buttercms.com/gvG333LWTSCfV1mJZ8sL",
         "https://fiteq-web-prod.azurewebsites.net/about-us/teqball/rules-of-the-game"
       ]
+    },
+    {
+      "id": "multisport",
+      "name": "Boisko wielofunkcyjne",
+      "sport": "Wielofunkcyjne",
+      "fieldLength": 28,
+      "fieldWidth": 15,
+      "length": 32,
+      "width": 19,
+      "base": "#2F6DB5",
+      "zone": "#E8C547",
+      "material": "Akryl sportowy",
+      "compatibleConstructions": [],
+      "dimensionNote": "Pole 28 × 15 m z liniami koszykówki i siatkówki 18 × 9 m na środku; 2 m wolnej przestrzeni na każdej stronie. Format boiska wielofunkcyjnego typu Orlik (32 × 19 m).",
+      "sources": [
+        "https://www.fiba.basketball/documents/official-basketball-rules/current.pdf",
+        "https://www.fivb.com/wp-content/uploads/2024/03/FIVB-Volleyball_Rules2021_2024-EN-v4.pdf"
+      ]
     }
   ]
 }

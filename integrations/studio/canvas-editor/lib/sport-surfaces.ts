@@ -6,7 +6,7 @@ import {getSportProfile} from './sport-profiles.ts';
 import catalog from '../public/sport-surfaces/catalog.json' with {type:'json'};
 import manifest from '../public/sport-surfaces/manifest.json' with {type:'json'};
 import type {Project} from './project';
-export const surfaceIds=['street-football-3x3','basketball-3x3','basketball-full','tennis','padel','volleyball','pickleball','futsal','teqball'] as const;
+export const surfaceIds=['street-football-3x3','basketball-3x3','basketball-full','tennis','padel','volleyball','pickleball','futsal','teqball','multisport'] as const;
 export type SurfaceModel=typeof surfaceIds[number];
 export type SportSurface={id:string;name:string;sport:string;fieldLength:number;fieldWidth:number;length:number;width:number;fieldOffsetY?:number;base:string;zone:string;material:string;compatibleConstructions:string[];dimensionNote:string;sources:string[]};
 export const sportSurfaces:SportSurface[]=catalog.items;

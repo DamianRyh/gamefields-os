@@ -28,12 +28,14 @@ PAGES = {
                         ["szkoły", "gminy", "kluby"], "Pełne boisko 28 × 15 m z liniami do koszykówki i miejscem na wybiegi."),
     "futsal": ("boisko-do-futsalu", "Boisko do futsalu", "Futsal", "futsal",
                ["szkoły", "gminy", "Orliki"], "Pole 40 × 20 m: halowa piłka nożna na zewnątrz albo modernizacja istniejącego boiska."),
+    "multisport": ("boisko-wielofunkcyjne", "Boisko wielofunkcyjne", "Wielofunkcyjne", "koszykówkę i siatkówkę",
+                   ["szkoły", "gminy", "osiedla"], "Koszykówka i siatkówka na jednej płycie 32 × 19 m, jak na Orliku: linie obu gier i miejsce na dwa kosze."),
     "street-football-3x3": ("boisko-do-pilki-3x3", "Boisko do piłki 3×3", "Piłka 3×3", "piłkę 3×3",
                             ["osiedla", "eventy", "marki"], "Format Gamefields 15 × 10 m do szybkiej gry 3 na 3. Areny z bandami znajdziesz w osobnej ofercie."),
 }
-DO = {"basketball-3x3": "do koszykówki 3×3", "padel": "do padla", "pickleball": "do pickleballa", "teqball": "do teqballa", "volleyball": "do siatkówki",
+DO = {"multisport": "do koszykówki i siatkówki", "basketball-3x3": "do koszykówki 3×3", "padel": "do padla", "pickleball": "do pickleballa", "teqball": "do teqballa", "volleyball": "do siatkówki",
       "tennis": "do tenisa", "basketball-full": "do koszykówki", "futsal": "do futsalu", "street-football-3x3": "do piłki 3×3"}
-ORDER = ["basketball-3x3", "padel", "pickleball", "teqball", "volleyball", "tennis", "basketball-full", "futsal", "street-football-3x3"]
+ORDER = ["multisport", "basketball-3x3", "padel", "pickleball", "teqball", "volleyball", "tennis", "basketball-full", "futsal", "street-football-3x3"]
 
 
 def num(x):
