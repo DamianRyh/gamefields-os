@@ -12,6 +12,7 @@ Sekcję zbudował ChatGPT bezpośrednio na stronie 1.12.2026: jeden sport na jed
 | `koszykowka-3x3.live.html` | karta 03 (szkic ChatGPT, publikowana bez zmian treści) | 5542 |
 | `teqball.html` | karta 05 Teqball, generowana przez `build_teqball.py` (CSS z karty 03, treść i rysunki nowe); `teqball-tile.svg` to schemat na kafelek | 5574 |
 | `street-workout.html` | karta 04 Street workout i kalistenika, `build_workout.py`; `street-workout-tile.svg` (kafelek), `gf-karta-street-workout.webp` (obrazek do Bazy wiedzy, media 5577) | 5578 |
+| `boisko-wielofunkcyjne.html` | karta 06 Boisko wielofunkcyjne, `build_multisport.py`; `boisko-wielofunkcyjne-tile.svg` (kafelek) | 5581 |
 
 Wspólne części generatorów (CSS kart, paleta, rysowanie): `cards_common.py`.
 
