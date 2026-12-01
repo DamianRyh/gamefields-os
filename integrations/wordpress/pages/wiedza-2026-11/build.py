@@ -219,6 +219,28 @@ def card(slug, big=False):
             f'<span class="key">' + "".join(f"<span>{html.escape(k)}</span>" for k in keys) + f'<span>[[READ:{s}]] min czytania</span></span></span></a>')
 
 
+# Sport cards (Karty sportów, /karty-sportow/, built on the live site by ChatGPT on 1.12.2026): one sport per printable card.
+# Slug, kind, title, teaser, image, image class, background, key facts (taken from the cards themselves).
+SPORT_CARDS = [
+    ("karty-sportow/pilka-uliczna-panna", "Karta 01", "Piłka uliczna (panna)",
+     "Gra 1 na 1 na boisku cage albo arena: gdzie je zbudować, ile miejsca potrzeba, jak wykonać nawierzchnię, bandę, odwodnienie i oświetlenie.",
+     UP + "2026/11/gf-cage180-1200.webp", "fit", "#FFB3C8", ["cage Ø 5–7 m", "arena 8–9 × 6 m", "teren od 50 m²"]),
+    ("karty-sportow/pilka-uliczna-3x3", "Karta 02", "Piłka uliczna 3×3",
+     "Gra drużynowa 3 na 3 na boisku z bandą: formaty, wymiary, teren, piłkochwyty i nawierzchnia.",
+     UP + "2026/11/gf-street15-1200.webp", "fit", "#1F2A6B", ["15 × 10 m", "teren od 200 m²"]),
+    ("karty-sportow", "Wszystkie karty", "Karty sportów",
+     "Jeden sport na jednej karcie. Każdą wydrukujesz albo zapiszesz jako PDF do wniosku lub budżetu obywatelskiego.",
+     UP + "2026/10/Gamefields-Panna-Play-wide-v3-default.webp", "fit", "#2457D6", ["druk i PDF", "do wniosku"]),
+]
+
+
+def sport_card(c):
+    s, kind, title, teaser, image, cls, bg, keys = c
+    return (f'<a class="gfw-card" href="/{s}/"><span class="ph" style="--bg:{bg}"><img class="{cls}" src="{image}" alt="" loading="lazy" decoding="async">'
+            f'<span class="num">{kind}</span></span><span class="tx"><b>{title}</b><p>{teaser}</p>'
+            '<span class="key">' + "".join(f"<span>{html.escape(k)}</span>" for k in keys) + '</span></span></a>')
+
+
 READ = {}
 
 
@@ -699,7 +721,7 @@ hub_body = f"""
     <p class="k">Baza wiedzy</p>
     <h1 class="d">Zanim powstanie boisko.</h1>
     <p class="lead">Dwanaście krótkich poradników dla inwestorów: koszt, proces, nawierzchnie, wymiary, modernizacja i dofinansowanie. Bez katalogowego żargonu, z cenami ze Studia.</p>
-    <ul class="gfa-links"><li><a href="#poradniki">Poradniki</a></li><li><a href="#panna">Boisko do panny</a></li><li><a href="#liczby">Liczby</a></li><li><a href="#pytania">Szybkie odpowiedzi</a></li><li><a href="#narzedzia">Narzędzia</a></li></ul>
+    <ul class="gfa-links"><li><a href="#poradniki">Poradniki</a></li><li><a href="#panna">Boisko do panny</a></li><li><a href="#liczby">Liczby</a></li><li><a href="#pytania">Szybkie odpowiedzi</a></li><li><a href="#narzedzia">Narzędzia</a></li><li><a href="#karty">Karty sportów</a></li></ul>
   </div>
   <figure><img src="{UP}2026/11/Krakow-Panna-Arena-Octa-Cage-90-Gamefields-768x768.jpg" alt="Panna Octa Cage 90 w parku, Kraków" loading="eager" decoding="async"><figcaption><b>Panna Octa Cage 90</b>Kraków, teren miejski</figcaption></figure>
 </div></section>
@@ -712,6 +734,11 @@ hub_body = f"""
 <section class="gfa-sec" id="panna"><div class="w">
   <div class="gfa-head"><h2 class="d">Boisko do panny.</h2><p>Siedem poradników o arenach do gry 1 na 1: ceny modeli, nawierzchnia, stary beton, Orlik, dofinansowanie, eventy i osiedla.</p></div>
   <ul class="gfw-cards gfw-cards2" role="list">{"".join(f"<li>{card(g[0])}</li>" for g in GUIDES[5:])}</ul>
+</div></section>
+
+<section class="gfa-sec" id="karty"><div class="w">
+  <div class="gfa-head"><h2 class="d">Karty sportów.</h2><p>Jeden sport na jednej karcie: na czym polega gra, dla kogo jest, ile potrzeba miejsca, gdzie boisko pasuje, a gdzie nie, jak je wykonać i utrzymać. Do druku albo PDF.</p></div>
+  <ul class="gfw-cards" role="list">{"".join(f"<li>{sport_card(c)}</li>" for c in SPORT_CARDS)}</ul>
 </div></section>
 
 <section class="gfa-band" id="liczby"><div class="w">
@@ -741,7 +768,8 @@ hub_body = f"""
 {CTA}"""
 hub_ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "CollectionPage", "name": "Baza wiedzy Gamefields", "url": SITE + "baza-wiedzy/", "inLanguage": "pl-PL",
-     "hasPart": [{"@type": "Article", "headline": g[1], "url": SITE + g[0] + "/"} for g in GUIDES]},
+     "hasPart": [{"@type": "Article", "headline": g[1], "url": SITE + g[0] + "/"} for g in GUIDES] +
+                [{"@type": "Article", "headline": "Karta sportu: " + c[2], "url": SITE + c[0] + "/"} for c in SPORT_CARDS[:-1]]},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
 HUB = page(hub_body, hub_ld)
 
