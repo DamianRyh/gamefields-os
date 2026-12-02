@@ -1,0 +1,342 @@
+[
+  {
+    "id": "pro-fade",
+    "name": "Duperré Fade",
+    "group": "premium"
+  },
+  {
+    "id": "pro-fields",
+    "name": "Colour Field",
+    "group": "premium"
+  },
+  {
+    "id": "pro-suprem",
+    "name": "Suprematist",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-rings",
+    "name": "Op Rings",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-checker",
+    "name": "Stretched Checker",
+    "group": "street"
+  },
+  {
+    "id": "pro-iso",
+    "name": "Iso Blocks",
+    "group": "play"
+  },
+  {
+    "id": "pro-textile",
+    "name": "Textile",
+    "group": "brand"
+  },
+  {
+    "id": "pro-memphis",
+    "name": "Memphis Play",
+    "group": "play"
+  },
+  {
+    "id": "pro-kintsugi",
+    "name": "Kintsugi",
+    "group": "premium"
+  },
+  {
+    "id": "pro-freehand",
+    "name": "Freehand",
+    "group": "street"
+  },
+  {
+    "id": "pro-sunburst",
+    "name": "Sunburst",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-halftone",
+    "name": "Halftone",
+    "group": "street"
+  },
+  {
+    "id": "pro-topo",
+    "name": "Topo Fill",
+    "group": "organic"
+  },
+  {
+    "id": "pro-camo",
+    "name": "Camo Pro",
+    "group": "street"
+  },
+  {
+    "id": "pro-mosaic",
+    "name": "Mosaic",
+    "group": "play"
+  },
+  {
+    "id": "pro-numbers",
+    "name": "Big Numbers",
+    "group": "brand"
+  },
+  {
+    "id": "pro-swiss",
+    "name": "Swiss Grid",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-homage",
+    "name": "Homage Squares",
+    "group": "premium"
+  },
+  {
+    "id": "pro-hardedge",
+    "name": "Hard Edge",
+    "group": "premium"
+  },
+  {
+    "id": "pro-dazzle",
+    "name": "Dazzle",
+    "group": "street"
+  },
+  {
+    "id": "pro-simultane",
+    "name": "Simultané",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-cutouts",
+    "name": "Cut-Outs",
+    "group": "organic"
+  },
+  {
+    "id": "pro-supergraphic",
+    "name": "Supergraphic",
+    "group": "brand"
+  },
+  {
+    "id": "pro-truchet",
+    "name": "Truchet Loop",
+    "group": "play"
+  },
+  {
+    "id": "pro-nihon",
+    "name": "Nihon Disc",
+    "group": "brand"
+  },
+  {
+    "id": "pro-loops",
+    "name": "Loop Bands",
+    "group": "organic"
+  },
+  {
+    "id": "pro-kinetic",
+    "name": "Kinetic Stripes",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-quilt",
+    "name": "Housetop Quilt",
+    "group": "play"
+  },
+  {
+    "id": "pro-vega",
+    "name": "Vega Bulge",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-protractor",
+    "name": "Protractor",
+    "group": "premium"
+  },
+  {
+    "id": "pro-neoplastic",
+    "name": "Neo-Plastic",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-overprint",
+    "name": "Overprint",
+    "group": "brand"
+  },
+  {
+    "id": "pro-ndebele",
+    "name": "Ndebele",
+    "group": "street"
+  },
+  {
+    "id": "pro-munich",
+    "name": "Munich Bands",
+    "group": "brand"
+  },
+  {
+    "id": "pro-promenade",
+    "name": "Promenade",
+    "group": "organic"
+  },
+  {
+    "id": "pro-garden",
+    "name": "Garden Plan",
+    "group": "organic"
+  },
+  {
+    "id": "pro-k-echo",
+    "name": "Echo",
+    "group": "premium"
+  },
+  {
+    "id": "pro-k-zones",
+    "name": "Strefy gry",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-k-rays",
+    "name": "Promienie",
+    "group": "street"
+  },
+  {
+    "id": "pro-k-chevron",
+    "name": "Szewrony",
+    "group": "brand"
+  },
+  {
+    "id": "pro-k-flow",
+    "name": "Tor",
+    "group": "organic"
+  },
+  {
+    "id": "pro-k-shards",
+    "name": "Płyty",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-k-terrain",
+    "name": "Teren",
+    "group": "organic"
+  },
+  {
+    "id": "pro-k-pixel",
+    "name": "Pole pikseli",
+    "group": "play"
+  },
+  {
+    "id": "pro-k-mown",
+    "name": "Koszone pasy",
+    "group": "premium"
+  },
+  {
+    "id": "pro-k-orbit",
+    "name": "Orbita",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-k-arcs",
+    "name": "Łuki",
+    "group": "street"
+  },
+  {
+    "id": "pro-k-argyle",
+    "name": "Romby",
+    "group": "brand"
+  },
+  {
+    "id": "pro-k-plaid",
+    "name": "Krata",
+    "group": "brand"
+  },
+  {
+    "id": "pro-k-steps",
+    "name": "Equalizer",
+    "group": "play"
+  },
+  {
+    "id": "pro-k-rosette",
+    "name": "Rozeta",
+    "group": "organic"
+  },
+  {
+    "id": "pro-k-cuts",
+    "name": "Cięcia",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-m-cutouts",
+    "name": "Wycinanki",
+    "group": "street"
+  },
+  {
+    "id": "pro-m-field",
+    "name": "Pola malarskie",
+    "group": "premium"
+  },
+  {
+    "id": "pro-m-textile",
+    "name": "Tkanina",
+    "group": "brand"
+  },
+  {
+    "id": "pro-m-landscape",
+    "name": "Pejzaż",
+    "group": "organic"
+  },
+  {
+    "id": "pro-m-flora",
+    "name": "Flora",
+    "group": "organic"
+  },
+  {
+    "id": "pro-m-words",
+    "name": "Wielkie słowa",
+    "group": "brand"
+  },
+  {
+    "id": "pro-m-frame",
+    "name": "Rama",
+    "group": "play"
+  },
+  {
+    "id": "pro-m-strokes",
+    "name": "Pociągnięcia",
+    "group": "street"
+  },
+  {
+    "id": "pro-p-wycinanka",
+    "name": "Wycinanka",
+    "group": "organic"
+  },
+  {
+    "id": "pro-p-pasiak",
+    "name": "Pasiak",
+    "group": "brand"
+  },
+  {
+    "id": "pro-p-ceramika",
+    "name": "Ceramika",
+    "group": "play"
+  },
+  {
+    "id": "pro-p-mozaika",
+    "name": "Mozaika",
+    "group": "geometric"
+  },
+  {
+    "id": "pro-p-kilim",
+    "name": "Kilim",
+    "group": "street"
+  },
+  {
+    "id": "pro-p-neon",
+    "name": "Neon",
+    "group": "street"
+  },
+  {
+    "id": "pro-p-parzenica",
+    "name": "Parzenica",
+    "group": "organic"
+  },
+  {
+    "id": "pro-p-witraz",
+    "name": "Witraż",
+    "group": "premium"
+  }
+]
