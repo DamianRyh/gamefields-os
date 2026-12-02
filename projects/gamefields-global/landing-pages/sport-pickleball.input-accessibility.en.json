@@ -1,0 +1,27 @@
+{
+  "source": "integrations/wordpress/pages/sporty-2026-11/boisko-do-pickleballa.html",
+  "sourceBlob": "95234f00567637530dcf084e2a9209d97b72f660",
+  "status": "review-only; apply to integrated EN page if source attributes still match",
+  "replacements": [
+    {
+      "from": "<input type=\"number\" name=\"ol\" min=\"1\" step=\"0.1\" placeholder=\"długość\" aria-label=\"Długość w metrach\">",
+      "to": "<input type=\"number\" name=\"ol\" min=\"1\" step=\"0.1\" placeholder=\"length\" aria-label=\"Length in metres\">"
+    },
+    {
+      "from": "<input type=\"number\" name=\"ow\" min=\"1\" step=\"0.1\" placeholder=\"szerokość\" aria-label=\"Szerokość w metrach\">",
+      "to": "<input type=\"number\" name=\"ow\" min=\"1\" step=\"0.1\" placeholder=\"width\" aria-label=\"Width in metres\">"
+    },
+    {
+      "from": "<input type=\"number\" name=\"pl\" min=\"1\" step=\"0.1\" placeholder=\"dł. m\" aria-label=\"Długość placu w metrach\">",
+      "to": "<input type=\"number\" name=\"pl\" min=\"1\" step=\"0.1\" placeholder=\"length, m\" aria-label=\"Site length in metres\">"
+    },
+    {
+      "from": "<input type=\"number\" name=\"pw\" min=\"1\" step=\"0.1\" placeholder=\"szer. m\" aria-label=\"Szerokość placu w metrach\">",
+      "to": "<input type=\"number\" name=\"pw\" min=\"1\" step=\"0.1\" placeholder=\"width, m\" aria-label=\"Site width in metres\">"
+    }
+  ],
+  "checks": {
+    "inputCount": 4,
+    "nonLocalizedAttributesIdentical": true
+  }
+}
