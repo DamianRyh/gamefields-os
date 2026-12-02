@@ -454,6 +454,31 @@ function addSeat(g, i, p) { const s = state.seats[i], group = new THREE.Group();
     for(const x of [-.9,.9]) {box(group,.1,.4,.1,x,.22,-.2,steel);box(group,.1,.4,.1,x,.22,.2,steel);box(group,.14,.08,.56,x,.37,0,steel);box(group,.22,.025,.62,x,.025,0,steel);}
     box(group,2.25,.06,.08,0,.34,0,steel);
   } else for (let j = 0; j < 5; j++) { const a = j * Math.PI * 2 / 5, f = WILD_MODE ? 3 : 1, m = new THREE.Mesh(new THREE.SphereGeometry(.38, 16, 12), detailMaterial(material((WILD_MODE || PANNA_MODE) && j % 2 === 0 ? (PANNA_MODE ? state.panna.seatColor : state.wild.seatColor) : p[1 + j % 4]),'concrete',1,1,.25)); m.scale.set(1.35 * f, .7, .75 * f); m.rotation.y = -a; m.position.set(Math.cos(a) * .42 * f, .32, Math.sin(a) * .35 * f); m.castShadow = true; group.add(m); } { const ring = new THREE.Mesh(new THREE.RingGeometry(1.55, 1.65, 48), new THREE.MeshBasicMaterial({color: 0x6336f5, side: THREE.DoubleSide, depthTest: false})); ring.rotation.x = -Math.PI / 2; ring.position.y = .025; ring.visible = i === selected; ring.userData.selectionRing = true; group.add(ring); } g.add(group); seatObjects.push(group); }
+/* Gamefields Lab media (12.2026): the key elements of the space for the film tour — what the camera visits and the short
+   caption it shows. Boxes come from the editor groups (editor-*) of the current scene; text from the current state. */
+function labElements() {
+  if (!world) return [];
+  const num = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
+  const groups = (name) => { const out = []; world.traverse((o) => { if (o.name === name && o.visible && o !== world) out.push(o); }); return out.filter((o) => !out.some((p) => p !== o && p.children.includes(o))); };
+  const boxOf = (objs) => { const b = new THREE.Box3(); for (const o of objs) b.expandByObject(o); return b.isEmpty() ? null : b; };
+  /* Two hoops or two goals at both ends: the close-up shows one end (the meshes left of the centre line). */
+  const oneEnd = (objs) => { const b = boxOf(objs); if (!b || b.max.x - b.min.x < L * .6) return objs; const left = [], c = new THREE.Vector3(); for (const o of objs) o.traverse((m) => { if (m.isMesh && new THREE.Box3().setFromObject(m).getCenter(c).x < 0) left.push(m); }); return left.length ? left : objs; };
+  const d = window.GFLab.describe(), out = [];
+  const add = (key, label, info, objs, look) => { const box = boxOf(objs); if (box) out.push({key, label, info, look, box: {min: box.min.toArray(), max: box.max.toArray()}}); };
+  if (ground && ground.visible) add('surface', 'Nawierzchnia', [d.pattern && d.pattern !== 'jednolita' ? `wzór ${d.pattern}` : (S.material ? String(S.material).toLowerCase() : 'jednolita'), d.pattern !== 'jednolita' && d.palette && `paleta ${d.palette}`, PANNA_MODE ? null : `${num(S.fieldLength || L)} × ${num(S.fieldWidth || W)} m`].filter(Boolean).join(' · '), [ground], 'aerial');
+  if (PANNA_MODE) add('arena', 'Konstrukcja Panna', `${({'circle-cage-1': 'Panna Cage 90 · Ø 6 m', p1: 'Panna Court', o1: 'Panna Play'})[state.panna.model] || 'Panna'}${state.panna.artPanels ? ' · Art Panels' : ''}`, groups('editor-arena'), 'front');
+  else if (KIND === 'basket' || WILD_MODE) { const h = groups('editor-hoop'); if (h.length) add('hoop', h.length > 1 && !WILD_MODE ? 'Kosze' : 'Kosz', WILD_MODE ? 'tablica i siatka w kolorach palety' : `${({pattern: 'Art Board, wzór z boiska', art: 'Art Board, kwiat', chromatic: 'Chromatic Board', plain: 'tablica jednolita'})[state.board] || 'tablica'} · ${state.net === 'gradient' ? 'Gradient Net' : 'siatka jednolita'}`, oneEnd([h[0]]), 'front'); }
+  else if (KIND === 'net') add('net', 'Siatka', state.net === 'gradient' ? 'Color Net w palecie' : 'siatka jednolita', groups('editor-equipment'), 'front');
+  else if (KIND === 'table') add('table', 'Stół do teqballa', state.board === 'plain' ? 'stół jednolity' : 'Art Table, wzór z boiska', groups('editor-table'), 'front');
+  const goals = groups('editor-goal'); if (goals.length && (KIND === 'goals' || S.id === 'multisport' || WILD_MODE)) add('goal', 'Bramki', WILD_MODE ? 'owijka ze wzoru' : state.board === 'pattern' ? 'okleina Goal Skins w palecie' : 'bramki standardowe', oneEnd([goals[0]]), 'front');
+  if (WILD_MODE || PANNA_MODE) { const c = groups('editor-canopy'); if (c.length) add('canopy', 'Zadaszenie Kwiat', WILD_MODE ? 'pięć płatków · perforacja LACE' : 'cień nad strefą odpoczynku', [c[0]], 'low'); }
+  if (WILD_MODE) { add('mural', 'Mural', 'ten sam wzór i paleta co boisko', groups('editor-mural'), 'front'); add('railing', 'Balustrada LACE', 'ażur ze wzoru, cięty laserowo', groups('editor-railing').slice(0, 1), 'low'); }
+  const seats = seatObjects.filter((o) => o.visible);
+  if (seats.length) { const near = [...seats].sort((x, y) => Math.hypot(x.position.x, x.position.z * 2) - Math.hypot(y.position.x, y.position.z * 2))[0]; add('seat', 'Siedziska', `${seats.length} × ${state.seatType === 'petal' ? 'Petal Seat' : 'ławka'}`, [near], 'low'); }
+  if (state.fence && !WILD_MODE) add('fence', 'Ogrodzenie', `${({welded: 'panel zgrzewany', 'sports-net': 'siatka sportowa', vertical: 'pionowe pręty'})[state.fenceType] || 'panel zgrzewany'} · wejście 1,4 m`, groups('editor-fence'), 'fence');
+  if (PANNA_MODE && state.panna.lighting && state.light === 'night') add('light', 'Oświetlenie', 'gra także po zmroku', groups('editor-light'), 'low');
+  return out;
+}
 function clearWorld() { if (!world) return; scene.remove(world); const geometries = new Set(), materials = new Set(), textures = new Set(); world.traverse((o) => { if (o.geometry) geometries.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) materials.add(m); }); for (const m of materials) { for (const t of [m.map,m.alphaMap]) if (t && t !== artTexture) textures.add(t); m.dispose(); } for (const t of textures) t.dispose(); for (const geo of geometries) geo.dispose(); }
 function rebuild() {
   clearWorld(); world = new THREE.Group(); scene.add(world); seatObjects = [];
@@ -582,7 +607,9 @@ try {
   /* Gamefields Lab media (gamefields.eu theme, 12.2026): photos, films and the public Lab gallery read the scene here (lab-share.js). */
   window.GFLab = {THREE, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, get controls() { return controls; },
     mode: WILD_MODE ? 'wild-bloom' : PANNA_MODE ? 'panna' : S.id, arena: PANNA_MODE ? (state.panna && state.panna.model) || PANNA_VARIANT : null, sportName: WILD_MODE ? 'Wild Bloom' : S.name, size: {L, W, SCALE, CAM, wild: WILD_MODE},
-    state: () => JSON.parse(JSON.stringify(state)), requestRender, frameFront,
+    state: () => JSON.parse(JSON.stringify(state)), requestRender, frameFront, elements: () => labElements(),
+    surface: () => (ground && ground.material && ground.material.map && ground.material.map.image) || null, plot: () => (world && world.children[0]) || null,
+    field: PANNA_MODE ? 'obszar 9 × 8 m' : WILD_MODE ? 'pole 28 × 15 m' : `${String(S.fieldLength || L).replace('.', ',')} × ${String(S.fieldWidth || W).replace('.', ',')} m`,
     describe: () => { const p = String(state.pattern), pal = palettes[state.palette] || {}; return {pattern: state.art ? 'własny obraz' : p.startsWith('gf:') ? gfOf().name : ({bloom: 'Wild Bloom', tattoo: 'Court Tattoo', plain: 'jednolita'})[p] || p, palette: pal.name || '', colors: (pal.colors || []).slice(0, 6), base: state.base, light: state.light, hasArt: !!state.art}; }};
   window.dispatchEvent(new Event('gflab-ready'));
 } catch (e) { console.error(e); $('#fallback').hidden = false; }
