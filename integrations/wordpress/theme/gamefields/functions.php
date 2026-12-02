@@ -247,6 +247,9 @@ require_once get_template_directory() . '/inc/shop.php';
 /* Shop catalogue = Studio catalogue: products and prices from data/studio-shop.json (2026-11-16). */
 require_once get_template_directory() . '/inc/studio-shop.php';
 
+/* Gamefields Lab on gamefields.eu (1.0.42): the creator from the theme (lab/), photos and films, public Galeria Lab. */
+require_once get_template_directory() . '/inc/lab-gallery.php';
+
 /* Studio lives at /studio/ (roadmap: Studio pod domeną gamefields.eu). The old address keeps working:
    301 with the query string, so links carrying ?arena=…&panel=…&frame=… still open the right model and colours. */
 add_action( 'template_redirect', function () {
