@@ -1,5 +1,5 @@
 /* Galeria Lab (inc/lab-gallery.php, assets/js/gf-lab-gallery.js) */
-.gflab-gallery{--gl-ink:#421329;--gl-muted:#755e6b;--gl-line:#e6dce2;--gl-accent:#6336f5;max-width:1500px;margin:0 auto;padding:30px 24px 70px;color:var(--gl-ink);scroll-margin-top:90px}
+.gflab-gallery{--gl-ink:#47132D;--gl-muted:#755e6b;--gl-line:#e6dce2;--gl-accent:#6336f5;max-width:1500px;margin:0 auto;padding:30px 24px 70px;color:var(--gl-ink);scroll-margin-top:90px}
 .gflab-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}
 .gflab-k{margin:0;color:var(--gl-accent);font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
 .gflab-gallery h2{font-size:clamp(28px,3.6vw,46px);line-height:1.05;letter-spacing:-.04em;margin:8px 0 10px}
@@ -27,10 +27,10 @@
 .gflab-more button,.gflab-btn{border:1px solid var(--gl-ink);background:#fff;color:var(--gl-ink);border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .gflab-more button[hidden]{display:none}
 .gflab-note{margin:22px 0 0;font-size:13px;color:var(--gl-muted)}
-.gflab-dialog{width:min(1200px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:20px;background:#fbf9f7;color:#421329;box-shadow:0 30px 80px rgba(20,10,30,.35)}
+.gflab-dialog{width:min(1200px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:20px;background:#fbf9f7;color:#47132D;box-shadow:0 30px 80px rgba(20,10,30,.35)}
 .gflab-dialog::backdrop{background:rgba(22,14,30,.65)}
 .gflab-d{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);max-height:calc(100dvh - 24px)}
-.gflab-x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:16px;cursor:pointer;color:#421329}
+.gflab-x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:16px;cursor:pointer;color:#47132D}
 .gflab-d-media{background:#1d1724;display:flex;flex-direction:column;min-height:0}
 .gflab-d-main{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;max-height:calc(100dvh - 120px)}
 .gflab-d-main img,.gflab-d-main video{max-width:100%;max-height:calc(100dvh - 130px);display:block;object-fit:contain}

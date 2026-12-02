@@ -3,7 +3,7 @@
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>Gamefields Lab — zaprojektuj przestrzeń</title>
- <link rel="stylesheet" href="style.css?v=2231">
+ <link rel="stylesheet" href="style.css?v=2231"><link rel="stylesheet" href="lab-share.css?v=wp3">
  <script type="importmap">{"imports":{"three":"./vendor/three.bundle.v219.min.js"}}</script>
 </head>
 <body>
@@ -12,7 +12,7 @@
  <section class="stage" aria-label="Podgląd przestrzeni 3D">
   <div class="stage-heading"><div><p class="eyebrow" id="sport-eyebrow">TWOJA PRZESTRZEŃ · 01</p><h1>Zaprojektuj miejsce<br><em>do gry.</em></h1><p>Obracaj widok, wybieraj elementy i nadaj im swój charakter.</p></div><span class="concept">KONCEPCJA 3D</span></div>
   <div id="viewport"><div id="fallback" hidden>Nie udało się uruchomić podglądu 3D w tej przeglądarce.</div></div>
-  <div class="view-controls" aria-label="Widoki kamery"><button data-camera="top">Z góry</button><button data-camera="perspective">Perspektywa</button><button data-camera="bench">Z ławki</button><button data-camera="balcony">Z balkonu</button></div><div class="stage-bottom"><span>Przeciągnij, aby obrócić · przewiń, aby przybliżyć</span><button id="lab-media-quick" class="circle lab-media-quick" type="button" aria-label="Zrób zdjęcie lub film tego widoku" title="Zdjęcie / film">📸</button><button id="view-reset" class="circle" aria-label="Przywróć widok">↺</button></div>
+  <div class="view-controls" aria-label="Widoki kamery"><button data-camera="top">Z góry</button><button data-camera="perspective">Perspektywa</button><button data-camera="bench">Z ławki</button><button data-camera="balcony">Z balkonu</button></div><div class="stage-bottom"><span>Przeciągnij, aby obrócić · przewiń, aby przybliżyć</span><button id="lab-media-quick" class="circle lab-media-quick" type="button" aria-label="Udostępnij: grafika lub film z tego projektu" title="Udostępnij">📸</button><button id="view-reset" class="circle" aria-label="Przywróć widok">↺</button></div>
  </section>
  <aside class="panel" aria-label="Ustawienia przestrzeni">
   <div class="panel-head"><p class="eyebrow">GAMEFIELDS LAB</p><h2>Twoja przestrzeń</h2><p>Wybierz, jak ma wyglądać Twoje miejsce.</p></div>
@@ -23,12 +23,13 @@
    <section class="tab-body" data-body="uklad" hidden><div class="section-label"><span>WYMIARY PLACU</span><strong>Twoje wymiary placu</strong></div><div class="plot-inputs"><label>Długość (m)<input id="plot-length" type="number" min="1" max="300" step="0.1" inputmode="decimal"></label><label>Szerokość (m)<input id="plot-width" type="number" min="1" max="300" step="0.1" inputmode="decimal"></label></div><p id="plot-note" class="hint"></p><div class="divider"></div><div class="section-label"><span>01 / SIEDZISKA</span><strong>Ustaw miejsca do odpoczynku</strong></div><p class="hint">Wybierz siedzisko, a następnie przesuń je suwakami.</p><div class="segment" id="seat-select"><button data-value="0">1</button><button data-value="1">2</button><button data-value="2">3</button></div><label class="toggle"><span>Pokaż wybrane siedzisko</span><input id="seat-visible" type="checkbox" checked></label><label>Pozycja wzdłuż boiska <input id="seat-x" type="range" min="-9" max="9" step="0.25"></label><label>Odległość od boiska <input id="seat-z" type="range" min="-12" max="12" step="0.25"></label><p class="hint">Wymiary, bezpieczeństwo i ustawienie wyposażenia wymagają późniejszego potwierdzenia.</p><div class="divider"></div><button id="top-view" class="outline full">Zobacz z góry</button></section>
    <section class="tab-body" data-body="warianty" hidden><div class="section-label"><span>01 / TWOJE POMYSŁY</span><strong>Zachowaj trzy warianty</strong></div><p class="hint">Warianty zostają w tej przeglądarce na tym urządzeniu. Zapis obejmuje ustawienia panelu i własny obraz.</p><div id="slots"></div><p id="storage-status" role="status" class="status"></p></section>
   </div>
-  <div class="panel-footer"><p id="price-estimate" class="price-estimate"></p><div class="history-controls"><button id="undo" type="button">↶ Cofnij</button><button id="redo" type="button">↷ Ponów</button><button id="copy-project" type="button">Kopiuj link</button></div><div class="lab-media-cta"><button id="lab-media-open" type="button" class="primary full">📸 Zdjęcia i film · Udostępnij</button></div><p id="project-status" role="status" aria-live="polite"></p><button id="save-shortcut" class="primary full">Zapisz wariant</button><div class="gf-next"><a id="to-inquiry" class="primary full" target="_top" href="https://www.gamefields.eu/kontakt/">Wyślij zapytanie z tym projektem →</a></div><p class="foot-links"><a id="to-studio" target="_top" href="https://www.gamefields.eu/studio/">Przenieś do Studia 3D ↗</a><span>Wizualizacja koncepcyjna</span></p></div>
+  <div class="panel-footer"><p id="price-estimate" class="price-estimate"></p><div class="history-controls"><button id="undo" type="button">↶ Cofnij</button><button id="redo" type="button">↷ Ponów</button><button id="copy-project" type="button">Kopiuj link</button></div><div class="lab-media-cta"><button id="lab-media-open" type="button" class="primary full">Udostępnij · grafika i film</button></div><p id="project-status" role="status" aria-live="polite"></p><button id="save-shortcut" class="primary full">Zapisz wariant</button><div class="gf-next"><a id="to-inquiry" class="primary full" target="_top" href="https://www.gamefields.eu/kontakt/">Wyślij zapytanie z tym projektem →</a></div><p class="foot-links"><a id="to-studio" target="_top" href="https://www.gamefields.eu/studio/">Przenieś do Studia 3D ↗</a><span>Wizualizacja koncepcyjna</span></p></div>
  </aside>
 </main>
+<script>try{if(window.parent!==window&&window.parent.location.origin===location.origin)document.documentElement.classList.add("gf-embedded")}catch(e){}</script>
 <script>window.GF_LAB_ASSET="/wp-json/gflab/v1/asset?p=";</script>
-<script type="module" src="app.js?v=wp1"></script>
-<link rel="stylesheet" href="lab-share.css?v=wp1">
-<script src="../assets/js/home/gf-share-core.js?v=wp1" defer></script>
-<script type="module" src="lab-share.js?v=wp1"></script>
+<script>if(document.documentElement.classList.contains("gf-embedded")){var r=document.getElementById("reset"),h=document.querySelector(".panel-head");if(r&&h)h.appendChild(r);}</script>
+<script type="module" src="app.js?v=wp3"></script>
+<script src="../assets/js/home/gf-share-core.js?v=wp3" defer></script>
+<script type="module" src="lab-share.js?v=wp3"></script>
 </body></html>
