@@ -41,12 +41,15 @@
 				<a href="<?php echo esc_url( home_url( '/boiska-dla-klubow/' ) ); ?>">Kluby i akademie</a>
 				<a href="<?php echo esc_url( home_url( '/aktywacje-sportowe-dla-marek/' ) ); ?>">Marki i agencje</a>
 				<a href="<?php echo esc_url( home_url( '/wynajem-boisk-mobilnych/' ) ); ?>">Eventy i wynajem</a>
+				<a href="<?php echo esc_url( home_url( '/dla-architektow/' ) ); ?>">Architekci i projektanci</a>
 			</nav>
 			<nav class="gft-foot-col" aria-label="Więcej">
 				<p class="gft-kicker">Więcej</p>
 				<a href="<?php echo esc_url( home_url( '/realizacje-gamefields/' ) ); ?>">Realizacje</a>
 				<a href="<?php echo esc_url( home_url( '/baza-wiedzy/' ) ); ?>">Baza wiedzy</a>
 				<a href="<?php echo esc_url( home_url( '/ile-kosztuje-budowa-boiska-sportowego/' ) ); ?>">Ile kosztuje boisko?</a>
+				<a href="<?php echo esc_url( home_url( '/gwarancja-i-standard-wykonania/' ) ); ?>">Gwarancja i standard</a>
+				<a href="<?php echo esc_url( home_url( '/media-i-turnieje/' ) ); ?>">Media i turnieje</a>
 				<a href="<?php echo esc_url( home_url( '/o-nas/' ) ); ?>">O nas</a>
 				<a href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' ) ); ?>">Sklep</a>
 			</nav>
