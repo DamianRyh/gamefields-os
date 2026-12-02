@@ -17,7 +17,7 @@ Sekcję zbudował ChatGPT bezpośrednio na stronie 1.12.2026: jeden sport na jed
 | `kort-tenisowy.html` | karta 08 Tenis, `build_tennis.py`; `kort-tenisowy-tile.svg` (kafelek) | 5630 |
 | `koszykowka.html` | karta 09 Koszykówka (pełne boisko), `build_basketball.py`; `koszykowka-tile.svg` (kafelek) | 5634 |
 | `padel.html` | karta 10 Padel, `build_padel.py`; `padel-tile.svg` (kafelek) | 5642 |
-| `futsal.html` | karta 11 Futsal, `build_futsal.py`; `futsal-tile.svg` (kafelek) | nowa |
+| `futsal.html` | karta 11 Futsal, `build_futsal.py`; `futsal-tile.svg` (kafelek) | 5646 |
 
 Wspólne części generatorów (CSS kart, paleta, rysowanie): `cards_common.py`.
 
