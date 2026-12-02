@@ -380,11 +380,11 @@ function calc(){
  if(own){var a=parseFloat(String(f.querySelector('[name=ol]').value).replace(',','.')),b=parseFloat(String(f.querySelector('[name=ow]').value).replace(',','.'));if(a>0){if(b>0){L=Math.max(a,b);W=Math.min(a,b)}}}
  var area=Math.round(L*W*1.1*10)/10,base=val('base')==='yes'?up(area*D.rate):0,opt=D.opts[val('finish')],lk=D.looks?D.looks[val('look')]:null,rate=opt.r+(lk?lk.r:0),fin=up(area*opt.r)+(lk?(lk.r?up(area*lk.r):0):0),sum=base+fin,name=lk?opt.n+', '+lk.n.charAt(0).toLowerCase()+lk.n.slice(1):opt.n;
  out.querySelector('[data-sum]').textContent=zl(sum);
- out.querySelector('[data-gross]').textContent='brutto '+zl(Math.round(sum*1.23))+' · '+m(area)+' m² z zapasem 10%';
+ out.querySelector('[data-gross]').textContent='gross '+zl(Math.round(sum*1.23))+' · '+m(area)+' m² including 10% allowance';
  out.querySelector('[data-b]').textContent=base?zl(base):'—';
  out.querySelector('[data-f]').textContent=zl(fin);out.querySelector('[data-fl]').textContent=name+' · '+rate+' zł/m²';
  var warn=out.querySelector('[data-warn]'),small=L+0.001<D.fl?true:(W+0.001<D.fw);warn.hidden=!small;
- var txt=D.name+': '+m(L)+' × '+m(W)+' m, '+name+(base?', z płytą betonową':', na istniejącym podłożu')+', wycena od '+zl(sum)+' netto'+' (strona '+D.slug+')';
+ var txt=D.name+': '+m(L)+' × '+m(W)+' m, '+name+(base?', with a concrete slab':', on the existing base')+', estimate from '+zl(sum)+' net'+' (page '+D.slug+')';
  out.querySelector('[data-send]').href='/kontakt/?produkt='+encodeURIComponent(txt);
 }
 f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
@@ -392,8 +392,8 @@ var fit=root.querySelector('[data-fit]');
 if(fit){var o=fit.querySelector('output');fit.addEventListener('input',function(){
  var a=parseFloat(String(fit.querySelector('[name=pl]').value).replace(',','.')),b=parseFloat(String(fit.querySelector('[name=pw]').value).replace(',','.'));
  if(a>0){if(b>0){var L=Math.max(a,b),W=Math.min(a,b),ok=D.L<=L+0.001?D.W<=W+0.001:false,okf=D.fl<=L+0.001?D.fw<=W+0.001:false;
-  o.className=ok?'ok':'no';o.textContent=ok?'Mieści się z wybiegami ('+m(D.L)+' × '+m(D.W)+' m).':(okf?'Pole gry się mieści, ale bez pełnych wybiegów ('+m(D.L)+' × '+m(D.W)+' m). Porozmawiajmy o układzie.':'Za mało miejsca: potrzeba '+m(D.L)+' × '+m(D.W)+' m z wybiegami.');return}}
- o.className='';o.textContent='Wpisz wymiary placu.';});}
+  o.className=ok?'ok':'no';o.textContent=ok?'Fits with run-off areas ('+m(D.L)+' × '+m(D.W)+' m).':(okf?'The playing area fits, but without full run-off areas ('+m(D.L)+' × '+m(D.W)+' m). Let’s discuss the layout.':'Insufficient space: requires '+m(D.L)+' × '+m(D.W)+' m including run-off areas.');return}}
+ o.className='';o.textContent='Enter the site dimensions.';});}
 })();
 </script>
 </div>
