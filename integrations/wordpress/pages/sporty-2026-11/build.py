@@ -44,7 +44,7 @@ from gfb_sports import DO, ORDER, PAGES  # noqa: E402  (shared with the "Według
 
 # Sport cards (/karty-sportow/, 1.12.2026): id -> (card slug, number). The offer page links to its card.
 SPORT_CARD = {"street-football-3x3": ("pilka-uliczna-3x3", "02"), "basketball-3x3": ("koszykowka-3x3", "03"),
-              "teqball": ("teqball", "05"), "multisport": ("boisko-wielofunkcyjne", "06")}
+              "teqball": ("teqball", "05"), "multisport": ("boisko-wielofunkcyjne", "06"), "pickleball": ("pickleball", "07")}
 
 def up100(x):
     return math.ceil(round(x * 100) / 10000) * 100
