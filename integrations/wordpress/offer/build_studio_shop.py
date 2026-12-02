@@ -79,6 +79,10 @@ def add_knowledge(products, load, fin, base):
     care = ("<h3>Gwarancja i dokumenty</h3><p>Rok gwarancji i stała opieka nad renowacją po odbiorze. "
             "Karty techniczne i certyfikaty producentów stali, farb i nawierzchni dołączam do oferty, wniosku o dofinansowanie "
             "i dokumentacji przetargowej.</p>")
+    # Owner, 02.12.2026: 5 years on the arena structure; surfaces keep 12 months.
+    arena_care = care.replace("Rok gwarancji i stała opieka nad renowacją po odbiorze.",
+                              "5 lat gwarancji na konstrukcję areny (stal S235JR cynkowana ogniowo wg PN-EN ISO 1461, łączenia śrubami A2, "
+                              "zgodność z PN-EN 15312), 12 miesięcy na nawierzchnię i stała opieka nad renowacją po odbiorze.")
     for p in arenas:
         c = cat[p["sku"]]
         area = p["show"]["areaM2"]
@@ -96,7 +100,7 @@ def add_knowledge(products, load, fin, base):
             f"<h3>Nawierzchnia pod {p['name']}</h3><p>Ceny wykończeń dla {str(area).replace('.', ',')} m², wariant Standard. "
             "Wykończenie kładziemy na płycie betonowej (osobna pozycja) albo na istniejącym, stabilnym placu.</p>"
             f'<table class="gfk-table"><tbody>{surf_rows}</tbody></table>'
-            + care +
+            + arena_care +
             "<h3>Zanim zamówisz</h3><p>Sprawdź w planerze „Zmieści się?”, czy model mieści się na Twoim placu razem ze strefą bezpieczeństwa, "
             "a kolory, grafikę i nawierzchnię wybierz w Studio 3D.</p>"
             + links([("Planer „Zmieści się?”", "/#planer"), (f"{p['name']} w Studio 3D", p["url"])] + guides) + "</div>")
