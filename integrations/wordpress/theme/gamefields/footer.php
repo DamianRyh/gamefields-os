@@ -37,6 +37,7 @@
 				<p class="gft-kicker">Dla kogo</p>
 				<a href="<?php echo esc_url( home_url( '/boiska-dla-szkol/' ) ); ?>">Szkoły i gminy</a>
 				<a href="<?php echo esc_url( home_url( '/dla-miast/' ) ); ?>">Miasta</a>
+				<a href="<?php echo esc_url( home_url( '/budzet-obywatelski/' ) ); ?>">Budżet obywatelski</a>
 				<a href="<?php echo esc_url( home_url( '/boiska-dla-deweloperow/' ) ); ?>">Deweloperzy i osiedla</a>
 				<a href="<?php echo esc_url( home_url( '/boiska-dla-klubow/' ) ); ?>">Kluby i akademie</a>
 				<a href="<?php echo esc_url( home_url( '/aktywacje-sportowe-dla-marek/' ) ); ?>">Marki i agencje</a>
