@@ -492,8 +492,8 @@ $json_comp = wp_json_encode( $comp_models, JSON_UNESCAPED_UNICODE );
 
 		models.forEach(m => {
 			const matches = activeFilter === 'all' || (m.tags && m.tags.includes(activeFilter));
+			if (!matches) return;
 			const tr = document.createElement('tr');
-			if (!matches) tr.classList.add('is-dimmed');
 			if (selectedModel && selectedModel.id === m.id) tr.classList.add('is-highlighted');
 
 			tr.innerHTML = `
