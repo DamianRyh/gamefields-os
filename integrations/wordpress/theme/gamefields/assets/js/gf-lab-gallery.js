@@ -6,7 +6,7 @@
   var root = document.querySelector('[data-gflab-gallery]');
   if (!root) return;
   var grid = root.querySelector('[data-gflab-grid]'), more = root.querySelector('[data-gflab-more]'), modeSel = root.querySelector('[data-gflab-mode]');
-  var q = {mode: root.getAttribute('data-mode') || '', sort: 'new', page: 1, pages: 1}, items = {}, dlg = null;
+  var q = {mode: root.getAttribute('data-mode') || '', sort: root.getAttribute('data-sort') === 'top' ? 'top' : 'new', page: 1, pages: 1}, items = {}, dlg = null;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
   function receipts() { try { var v = JSON.parse(localStorage.getItem(RECEIPTS) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }

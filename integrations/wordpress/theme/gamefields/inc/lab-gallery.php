@@ -678,6 +678,9 @@ add_filter( 'the_content', function ( $content ) {
 	if ( ! is_singular( 'page' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
+	if ( false !== strpos( $content, 'data-gflab-gallery-here' ) ) {
+		return gflab_gallery_placeholders( $content );
+	}
 	$pages = gflab_gallery_pages();
 	$id    = get_queried_object_id();
 	if ( ! array_key_exists( $id, $pages ) ) {
@@ -686,17 +689,36 @@ add_filter( 'the_content', function ( $content ) {
 	return $content . gflab_gallery_markup( $pages[ $id ] );
 }, 40 );
 
-function gflab_gallery_markup( $mode = '' ) {
+/* Any page can show the gallery where its content has <div data-gflab-gallery-here></div>,
+   optionally with data-mode="panna" (a sport from gflab_modes()) and data-sort="top" (Najlepsze first). */
+function gflab_gallery_has_placeholder() {
+	$post = is_singular( 'page' ) ? get_post( get_queried_object_id() ) : null;
+	return $post && false !== strpos( (string) $post->post_content, 'data-gflab-gallery-here' );
+}
+function gflab_gallery_placeholders( $content ) {
+	$done = false;
+	return preg_replace_callback( '#<div\s+data-gflab-gallery-here([^>]*)>\s*</div>#', function ( $m ) use ( &$done ) {
+		if ( $done ) {
+			return '';
+		}
+		$done = true;
+		$mode = preg_match( '#data-mode="([a-z0-9-]+)"#', $m[1], $x ) && isset( gflab_modes()[ $x[1] ] ) ? $x[1] : '';
+		$sort = preg_match( '#data-sort="top"#', $m[1] ) ? 'top' : 'new';
+		return gflab_gallery_markup( $mode, $sort );
+	}, $content );
+}
+
+function gflab_gallery_markup( $mode = '', $sort = 'new' ) {
 	$modes = gflab_modes();
 	$opts  = '<option value="">Wszystkie</option>';
 	foreach ( $modes as $k => $v ) {
 		$opts .= '<option value="' . esc_attr( $k ) . '"' . selected( $mode, $k, false ) . '>' . esc_html( $v ) . '</option>';
 	}
-	return '<section id="galeria-lab" class="gflab-gallery" data-gflab-gallery data-mode="' . esc_attr( $mode ) . '" data-lab="' . esc_url( gflab_lab_url() ) . '" aria-labelledby="gflab-gallery-title">'
+	return '<section id="galeria-lab" class="gflab-gallery" data-gflab-gallery data-mode="' . esc_attr( $mode ) . '" data-sort="' . esc_attr( $sort ) . '" data-lab="' . esc_url( gflab_lab_url() ) . '" aria-labelledby="gflab-gallery-title">'
 		. '<div class="gflab-head"><div><p class="gflab-k">Galeria Lab · społeczność</p><h2 id="gflab-gallery-title">Przestrzenie stworzone przez Was</h2>'
 		. '<p class="gflab-intro">Zdjęcia i filmy z projektów zrobionych w Gamefields Lab. Zrób własne: w kreatorze kliknij <b>📸 Zdjęcia i film</b>, a potem „Opublikuj w Galerii Lab”. Każdy projekt możesz otworzyć jako punkt wyjścia dla swojej przestrzeni.</p></div>'
 		. '<div class="gflab-filters"><label>Sport <select data-gflab-mode>' . $opts . '</select></label>'
-		. '<div class="gflab-sort" role="group" aria-label="Kolejność"><button type="button" data-sort="new" aria-pressed="true">Najnowsze</button><button type="button" data-sort="top" aria-pressed="false">Najlepsze</button></div></div></div>'
+		. '<div class="gflab-sort" role="group" aria-label="Kolejność"><button type="button" data-sort="new" aria-pressed="' . ( 'top' === $sort ? 'false' : 'true' ) . '">Najnowsze</button><button type="button" data-sort="top" aria-pressed="' . ( 'top' === $sort ? 'true' : 'false' ) . '">Najlepsze</button></div></div></div>'
 		. '<div class="gflab-grid" data-gflab-grid aria-live="polite"><p class="gflab-empty">Ładuję galerię…</p></div>'
 		. '<div class="gflab-more"><button type="button" data-gflab-more hidden>Pokaż więcej</button></div>'
 		. '<p class="gflab-note">Prace publikują odwiedzający; widoczne od razu. Zauważyłeś coś niewłaściwego? Użyj „Zgłoś” przy pracy. Wizualizacje są koncepcyjne.</p>'
@@ -704,7 +726,7 @@ function gflab_gallery_markup( $mode = '' ) {
 }
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( ! is_singular( 'page' ) || ! array_key_exists( get_queried_object_id(), gflab_gallery_pages() ) ) {
+	if ( ! is_singular( 'page' ) || ( ! array_key_exists( get_queried_object_id(), gflab_gallery_pages() ) && ! gflab_gallery_has_placeholder() ) ) {
 		return;
 	}
 	$v = wp_get_theme()->get( 'Version' );
