@@ -39,7 +39,9 @@ const SPORT_ID = WILD_MODE ? 'basketball-full' : PANNA_MODE ? 'panna' : SPORTS[n
 const S = PANNA_MODE ? {id:'panna',name:'Panna 1×1',length:9,width:8,fieldLength:8,fieldWidth:7,base:'#b5b3aa',zone:'#b5b3aa',material:'Nawierzchnia'} : {id: SPORT_ID, ...SPORTS[SPORT_ID]};
 const L = S.length, W = S.width, F = fieldPos(S);
 const KIND = PANNA_MODE ? 'panna' : S.id.startsWith('basketball') || S.id === 'multisport' ? 'basket' : ['futsal', 'street-football-3x3'].includes(S.id) ? 'goals' : S.id === 'teqball' ? 'table' : 'net';
-const TURF = /trawa/i.test(S.material || '');
+const DEFAULT_TURF = /trawa/i.test(S.material || '');
+const SURFACES = ['Akryl sportowy','EPDM','Moduły sportowe','Sztuczna trawa 60 mm'];
+const isTurf = () => state.surfaceMaterial === SURFACES[3];
 // Reuse the same authored equipment meshes as Studio; keep the existing procedural fallback if unavailable.
 const EQUIPMENT_ASSET = !WILD_MODE && (S.id.startsWith('basketball') || S.id === 'multisport' ? 'basketball-hoop' : S.id === 'teqball' ? 'teq-table' : null);
 const EQUIPMENT_MESHES = EQUIPMENT_ASSET ? await fetch('./sport-equipment/' + EQUIPMENT_ASSET + '.json').then(r => { if (!r.ok) throw Error('Equipment unavailable'); return r.json(); }).catch(() => null) : null;
@@ -77,7 +79,9 @@ function canopySpots(n) { const {PX, PZ} = plotSize(), hx = PX / 2, hz = PZ / 2,
   else if (sz >= 8.5) { const z = W / 2 + sz / 2; out.push([-Math.min(10, hx - 5), z], [Math.min(10, hx - 5), z], [-Math.min(10, hx - 5), -z]); }
   return out.slice(0, n); } // large fields (futsal, tennis): closer camera than the linear scale
 const seatDefaults = () => (WILD_MODE ? (OPTIC ? [[-19.5, -8], [-19.5, 8], [19.5, 8], [-11, 11.75], [11, 11.75], [19.5, -2.5]] : [[-20, -8], [-20, 8], [20, 1], [-10, 12], [0, 12], [10, 12]]) : (PANNA_MODE ? [-3.1, 0, 3.1] : [-L / 4, 0, L / 4]).map((x) => [x, W / 2 + 2.5])).map(([x,z]) => ({x: Math.round(x * 4) / 4, z: Math.round(z * 4) / 4, visible: true}));
-const initial = () => ({palette: OPTIC ? 'sygnal' : 'wild', base: PANNA_MODE ? S.base : TURF ? S.zone || S.base : OPTIC ? '#161a22' : '#14215a', pattern: (TURF || PANNA_MODE) ? 'plain' : 'bloom', light: 'day', board: 'art', net: 'gradient', fence: !PANNA_MODE, fenceType: 'welded', fenceColor: '#39424a', trees: true, goal: KIND === 'goals' || S.id === 'multisport', seatType: OPTIC ? 'arc' : WILD_MODE ? 'petal' : 'bench', seats: seatDefaults(), seatSelected: 0, panna: {model:PANNA_VARIANT || 'circle-cage-1',frame:'#bd2431',panels:'#bd2431',goals:'#c5cbd0',surface:true,artPanels:false,lighting:true,path:true,bin:true,bike:true,canopy:false,canopyColor:'#f2457e',treeColor:'#698d56',seatColor:'#f2457e'}, art: null, arrangement: null, plot: {length: WILD_MODE ? 50 : PANNA_MODE ? 12 : L, width: WILD_MODE ? 32 : PANNA_MODE ? 9 : W}, wild: OPTIC ? {mural: true, railing: true, canopy: true, canopyCount: 3, hoops: 2, goals: 2, seatCount: 6, treeCount: 8, accent: '#ff5a1f', muralTint: '#ffffff', railingColor: '#161a22', seatColor: '#ff5a1f', canopyColor: '#6336f5', treeColor: '#698d56'} : {mural: true, railing: true, canopy: true, canopyCount: 1, hoops: 2, goals: 2, seatCount: 3, treeCount: 8, accent: '#f2457e', muralTint: '#ffffff', railingColor: '#14215a', seatColor: '#f2457e', canopyColor: '#f2457e', treeColor: '#698d56'}});
+const colorDefaults = {frame:'#29313a',goal:'#343b43',rim:'#ed6b27',net:'#f6f4ed',board:'#f4f1ea',table:'#30363c',seat:'#d74458'};
+const customColor = (name, fallback) => state.constructionColors?.[name] || fallback;
+const initial = () => ({constructionColors: {}, surfaceMaterial: DEFAULT_TURF ? SURFACES[3] : SURFACES[0], palette: OPTIC ? 'sygnal' : 'wild', base: PANNA_MODE ? S.base : DEFAULT_TURF ? S.zone || S.base : OPTIC ? '#161a22' : '#14215a', pattern: (DEFAULT_TURF || PANNA_MODE) ? 'plain' : 'bloom', light: 'day', board: 'art', net: 'gradient', fence: !PANNA_MODE, fenceType: 'welded', fenceColor: '#39424a', trees: true, goal: KIND === 'goals' || S.id === 'multisport', seatType: OPTIC ? 'arc' : WILD_MODE ? 'petal' : 'bench', seats: seatDefaults(), seatSelected: 0, panna: {model:PANNA_VARIANT || 'circle-cage-1',frame:'#bd2431',panels:'#bd2431',goals:'#c5cbd0',surface:true,artPanels:false,lighting:true,path:true,bin:true,bike:true,canopy:false,canopyColor:'#f2457e',treeColor:'#698d56',seatColor:'#f2457e'}, art: null, arrangement: null, plot: {length: WILD_MODE ? 50 : PANNA_MODE ? 12 : L, width: WILD_MODE ? 32 : PANNA_MODE ? 9 : W}, wild: OPTIC ? {mural: true, railing: true, canopy: true, canopyCount: 3, hoops: 2, goals: 2, seatCount: 6, treeCount: 8, accent: '#ff5a1f', muralTint: '#ffffff', railingColor: '#161a22', seatColor: '#ff5a1f', canopyColor: '#6336f5', treeColor: '#698d56'} : {mural: true, railing: true, canopy: true, canopyCount: 1, hoops: 2, goals: 2, seatCount: 3, treeCount: 8, accent: '#f2457e', muralTint: '#ffffff', railingColor: '#14215a', seatColor: '#f2457e', canopyColor: '#f2457e', treeColor: '#698d56'}});
 let state = initial(), selected = 0, scene, camera, renderer, controls, world, ambient, sun, lights, ground, artTexture, seatObjects = [];
 const view = $('#viewport');
 const autoKey = WILD_MODE ? `gamefields-lab-${COLLECTION}-autosave-v1` : `gamefields-lab-${S.id}-autosave-v1`;
@@ -90,6 +94,8 @@ function restoreProject(value) {
   if (PANNA_MODE && (!['circle-cage-1','p1','o1'].includes(next.panna.model) || !['frame','panels','goals','canopyColor','treeColor','seatColor'].every(k => /^#[a-f0-9]{6}$/i.test(next.panna[k])) || typeof next.panna.surface !== 'boolean' || !['artPanels','lighting','path','bin','bike','canopy'].every(k => typeof next.panna[k] === 'boolean'))) return false;
   if (!/^#[a-f0-9]{6}$/i.test(next.base) || !/^#[a-f0-9]{6}$/i.test(next.fenceColor)) return false;
   if (!['bloom','tattoo','plain'].includes(next.pattern) && !/^gf:[a-z0-9-]+:(?:[1-9]|1[0-2])$/.test(next.pattern)) return false;
+  if (!SURFACES.includes(next.surfaceMaterial)) return false;
+  if (!next.constructionColors || typeof next.constructionColors !== 'object' || Object.entries(next.constructionColors).some(([k,v]) => !Object.hasOwn(colorDefaults,k) || !/^#[a-f0-9]{6}$/i.test(v))) return false;
   state = next; return true;
 }
 { try { const hash = new URLSearchParams(location.hash.slice(1)).get('projekt'); let restored = false; if (hash) { const raw = atob(hash.replace(/-/g,'+').replace(/_/g,'/')); restored = restoreProject(JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0))))); } if (!restored) restored = restoreProject(JSON.parse(localStorage.getItem(autoKey) || 'null')); restoredProject = restored; } catch (e) { console.warn('Nie udało się odczytać projektu.',e); } }
@@ -181,11 +187,18 @@ const K = Math.min(100, 2048 / L);
 function drawCourt(image, pat) {
   const c = document.createElement('canvas'); c.width = Math.round(L * K); c.height = Math.round(W * K);
   const x = c.getContext('2d'), p = palettes[state.palette].colors, fx = F.x * K, fy = F.y * K, fw = S.fieldLength * K, fh = S.fieldWidth * K;
-  x.fillStyle = state.base; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = isTurf() ? '#397441' : state.base; x.fillRect(0, 0, c.width, c.height);
+  if (isTurf()) {
+    const stripe = Math.max(2, 1.5 * K);
+    x.fillStyle = 'rgba(255,255,255,.07)';
+    for (let y=0; y<c.height; y+=stripe*2) x.fillRect(0,y,c.width,stripe);
+    if (!PANNA_MODE) { x.save(); x.translate(fx,fy); x.scale(K,K); x.strokeStyle='#fffdf4'; x.lineWidth=Math.max(.06,L/190); x.stroke(new Path2D(lines(S))); x.restore(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (artTexture) artTexture.dispose(); artTexture=t; return t;
+  }
   if (ARTIST && artistTile) { const tile = artistTileM * K; for (let y = 0; y < c.height; y += tile) for (let x0 = 0; x0 < c.width; x0 += tile) x.drawImage(artistTile, x0, y, tile, tile);
     x.save(); x.translate(fx, fy); x.scale(K, K); x.strokeStyle = '#fffdf4'; x.lineWidth = Math.max(.06, L / 190); x.lineJoin = 'round'; x.stroke(new Path2D(lines(S))); x.restore();
     const at = new THREE.CanvasTexture(c); at.colorSpace = THREE.SRGBColorSpace; at.anisotropy = 4; if (artTexture) artTexture.dispose(); artTexture = at; return at; }
-  const opticCourt = OPTIC && !image && !pat && state.pattern === 'bloom';
+  const opticCourt = OPTIC && !isTurf() && !image && !pat && state.pattern === 'bloom';
   if (opticCourt) { drawShift(x, c.width, c.height, K, state.base, p); drawShiftDetails(x, K, fx, fy, fw, fh, state.base, p); }
   const fullWildCourt = !OPTIC && WILD_MODE && !image && !pat && state.pattern === 'bloom' && wildCourt.complete && wildCourt.naturalWidth;
   if (fullWildCourt) {
@@ -205,13 +218,24 @@ function drawCourt(image, pat) {
   else if (state.pattern === 'bloom' && !opticCourt && !wildOriginal && !fullWildCourt) { const r = Math.min(fw, fh); drawFlower(x, fx + fw * .22, fy + fh * .64, r * .2, p); drawFlower(x, fx + fw * .68, fy + fh * .36, r * .22, p); }
   else if (state.pattern === 'tattoo') { const n = Math.max(6, Math.round(S.fieldLength / 1.6)); for (let i = 0; i < n; i++) { x.fillStyle = p[1 + i % 4]; x.save(); x.translate(fx + fw * (i + .5) / n, fy + fh / 2); x.rotate(Math.PI / 4); const q = Math.min(fw / n, fh) * .38; x.fillRect(-q, -q, 2 * q, 2 * q); x.restore(); } }
   x.restore();
+  if (state.surfaceMaterial === 'Moduły sportowe') {
+    x.save(); x.strokeStyle='rgba(20,25,30,.20)'; x.lineWidth=Math.max(1,K*.012);
+    for(let n=0;n<c.width;n+=.3*K){x.beginPath();x.moveTo(n,0);x.lineTo(n,c.height);x.stroke();}
+    for(let n=0;n<c.height;n+=.3*K){x.beginPath();x.moveTo(0,n);x.lineTo(c.width,n);x.stroke();}
+    x.restore();
+  } else if (state.surfaceMaterial === 'EPDM') {
+    x.save(); x.fillStyle='rgba(10,10,10,.12)';
+    for(let y=2;y<c.height;y+=6) for(let x0=2;x0<c.width;x0+=6) { const j=((x0*31+y*17)%7); x.fillRect(x0+j%3,y+j%2,1.3,1.3); }
+    x.restore();
+  }
   if (!fullWildCourt && !PANNA_MODE) { x.save(); x.translate(fx, fy); x.scale(K, K); x.strokeStyle = '#fffdf4'; x.lineWidth = Math.max(.06, L / 190); x.lineJoin = 'round'; x.stroke(new Path2D(lines(S))); x.restore(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; if (artTexture) artTexture.dispose(); artTexture = t; return t;
 }
 function artistTexture(rx, ry) { const t = new THREE.Texture(artistTile); t.needsUpdate = true; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; }
 function applyCourt() {
-  if (state.art) { const image = new Image(); image.onload = () => { if (state.art === image.src) { ground.material.map = drawCourt(image); ground.material.needsUpdate = true; requestRender(); } }; image.src = state.art; }
-  else if (isGf()) { const k = state.pattern + state.palette; gfImage().then((img) => { if (state.pattern + state.palette === k) { ground.material.map = drawCourt(null, img); ground.material.needsUpdate = true; requestRender(); } }); }
+  if (isTurf()) { ground.material.map = drawCourt(null); }
+  else if (state.art) { const image = new Image(); image.onload = () => { if (state.art === image.src) { ground.material.map = drawCourt(image); ground.material.needsUpdate = true; requestRender(); } }; image.src = state.art; }
+  else if (isGf()) { const k = state.pattern + state.palette; gfImage().then((img) => { if (!isTurf() && state.pattern + state.palette === k) { ground.material.map = drawCourt(null, img); ground.material.needsUpdate = true; requestRender(); } }); }
   else ground.material.map = drawCourt(null);
   ground.material.needsUpdate = true;
 }
@@ -231,7 +255,7 @@ function equipmentGeometry(m) {
 function addStudioHoop(g,p,bx,bz,dx,dz){
   const group=new THREE.Group();group.position.set(bx,0,bz);group.rotation.y=Math.atan2(-dz,dx);g.add(group);
   for(const [i,m] of EQUIPMENT_MESHES.entries()){
-    const col=m.group==='equipment-rim'?'#ed6b27':m.group==='equipment-frame'?'#29313a':m.group==='equipment-net'?(state.net==='gradient'?p[1+i%3]:'#f6f4ed'):state.board==='plain'?'#f4f1ea':state.board==='chromatic'?p[2]:p[1];
+    const col=m.group==='equipment-rim'?customColor('rim','#ed6b27'):m.group==='equipment-frame'?customColor('frame','#29313a'):m.group==='equipment-net'?customColor('net',state.net==='gradient'?p[1+i%3]:'#f6f4ed'):customColor('board',state.board==='plain'?'#f4f1ea':state.board==='chromatic'?p[2]:p[1]);
     const mat=material(col,.5,m.group==='equipment-frame'?.35:0);if(m.group==='equipment-board'&&state.board==='chromatic'){mat.transparent=true;mat.opacity=.72;}
     const mesh=new THREE.Mesh(equipmentGeometry(m),mat);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
   }
@@ -241,7 +265,7 @@ function addStudioHoop(g,p,bx,bz,dx,dz){
 }
 function addStudioTable(g,p,x,z){
  const group=new THREE.Group();group.position.set(x,0,z);g.add(group);
- for(const m of EQUIPMENT_MESHES){const col=m.group==='equipment-table'?(state.board==='plain'?p[1]:p[2]):m.group==='equipment-net'?'#e9ebe8':'#30363c';const mat=material(col,.5,m.group==='equipment-frame'?.25:0);const mesh=new THREE.Mesh(equipmentGeometry(m),mat);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
+ for(const m of EQUIPMENT_MESHES){const col=m.group==='equipment-table'?customColor('board',state.board==='plain'?p[1]:p[2]):m.group==='equipment-net'?customColor('net','#e9ebe8'):customColor('table','#30363c');const mat=material(col,.5,m.group==='equipment-frame'?.25:0);const mesh=new THREE.Mesh(equipmentGeometry(m),mat);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
   if(m.group==='equipment-table'&&state.board!=='plain'&&isGf())gfImage().then(img=>{const tex=new THREE.Texture(img);tex.colorSpace=THREE.SRGBColorSpace;tex.needsUpdate=true;mat.color.set('#ffffff');mat.map=tex;mat.needsUpdate=true;requestRender();});
  }
 }
@@ -249,22 +273,22 @@ function addStudioTable(g,p,x,z){
 function addHoop(g, p, bx, bz, dx, dz) {
   if(EQUIPMENT_ASSET==='basketball-hoop' && Array.isArray(EQUIPMENT_MESHES))return addStudioHoop(g,p,bx,bz,dx,dz);
   const ry = Math.atan2(dx, dz), along = (d) => [bx + dx * d, bz + dz * d], [px, pz] = along(-1.575 - .45), [qx, qz] = along(-1.575 + 1.2 - .045);
-  const mat = material(state.board === 'chromatic' ? p[2] : p[1], .45, .12); if (state.board === 'chromatic') { mat.transparent = true; mat.opacity = .72; }
+  const mat = material(customColor('board',state.board === 'chromatic' ? p[2] : p[1]), .45, .12); if (state.board === 'chromatic') { mat.transparent = true; mat.opacity = .72; }
   const board = box(g, 1.8, 1.05, .09, qx, 3.43, qz, mat); board.rotation.y = ry;
   const [fx, fz] = along(-1.575 + 1.2 + .001);
   if (state.board === 'pattern') patternPlane(g, 1.8, 1.05, fx, 3.43, fz, ry, p);
   if (state.board === 'art') for (let i = 0; i < 7; i++) { const a = i * Math.PI * 2 / 7, m = new THREE.Mesh(new THREE.CircleGeometry(.13, 24), material(p[1 + i % 4])); m.scale.set(1.9, .75, 1); m.rotation.set(0, ry, a); const o = Math.cos(a) * .35; m.position.set(fx + Math.cos(ry) * o, 3.43 + Math.sin(a) * .22, fz - Math.sin(ry) * o); g.add(m); }
   const white = material('#ffffff'), sq = (u, v) => [fx + Math.cos(ry) * u, 3.05 + v, fz - Math.sin(ry) * u];
   for (const [a, b] of [[[-.3, .3], [.3, .3]], [[.3, .3], [.3, .75]], [[.3, .75], [-.3, .75]], [[-.3, .75], [-.3, .3]]]) cylinderBetween(g, sq(...a), sq(...b), .018, white);
-  cylinderBetween(g, [px, 0, pz], [px, 3.43, pz], .1, material('#29313a', .5, .5)); cylinderBetween(g, [px, 3.2, pz], [qx, 3.2, qz], .06, material('#29313a', .5, .5));
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(.23, .023, 10, 40), material('#ed6b27', .4, .4)); ring.rotation.x = Math.PI / 2; ring.position.set(bx, 3.05, bz); g.add(ring);
-  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, b = a + Math.PI / 6; cylinderBetween(g, [bx + .23 * Math.cos(a), 3.05, bz + .23 * Math.sin(a)], [bx + .12 * Math.cos(b), 2.65, bz + .12 * Math.sin(b)], .008, material(state.net === 'gradient' ? p[1 + i % 3] : '#f6f4ed')); }
+  cylinderBetween(g, [px, 0, pz], [px, 3.43, pz], .1, material(customColor('frame','#29313a'), .5, .5)); cylinderBetween(g, [px, 3.2, pz], [qx, 3.2, qz], .06, material(customColor('frame','#29313a'), .5, .5));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.23, .023, 10, 40), material(customColor('rim','#ed6b27'), .4, .4)); ring.rotation.x = Math.PI / 2; ring.position.set(bx, 3.05, bz); g.add(ring);
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, b = a + Math.PI / 6; cylinderBetween(g, [bx + .23 * Math.cos(a), 3.05, bz + .23 * Math.sin(a)], [bx + .12 * Math.cos(b), 2.65, bz + .12 * Math.sin(b)], .008, material(customColor('net',state.net === 'gradient' ? p[1 + i % 3] : '#f6f4ed'))); }
 }
 /* a net across the middle of the field: volleyball, tennis, pickleball, padel */
 function addNet(g, p) {
-  const h = {volleyball: 2.43, tennis: .914, pickleball: .86, padel: .88}[S.id] || 1, x = wx(S.fieldLength / 2), half = S.fieldWidth / 2 + (S.id === 'tennis' ? .91 : .5), post = material('#30363c', .5, .5);
+  const h = {volleyball: 2.43, tennis: .914, pickleball: .86, padel: .88}[S.id] || 1, x = wx(S.fieldLength / 2), half = S.fieldWidth / 2 + (S.id === 'tennis' ? .91 : .5), post = material(customColor('frame','#30363c'), .5, .5);
   for (const z of [wz(S.fieldWidth / 2) - half, wz(S.fieldWidth / 2) + half]) cylinderBetween(g, [x, 0, z], [x, h + .06, z], .045, post);
-  const top = S.id === 'volleyball' ? h : h + .02, bottom = S.id === 'volleyball' ? h - 1 : .02, colors = state.net === 'gradient' ? [p[1], p[2], p[3]] : ['#f6f4ed'];
+  const top = S.id === 'volleyball' ? h : h + .02, bottom = S.id === 'volleyball' ? h - 1 : .02, colors = state.constructionColors.net ? [state.constructionColors.net] : state.net === 'gradient' ? [p[1], p[2], p[3]] : ['#f6f4ed'];
   const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const x2 = c.getContext('2d'); const gr = x2.createLinearGradient(0, 0, 1024, 0); colors.forEach((col, i) => gr.addColorStop(colors.length === 1 ? 0 : i / (colors.length - 1), col)); x2.strokeStyle = gr; x2.lineWidth = 2;
   for (let i = 0; i <= 1024; i += 10) { x2.beginPath(); x2.moveTo(i, 0); x2.lineTo(i, 128); x2.stroke(); } for (let j = 0; j <= 128; j += 10) { x2.beginPath(); x2.moveTo(0, j); x2.lineTo(1024, j); x2.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
@@ -275,22 +299,22 @@ function addNet(g, p) {
 function addTable(g, p) {
   const x = wx(S.fieldLength / 2), z = wz(S.fieldWidth / 2);
   if(EQUIPMENT_ASSET==='teq-table' && Array.isArray(EQUIPMENT_MESHES))return addStudioTable(g,p,x,z);
-  box(g, 2.74, .06, 1.525, x, .76, z, material(state.board === 'plain' ? p[1] : '#ffffff', .4, .1));
+  box(g, 2.74, .06, 1.525, x, .76, z, material(customColor('board',state.board === 'plain' ? p[1] : '#ffffff'), .4, .1));
   if (state.board !== 'plain') { const top = new THREE.Mesh(new THREE.PlaneGeometry(2.74, 1.525), new THREE.MeshStandardMaterial({color: '#ffffff', roughness: .45})); top.rotation.x = -Math.PI / 2; top.position.set(x, .792, z); g.add(top);
     if (isGf()) gfImage().then((img) => { const c = document.createElement('canvas'); c.width = 900; c.height = 500; c.getContext('2d').drawImage(img, 0, -50, 900, 600); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; top.material.map = t; top.material.needsUpdate = true; requestRender(); }); else top.material.color.set(p[2]); }
   box(g, .04, .15, 1.525, x, .87, z, material('#e9ebe8', .4, .2));
-  for (const dz of [-.5, .5]) box(g, .5, .74, .08, x, .37, z + dz, material('#30363c', .5, .5));
+  for (const dz of [-.5, .5]) box(g, .5, .74, .08, x, .37, z + dz, material(customColor('table','#30363c'), .5, .5));
 }
 /* two goals at the ends of the field: futsal 3 × 2 m, street football 3×3 2 × 1 m; Goal Skins: frame in palette stripes */
 function addGoals(g, p) {
   const fullGoal = S.id === 'futsal' || S.id === 'multisport';
-  const gw = fullGoal ? 3 : 2, gh = fullGoal ? 2 : 1, depth = fullGoal ? 1 : .65, z = wz(S.fieldWidth / 2), dark = material('#343b43', .5, .5);
+  const gw = fullGoal ? 3 : 2, gh = fullGoal ? 2 : 1, depth = fullGoal ? 1 : .65, z = wz(S.fieldWidth / 2), dark = material(customColor('goal','#343b43'), .5, .5);
   for (const [fx, dir] of [[0, -1], [S.fieldLength, 1]]) {
-    const x = wx(fx) + dir * .05, backX = x + dir * depth, seg = (a,b,i) => cylinderBetween(g,a,b,.05,state.board === 'pattern' ? material(p[1+i%4]) : dark);
+    const x = wx(fx) + dir * .05, backX = x + dir * depth, seg = (a,b,i) => cylinderBetween(g,a,b,.05,state.constructionColors.goal ? dark : state.board === 'pattern' ? material(p[1+i%4]) : dark);
     const n=8;for(let i=0;i<n;i++){seg([x,gh,z-gw/2+gw*i/n],[x,gh,z-gw/2+gw*(i+1)/n],i);for(const side of [-1,1])seg([x,gh*i/n,z+side*gw/2],[x,gh*(i+1)/n,z+side*gw/2],i+1+(side>0?1:0));}
     for(const side of [-1,1]){const zz=z+side*gw/2;seg([x,0,zz],[backX,0,zz],0);seg([x,gh,zz],[backX,gh,zz],1);seg([backX,0,zz],[backX,gh,zz],2);}seg([backX,gh,z-gw/2],[backX,gh,z+gw/2],3);
     // Open mesh on the back, roof and sides: shared frame remains editable with Goal Skins.
-    const vertices=[],colors=[];const add=(a,b,i)=>{const c=new THREE.Color(state.net==='gradient'?p[1+i%3]:'#f6f4ed');vertices.push(...a,...b);colors.push(c.r,c.g,c.b,c.r,c.g,c.b)};
+    const vertices=[],colors=[];const add=(a,b,i)=>{const c=new THREE.Color(customColor('net',state.net==='gradient'?p[1+i%3]:'#f6f4ed'));vertices.push(...a,...b);colors.push(c.r,c.g,c.b,c.r,c.g,c.b)};
     const nx=Math.ceil(depth/.12), nz=Math.ceil(gw/.12), ny=Math.ceil(gh/.12);
     for(let i=0;i<=nz;i++){const zz=z-gw/2+gw*i/nz;add([backX,0,zz],[backX,gh,zz],i);add([x,gh,zz],[backX,gh,zz],i);}
     for(let i=0;i<=ny;i++){const y=gh*i/ny;add([backX,y,z-gw/2],[backX,y,z+gw/2],i);for(const side of [-1,1])add([x,y,z+side*gw/2],[backX,y,z+side*gw/2],i);}
@@ -371,14 +395,14 @@ function addEquipment(g, p) {
   else if (KIND === 'goals' && state.goal) addGoals(g, p);
 }
 function addWildEquipment(g, p) {
-  const opts = state.wild, frame = material(opts.accent, .5, .3), dark = material('#14215a', .5, .4);
+  const opts = state.wild, frame = material(customColor('goal',opts.accent), .5, .3), dark = material(customColor('frame','#14215a'), .5, .4);
   for (let i = 0; i < 2; i++) {
     const sign = i ? 1 : -1, x = sign * (L / 2 - .1);
     if (i < opts.goals) {
       const parent = g; g = new THREE.Group(); g.name = 'editor-goal'; parent.add(g);
       for (const z of [-1.5, 1.5]) cylinderBetween(g, [x, .08, z], [x, 2.08, z], .055, frame);
       cylinderBetween(g, [x, 2.08, -1.5], [x, 2.08, 1.5], .055, frame);
-      const netMat = new THREE.MeshBasicMaterial({color: state.net === 'gradient' ? p[2] : '#ffffff', wireframe: true, side: THREE.DoubleSide});
+      const netMat = new THREE.MeshBasicMaterial({color: customColor('net',state.net === 'gradient' ? p[2] : '#ffffff'), wireframe: true, side: THREE.DoubleSide});
       const net = new THREE.Mesh(new THREE.PlaneGeometry(3, 2, 15, 10), netMat);
       net.rotation.y = Math.PI / 2; net.position.set(x + sign * .6, 1.08, 0); g.add(net);
       for (const z of [-1.5, 1.5]) {
@@ -393,7 +417,7 @@ function addWildEquipment(g, p) {
       const parent = g; g = new THREE.Group(); g.name = 'editor-hoop'; parent.add(g);
       cylinderBetween(g, [x, opts.goals > i ? 2.08 : 0, 0], [x, 3.4, 0], .09, dark);
       const bx = x - sign * .45; cylinderBetween(g, [x, 3.4, 0], [bx, 3.4, 0], .065, dark);
-      const boardMat = material(state.board === 'plain' ? '#f4ead7' : state.board === 'chromatic' ? p[2] : opts.accent, .45, .1);
+      const boardMat = material(customColor('board',state.board === 'plain' ? '#f4ead7' : state.board === 'chromatic' ? p[2] : opts.accent), .45, .1);
       if (state.board === 'chromatic') { boardMat.transparent = true; boardMat.opacity = .7; }
       if (state.board === 'pattern' && OPTIC) { boardMat.map = canvasTexture(pulseCanvas(2, 1, 256, state.base, p, 3)); boardMat.color.set('#ffffff'); }
       else if (state.board === 'pattern') { const t = new THREE.TextureLoader().load('./wild-bloom/master.webp'); t.colorSpace = THREE.SRGBColorSpace; boardMat.map = t; boardMat.color.set('#ffffff'); }
@@ -403,8 +427,8 @@ function addWildEquipment(g, p) {
       for (const z of [-.3,.3]) cylinderBetween(g,[front,3.08,z],[front,3.53,z],.016,white);
       cylinderBetween(g,[front,3.53,-.3],[front,3.53,.3],.016,white);
       cylinderBetween(g,[front,3.08,-.3],[front,3.08,.3],.016,white);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(.23, .025, 10, 32), material('#ff6b2c')); ring.rotation.x = Math.PI / 2; ring.position.set(bx - sign * .4, 3.05, 0); g.add(ring);
-      for (let j = 0; j < 12; j++) { const a = j * Math.PI / 6, b = a + Math.PI / 6; cylinderBetween(g, [ring.position.x + .23 * Math.cos(a), 3.05, .23 * Math.sin(a)], [ring.position.x + .12 * Math.cos(b), 2.65, .12 * Math.sin(b)], .008, material(state.net === 'gradient' ? p[1 + j % 2] : '#ffffff')); }
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(.23, .025, 10, 32), material(customColor('rim','#ff6b2c'))); ring.rotation.x = Math.PI / 2; ring.position.set(bx - sign * .4, 3.05, 0); g.add(ring);
+      for (let j = 0; j < 12; j++) { const a = j * Math.PI / 6, b = a + Math.PI / 6; cylinderBetween(g, [ring.position.x + .23 * Math.cos(a), 3.05, .23 * Math.sin(a)], [ring.position.x + .12 * Math.cos(b), 2.65, .12 * Math.sin(b)], .008, material(customColor('net',state.net === 'gradient' ? p[1 + j % 2] : '#ffffff'))); }
       g = parent;
     }
   }
@@ -520,7 +544,7 @@ function addTree(parent, x, z) {
 
 function treeSpots() { const lim = WILD_MODE ? plotSize() : null, tx = lim ? Math.min(L / 2 + 4, lim.PX / 2 - 1.6) : L / 2 + 4, tz = lim ? Math.min(W / 2 + 4, lim.PZ / 2 - 1.6) : W / 2 + 4, out = []; for (let x = -tx; x <= tx; x += Math.max(6, L / 4)) out.push([x, -tz]); for (let z = -tz + 6; z <= tz; z += Math.max(6, W / 2.5)) { out.push([-tx, z]); out.push([tx, z]); } return out; }
 function addSeat(g, i, p) { const s = state.seats[i], group = new THREE.Group(); { const lim = WILD_MODE ? plotSize() : null; group.position.set(lim ? Math.max(-lim.PX / 2 + 2, Math.min(lim.PX / 2 - 2, s.x)) : s.x, 0, lim ? Math.max(-lim.PZ / 2 + 2, Math.min(lim.PZ / 2 - 2, s.z)) : s.z); } group.visible = s.visible; group.userData.seat = i; group.name = 'editor-seat'; if (state.seatType === 'bench') {
-    const seat = detailMaterial(material(WILD_MODE ? state.wild.seatColor : PANNA_MODE ? state.panna.seatColor : p[1],.68),'concrete',2,1,.25), steel=material('#30363c',.58,.4);
+    const seat = detailMaterial(material(customColor('seat',WILD_MODE ? state.wild.seatColor : PANNA_MODE ? state.panna.seatColor : p[1]),.68),'concrete',2,1,.25), steel=material('#30363c',.58,.4);
     // Separate slats, support rails and feet remain one selectable/movable seat.
     for(let j=0;j<5;j++) box(group,2.6,.09,.11,0,.49,(j-2)*.13,seat);
     for(const x of [-.9,.9]) {box(group,.1,.4,.1,x,.22,-.2,steel);box(group,.1,.4,.1,x,.22,.2,steel);box(group,.14,.08,.56,x,.37,0,steel);box(group,.22,.025,.62,x,.025,0,steel);}
@@ -528,7 +552,7 @@ function addSeat(g, i, p) { const s = state.seats[i], group = new THREE.Group();
   } else if (state.seatType === 'arc') { for (let j = 0; j < 4; j++) { const a0 = j * Math.PI / 2 + .05, a1 = (j + 1) * Math.PI / 2 - .05, sh = new THREE.Shape(); sh.absarc(0, 0, 1.65, a0, a1, false); sh.absarc(0, 0, 1.2, a1, a0, true);
       const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth: .45, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 2, curveSegments: 24}), detailMaterial(material([WILD_MODE ? state.wild.seatColor : p[1], p[1], p[3], WILD_MODE ? state.wild.seatColor : p[2]][j], .68), 'concrete', 1, 1, .25));
       m.rotation.x = -Math.PI / 2; m.castShadow = true; m.receiveShadow = true; group.add(m); } }
-  else for (let j = 0; j < 5; j++) { const a = j * Math.PI * 2 / 5, f = WILD_MODE ? 3 : 1, m = new THREE.Mesh(new THREE.SphereGeometry(.38, 16, 12), detailMaterial(material((WILD_MODE || PANNA_MODE) && j % 2 === 0 ? (PANNA_MODE ? state.panna.seatColor : state.wild.seatColor) : p[1 + j % 4]),'concrete',1,1,.25)); m.scale.set(1.35 * f, .7, .75 * f); m.rotation.y = -a; m.position.set(Math.cos(a) * .42 * f, .32, Math.sin(a) * .35 * f); m.castShadow = true; group.add(m); } { const ring = new THREE.Mesh(state.seatType === 'arc' ? new THREE.RingGeometry(1.8, 1.9, 48) : new THREE.RingGeometry(1.55, 1.65, 48), new THREE.MeshBasicMaterial({color: 0x6336f5, side: THREE.DoubleSide, depthTest: false})); ring.rotation.x = -Math.PI / 2; ring.position.y = .025; ring.visible = i === selected; ring.userData.selectionRing = true; group.add(ring); } g.add(group); seatObjects.push(group); }
+  else for (let j = 0; j < 5; j++) { const a = j * Math.PI * 2 / 5, f = WILD_MODE ? 3 : 1, m = new THREE.Mesh(new THREE.SphereGeometry(.38, 16, 12), detailMaterial(material(customColor('seat',(WILD_MODE || PANNA_MODE) && j % 2 === 0 ? (PANNA_MODE ? state.panna.seatColor : state.wild.seatColor) : p[1 + j % 4])),'concrete',1,1,.25)); m.scale.set(1.35 * f, .7, .75 * f); m.rotation.y = -a; m.position.set(Math.cos(a) * .42 * f, .32, Math.sin(a) * .35 * f); m.castShadow = true; group.add(m); } { const ring = new THREE.Mesh(state.seatType === 'arc' ? new THREE.RingGeometry(1.8, 1.9, 48) : new THREE.RingGeometry(1.55, 1.65, 48), new THREE.MeshBasicMaterial({color: 0x6336f5, side: THREE.DoubleSide, depthTest: false})); ring.rotation.x = -Math.PI / 2; ring.position.y = .025; ring.visible = i === selected; ring.userData.selectionRing = true; group.add(ring); } g.add(group); seatObjects.push(group); }
 /* Gamefields Lab media (12.2026): the key elements of the space for the film tour — what the camera visits and the short
    caption it shows. Boxes come from the editor groups (editor-*) of the current scene; text from the current state. */
 function labElements() {
@@ -561,8 +585,8 @@ function rebuild() {
   { const ps = WILD_MODE ? plotSize() : null; box(world, ps ? ps.PX + 8 : L + 24 * SCALE, .25, ps ? ps.PZ + 8 : W + 20 * SCALE, 0, -.22, 0, material('#d0d1c8'));
     if (ps && sun) { const sc = sun.shadow.camera, R = Math.max(ps.PX, ps.PZ) * .62 + 6; sc.left = sc.bottom = -R; sc.right = sc.top = R; sc.updateProjectionMatrix(); }
     if (ps) $('#sport-eyebrow').textContent = `${COL_NAME.toUpperCase()} · POLE 28 × 15 M · NAWIERZCHNIA 32 × 19 M · PLAC ${String(ps.PX).replace('.', ',')} × ${String(ps.PZ).replace('.', ',')} M`; } if (!PANNA_MODE || state.panna.surface) box(world, L, .12, W, 0, -.04, 0, material('#353944'));
-  const courtMaterial = new THREE.MeshStandardMaterial({roughness: TURF ? .98 : .9});
-  if (!TURF) detailMaterial(courtMaterial,'acrylic',Math.max(1,L/2),Math.max(1,W/2),.2);
+  const courtMaterial = new THREE.MeshStandardMaterial({roughness: isTurf() ? .98 : .9});
+  if (!isTurf()) detailMaterial(courtMaterial,'acrylic',Math.max(1,L/2),Math.max(1,W/2),.2);
   ground = new THREE.Mesh(new THREE.PlaneGeometry(L, W), courtMaterial); ground.rotation.x = -Math.PI / 2; ground.position.y = .035; ground.receiveShadow = true; world.add(ground); applyCourt();
   if (PANNA_MODE) { ground.visible = state.panna.surface; addPannaSurroundings(world); }
   if (WILD_MODE) addWildSurroundings(world, p);
@@ -574,6 +598,13 @@ function rebuild() {
 
 /* panel */
 function sync() {
+  for (const [key, fallback] of Object.entries(colorDefaults)) { const el = $('#construction-color-' + key); if (el) { el.value = state.constructionColors[key] || fallback; $('#construction-color-status-' + key).textContent = state.constructionColors[key] ? 'Własny' : 'Automatyczny'; } }
+
+  $('#surface-material').value = state.surfaceMaterial;
+  $('#surface-note').textContent = isTurf() ? 'Murawa ukrywa wzór; wróci on po zmianie nawierzchni.' : 'Wybierz materiał i zachowaj swój wzór oraz kolory.';
+  $('#pattern').hidden = isTurf(); $('#gf-pattern').hidden = isTurf();
+  $$('.gf-sub').forEach(e => { e.hidden = isTurf(); });
+  $('#studio-family').closest('.studio-catalog').hidden = isTurf();
   for (const [id, key] of [['board', 'board'], ['net', 'net'], ['seat-type', 'seatType'], ['fence', 'fence'], ['fence-type', 'fenceType'], ['fence-color', 'fenceColor'], ['trees', 'trees'], ['goal', 'goal']]) { const el = $('#' + id); if (!el) continue; if (el.type === 'checkbox') el.checked = !!state[key]; else el.value = state[key]; }
   if (PANNA_MODE) for (const key of ['model','frame','panels','goals','surface','artPanels','lighting','path','bin','bike','canopy','canopyColor','treeColor','seatColor']) { const el = $('#panna-' + key); if (el.type === 'checkbox') el.checked = state.panna[key]; else el.value = state.panna[key]; }
   $('#fence-options').hidden = !state.fence;
@@ -614,7 +645,7 @@ function applyArrangement(i) {
 function updateLinks() {
   const p = palettes[state.palette], g = isGf() ? gfOf() : null;
   $('#to-studio').href = PANNA_MODE ? `https://www.gamefields.eu/studio/?arena=${state.panna.model}` : `https://www.gamefields.eu/studio/?surface=${S.id}` + (g ? `&pattern=${g.fam}&variant=${g.v}` : '') + (p.studio ? `&palette=${state.palette}` : '');
-  const parts = [`wzór ${g ? g.name : {bloom: COL_NAME, tattoo: 'Court Tattoo', plain: 'jednolity'}[state.pattern] || 'własny obraz'}`, `paleta ${p.name}`];
+  const parts = [`kolory elementów ${Object.entries(state.constructionColors).map(([k,v]) => `${k}: ${v}`).join(', ') || 'automatyczne'}`, `nawierzchnia ${state.surfaceMaterial}`, `wzór ${g ? g.name : {bloom: COL_NAME, tattoo: 'Court Tattoo', plain: 'jednolity'}[state.pattern] || 'własny obraz'}`, `paleta ${p.name}`];
   if (PANNA_MODE) parts.push(`konstrukcja ${state.panna.model}, rama ${state.panna.frame}, panele ${state.panna.panels}, bramki ${state.panna.goals}, nawierzchnia ${state.panna.surface ? 'tak' : 'nie'}, wzór na panelach ${state.panna.artPanels ? 'tak' : 'nie'}, oświetlenie ${state.panna.lighting ? 'tak' : 'nie'}, dojście ${state.panna.path ? 'tak' : 'nie'}, kosz na odpady ${state.panna.bin ? 'tak' : 'nie'}, stojak rowerowy ${state.panna.bike ? 'tak' : 'nie'}, zadaszenie Wild Bloom ${state.panna.canopy ? 'tak' : 'nie'}, kolor zadaszenia ${state.panna.canopyColor}, drzew ${state.panna.treeColor}, siedzisk ${state.panna.seatColor}`);
   if (KIND === 'basket') parts.push(`tablica ${({pattern: 'Art Board (wzór z boiska)', art: 'Art Board (kwiat)', chromatic: 'Chromatic Board', plain: 'jednolita'})[state.board]}`, `siatka kosza ${state.net === 'gradient' ? 'Gradient Net' : 'jednolita'}`);
   if (KIND === 'net') parts.push(`siatka ${state.net === 'gradient' ? 'Color Net (paleta)' : 'jednolita'}`);
@@ -626,7 +657,7 @@ function updateLinks() {
   if (WILD_MODE) { const ps = plotSize(); parts.push(`model otoczenia ${ps.PX} × ${ps.PZ} m; pole gry 28 × 15 m; nawierzchnia 32 × 19 m`); }
   const arr = state.arrangement !== null && ARRANGEMENTS[state.arrangement] ? ` (aranżacja ${ARRANGEMENTS[state.arrangement].name})` : '';
   let projectLink = ''; if (JSON.stringify(state).length < 9000) { const bytes=new TextEncoder().encode(JSON.stringify(state)); let raw=''; for(const b of bytes) raw+=String.fromCharCode(b); const url=new URL(location.href); url.hash='projekt='+btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); projectLink=' Projekt: '+url.href; }
-  if (ARTIST) $('#price-estimate').innerHTML = ''; else { const area=paintArea(L*W), tier=paintTierId(), t=PAINT_PRICES[tier], total=paintTotal(area,t.netPerM2); $('#price-estimate').innerHTML=(TURF || PANNA_MODE) ? 'Wycena nawierzchni i wyposażenia indywidualnie.' : `<strong>Malowanie od ${total.toLocaleString('pl-PL')} zł netto</strong> · ${t.label}, ${t.netPerM2} zł/m² × ${area.toLocaleString('pl-PL')} m² (z zapasem 10%). <span title="${PAINT_NOTES.join(' ')}">Netto + 23% VAT, bez napraw podłoża.</span> <a href="https://www.gamefields.eu/studio/?surface=${S.id}" target="_top">Cennik w Studio ↗</a>`; }
+  if (ARTIST) $('#price-estimate').innerHTML = ''; else { const area=paintArea(L*W), tier=paintTierId(), t=PAINT_PRICES[tier], total=paintTotal(area,t.netPerM2); $('#price-estimate').innerHTML=(state.surfaceMaterial !== 'Akryl sportowy' || PANNA_MODE) ? 'Wycena nawierzchni i wyposażenia indywidualnie.' : `<strong>Malowanie od ${total.toLocaleString('pl-PL')} zł netto</strong> · ${t.label}, ${t.netPerM2} zł/m² × ${area.toLocaleString('pl-PL')} m² (z zapasem 10%). <span title="${PAINT_NOTES.join(' ')}">Netto + 23% VAT, bez napraw podłoża.</span> <a href="https://www.gamefields.eu/studio/?surface=${S.id}" target="_top">Cennik w Studio ↗</a>`; }
   $('#to-inquiry').href = 'https://www.gamefields.eu/kontakt/?produkt=' + encodeURIComponent(`Gamefields Lab · ${WILD_MODE ? COL_NAME : S.name}${PANNA_MODE ? ' · obszar aranżacji 9 × 8 m' : ` ${L} × ${W} m`}${arr}: ${parts.join(', ')}. Personalizacja do indywidualnej wyceny.${projectLink}`);
 }
 /* saved variants: per sport; basketball 3×3 keeps the first Lab's keys */
@@ -654,6 +685,8 @@ $('#wild-controls').hidden = !WILD_MODE;
 { const st = $('#seat-type'); for (const o of [...st.options]) if ((o.value === 'arc' && !OPTIC) || (o.value === 'petal' && OPTIC)) o.remove(); }
 if (OPTIC) { $('#board option[value="art"]')?.remove(); $('#pattern [data-value="bloom"]').textContent = 'Optical Motion'; const lb = $('#wild-controls .section-label span'); if (lb) lb.textContent = 'OPTICAL MOTION';
   for (const a of $$('.order-links a')) if (/balustrada-lace|lawka-platek|zadaszenie-kwiat/.test(a.href)) a.remove(); }
+for (const el of $$('[data-color-scope]')) { const scopes = el.dataset.colorScope.split(' '); el.hidden = !scopes.includes('all') && !scopes.includes(KIND) && !(WILD_MODE && scopes.includes('wild')); }
+
 if (WILD_MODE) $('#seat-select').innerHTML = Array.from({length: 6}, (_, i) => `<button data-value="${i}">${i + 1}</button>`).join('');
 if (WILD_MODE) { $('#to-studio').textContent = 'Otwórz boisko w Studio 3D'; $('#to-studio').title = 'Studio nie przenosi jeszcze wszystkich elementów otoczenia z Lab.'; }
 $('#sport-eyebrow').textContent = WILD_MODE ? COL_NAME.toUpperCase() + ' · POLE 28 × 15 M · NAWIERZCHNIA 32 × 19 M · OTOCZENIE 50 × 32 M' : `TWOJA PRZESTRZEŃ · ${S.name.toUpperCase()} · ${String(L).replace('.', ',')} × ${String(W).replace('.', ',')} M`;
@@ -667,10 +700,10 @@ if (KIND === 'table' || PANNA_MODE) netLabel.hidden = true;
 $('#goal').closest('label').hidden = KIND !== 'goals' && S.id !== 'multisport';
 $('#kit-heading').textContent = {panna:'Konstrukcja Panna', basket: 'Tablica i siatka', net: 'Siatka', table: 'Stół do teqballa', goals: 'Bramki i siatki'}[KIND];
 for (const [id, lo, hi] of (WILD_MODE ? [['seat-x', -24, 24], ['seat-z', -15, 15]] : [['seat-x', -L / 2 - 2, L / 2 + 2], ['seat-z', -W / 2 - 6, W / 2 + 6]])) { $('#' + id).min = String(Math.floor(lo)); $('#' + id).max = String(Math.ceil(hi)); }
-if (TURF) { $('#pattern').hidden = true; $('#gf-pattern').hidden = true; $$('.gf-sub').forEach((e) => { e.hidden = true; }); }
+
 $('#studio-family').innerHTML = '<option value="">Wybierz wzór</option>' + FAMILIES.map((f) => `<option value="${f.id}">${f.name}</option>`).join('');
 $('#studio-variant').innerHTML = Array.from({length: 12}, (_, i) => `<option value="${i + 1}">Wariant ${i + 1}</option>`).join('');
-$('#studio-family').closest('.studio-catalog').hidden = TURF;
+
 
 try {
   scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(36, 1, .1, 400); camera.position.set(25 * CAM, 27 * CAM, 34 * CAM);
@@ -688,13 +721,16 @@ try {
     state: () => JSON.parse(JSON.stringify(state)), requestRender, frameFront, elements: () => labElements(),
     surface: () => (ground && ground.material && ground.material.map && ground.material.map.image) || null, plot: () => (world && world.children[0]) || null,
     field: PANNA_MODE ? 'obszar 9 × 8 m' : WILD_MODE ? 'pole 28 × 15 m' : `${String(S.fieldLength || L).replace('.', ',')} × ${String(S.fieldWidth || W).replace('.', ',')} m`,
-    describe: () => { const p = String(state.pattern), pal = palettes[state.palette] || {}; return {pattern: state.art ? 'własny obraz' : p.startsWith('gf:') ? gfOf().name : ({bloom: COL_NAME, tattoo: 'Court Tattoo', plain: 'jednolita'})[p] || p, palette: pal.name || '', colors: (pal.colors || []).slice(0, 6), base: state.base, light: state.light, hasArt: !!state.art}; }};
+    describe: () => { const p = String(state.pattern), pal = palettes[state.palette] || {}; return {surfaceMaterial: state.surfaceMaterial, pattern: isTurf() ? 'murawa' : state.art ? 'własny obraz' : p.startsWith('gf:') ? gfOf().name : ({bloom: COL_NAME, tattoo: 'Court Tattoo', plain: 'jednolita'})[p] || p, palette: pal.name || '', colors: (pal.colors || []).slice(0, 6), base: state.base, light: state.light, hasArt: !!state.art && !isTurf()}; }};
   window.dispatchEvent(new Event('gflab-ready'));
 } catch (e) { console.error(e); $('#fallback').hidden = false; }
 
 $$('[data-tab]').forEach((b) => b.addEventListener('click', () => tab(b.dataset.tab)));
 $('#save-shortcut').addEventListener('click', () => tab('warianty'));
-$('#palettes').addEventListener('click', (e) => { if(e.target.closest('[data-more-palettes]')) { morePalettes = !morePalettes; renderPalettes(); return; } const b = e.target.closest('[data-palette]'); if (!b) return; state.palette = b.dataset.palette; state.base = TURF ? state.base : baseOf(state.palette); state.arrangement = null;
+$('#construction-colors').addEventListener('input', e => { const key = e.target.dataset.colorKey; if (!Object.hasOwn(colorDefaults,key)) return; state.constructionColors[key] = e.target.value; rebuild(); });
+$('#construction-colors').addEventListener('click', e => { const key = e.target.closest('[data-color-reset]')?.dataset.colorReset; if (!Object.hasOwn(colorDefaults,key)) return; delete state.constructionColors[key]; rebuild(); });
+$('#surface-material').addEventListener('change', e => { if (!SURFACES.includes(e.target.value)) return; state.surfaceMaterial = e.target.value; rebuild(); });
+$('#palettes').addEventListener('click', (e) => { if(e.target.closest('[data-more-palettes]')) { morePalettes = !morePalettes; renderPalettes(); return; } const b = e.target.closest('[data-palette]'); if (!b) return; state.palette = b.dataset.palette; state.base = isTurf() ? state.base : baseOf(state.palette); state.arrangement = null;
   if (OPTIC && OPTIC_PALETTES[state.palette]) { const c = OPTIC_PALETTES[state.palette].colors; Object.assign(state.wild, {accent: c[2].toLowerCase(), seatColor: c[2].toLowerCase(), canopyColor: c[1].toLowerCase(), railingColor: c[0].toLowerCase()}); }
   rebuild(); });
 $('#arrangement-list')?.addEventListener('click', (e) => { const b = e.target.closest('[data-arrangement]'); if (b) applyArrangement(Number(b.dataset.arrangement)); });
