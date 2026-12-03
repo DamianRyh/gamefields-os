@@ -39,13 +39,14 @@ function gflab_modes() {
 		'multisport'          => 'Boisko wielofunkcyjne',
 		'panna'               => 'Panna',
 		'wild-bloom'          => 'Wild Bloom',
+		'optical-motion'      => 'Optical Motion',
 	);
 }
 
 /** Where the Lab opens a work: query string for lab/index.html. */
 function gflab_lab_query( $mode, $arena = '' ) {
-	if ( 'wild-bloom' === $mode ) {
-		return 'collection=wild-bloom';
+	if ( 'wild-bloom' === $mode || 'optical-motion' === $mode ) {
+		return 'collection=' . $mode;
 	}
 	if ( 'panna' === $mode ) {
 		return 'sport=panna' . ( $arena ? '&arena=' . rawurlencode( $arena ) : '' );
@@ -659,7 +660,7 @@ function gflab_forward_query() {
 	$q     = array();
 	$sport = isset( $_GET['sport'] ) ? sanitize_key( wp_unslash( $_GET['sport'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$arena = isset( $_GET['arena'] ) ? sanitize_key( wp_unslash( $_GET['arena'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	if ( $sport && isset( gflab_modes()[ $sport ] ) && 'wild-bloom' !== $sport ) {
+	if ( $sport && isset( gflab_modes()[ $sport ] ) && ! in_array( $sport, array( 'wild-bloom', 'optical-motion' ), true ) ) {
 		$q['sport'] = $sport;
 		if ( 'panna' === $sport && in_array( $arena, array( 'circle-cage-1', 'p1', 'o1' ), true ) ) {
 			$q['arena'] = $arena;
