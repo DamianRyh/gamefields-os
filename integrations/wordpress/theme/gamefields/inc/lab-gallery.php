@@ -647,7 +647,25 @@ function gflab_rewrite( $content ) {
 	if ( ! is_string( $content ) || false === strpos( $content, 'gamefields-studio.ryhfs90.chatgpt.site/gamefields-lab/' ) ) {
 		return $content;
 	}
-	return preg_replace( '#https://gamefields-studio\.ryhfs90\.chatgpt\.site/gamefields-lab/(?:index\.html)?(?:\?v=\d+)?(?:&\#038;|&amp;|&|\?)?#', gflab_lab_url() . '?v=wp1&', $content );
+	return preg_replace( '#https://gamefields-studio\.ryhfs90\.chatgpt\.site/gamefields-lab/(?:index\.html)?(?:\?v=\d+)?(?:&\#038;|&amp;|&|\?)?#', gflab_lab_url() . '?v=wp1&' . gflab_forward_query(), $content );
+}
+
+/* Links like /gamefields-lab/?sport=futsal (sport pages) open the creator in that mode: the page passes the known
+   parameters on to the embedded Lab. Only values the Lab knows are forwarded. */
+function gflab_forward_query() {
+	if ( ! is_page( 5310 ) ) {
+		return '';
+	}
+	$q     = array();
+	$sport = isset( $_GET['sport'] ) ? sanitize_key( wp_unslash( $_GET['sport'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$arena = isset( $_GET['arena'] ) ? sanitize_key( wp_unslash( $_GET['arena'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( $sport && isset( gflab_modes()[ $sport ] ) && 'wild-bloom' !== $sport ) {
+		$q['sport'] = $sport;
+		if ( 'panna' === $sport && in_array( $arena, array( 'circle-cage-1', 'p1', 'o1' ), true ) ) {
+			$q['arena'] = $arena;
+		}
+	}
+	return $q ? esc_attr( http_build_query( $q ) ) . '&amp;' : '';
 }
 add_filter( 'the_content', 'gflab_rewrite', 30 );
 add_filter( 'elementor/frontend/the_content', 'gflab_rewrite' );
