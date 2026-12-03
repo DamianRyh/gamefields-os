@@ -1,0 +1,21 @@
+{
+  "sourceId": 5752,
+  "sourceModified": "2026-12-03T12:05:31",
+  "sourceUrl": "https://www.gamefields.eu/gwarancja-i-standard-wykonania/",
+  "title": "Arena Warranty and Construction Standards | Gamefields",
+  "seoDescription": "Explore arena construction standards and warranty information. Request technical documentation for your chosen configuration.",
+  "locale": "en-GB",
+  "status": "review-only",
+  "checks": {
+    "tags": true,
+    "links": true,
+    "styles": true,
+    "misses": [],
+    "residual": null
+  },
+  "releaseBlockers": [
+    "Verify warranty terms, technical certificates and lead time claims against approved documentation.",
+    "Resolve English routes and encoded contact parameters before publication; retained Polish links for review.",
+    "Browser QA and live reconciliation required."
+  ]
+}
