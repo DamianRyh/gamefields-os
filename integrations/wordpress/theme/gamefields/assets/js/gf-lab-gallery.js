@@ -47,7 +47,7 @@
   function b64(state) { var bytes = new TextEncoder().encode(JSON.stringify(state)), raw = ''; for (var i = 0; i < bytes.length; i++) raw += String.fromCharCode(bytes[i]); return btoa(raw).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function remix(id) {
     return api('works/' + id + '/remix', {method: 'POST'}).then(function (d) {
-      var url = d.lab + (d.lab.indexOf('?') < 0 ? '?' : '&') + 'v=wp1#projekt=' + b64(d.state || {});
+      var url = d.lab + (d.lab.indexOf('?') < 0 ? '?' : '&') + 'v=wp4#projekt=' + b64(d.state || {});
       var frame = document.querySelector('iframe[src*="/lab/index.html"]');
       if (frame) { if (dlg) dlg.close(); frame.src = url; frame.scrollIntoView({behavior: 'smooth', block: 'start'}); }
       else window.open(url, '_blank', 'noopener');
