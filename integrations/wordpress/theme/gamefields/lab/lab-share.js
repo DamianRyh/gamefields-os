@@ -230,7 +230,7 @@ function build(G) {
     '<div><label class="gfhs-l" for="gfhs-lab-nick">Pseudonim (opcjonalnie)</label><input id="gfhs-lab-nick" type="text" maxlength="24" placeholder="np. Ola z Mokotowa" autocomplete="nickname"></div>' +
     '<label class="gfhs-chk"><input type="checkbox" data-accept><span>Publikuję te materiały w Galerii Lab na gamefields.eu i mam prawa do obrazów użytych w projekcie. <a href="/polityka-prywatnosci/" target="_blank" rel="noopener">Prywatność</a></span></label>' +
     '<label class="gfhs-chk"><input type="checkbox" data-social><span>Gamefields może pokazać projekt w swoich mediach społecznościowych z moim pseudonimem.</span></label>' +
-    '<button type="button" class="gfhs-b p" data-publish disabled>Opublikuj w Galerii Lab</button><div class="gfhs-mine" data-mine></div></section></div></div>';
+    '<button type="button" class="gfhs-b p" data-publish disabled>Opublikuj w Galerii Lab</button><p class="gfhs-note" data-publish-help role="status" aria-live="polite"></p><div class="gfhs-mine" data-mine></div></section></div></div>';
   doc.body.append(dlg);
   const $ = (s) => dlg.querySelector(s), cv = $('canvas'), video = $('video'), statusEl = $('[data-status]'), progressEl = $('[data-bar]');
   const setStatus = (t) => { statusEl.textContent = t || ''; };
@@ -312,13 +312,25 @@ function build(G) {
     updatePublish();
   }
   function renderMine() { const list = receipts(); $('[data-mine]').innerHTML = list.length ? '<p><b>Twoje publikacje</b></p>' + list.slice(0, 5).map((r) => `<p><a href="${esc(r.url)}" target="_top">${esc(r.title || 'Projekt')}</a> · <button type="button" class="gfhs-link" data-withdraw="${esc(r.id)}">Wycofaj</button></p>`).join('') : ''; }
-  function updatePublish() { $('[data-publish]').disabled = busy || !tray.some((t) => t.kind === 'image') || !$('[data-accept]').checked; }
+  function updatePublish() {
+    const hasImage = tray.some((t) => t.kind === 'image'), accepted = $('[data-accept]').checked;
+    $('[data-publish]').disabled = busy || !hasImage || !accepted;
+    $('[data-publish-help]').textContent = busy ? 'Przygotowuję materiały…' : !hasImage ? 'Dodaj grafikę lub film. Do filmu automatycznie dołączymy grafikę podglądową.' : !accepted ? 'Zaznacz zgodę na publikację w Galerii Lab.' : 'Materiały są gotowe do publikacji.';
+  }
   async function addCurrent() {
     const f = await getFile(); if (!f) return;
     const kind = f.type.startsWith('video') ? 'video' : 'image';
     if (kind === 'image' && tray.filter((t) => t.kind === 'image').length >= MAX_IMAGES) return setStatus(`Możesz opublikować do ${MAX_IMAGES} grafik.`);
     if (kind === 'video') { const i = tray.findIndex((t) => t.kind === 'video'); if (i >= 0) { URL.revokeObjectURL(tray[i].url); tray.splice(i, 1); } }
-    tray.push({kind, blob: f, url: URL.createObjectURL(f)}); renderTray(); setStatus(kind === 'image' ? 'Dodano grafikę do publikacji.' : 'Dodano film do publikacji.');
+    if (kind === 'video' && !tray.some((t) => t.kind === 'image')) {
+      // The gallery requires a still for its card and social preview. Reuse the
+      // project's current rendered canvas; no second recording or upload occurs here.
+      takeShots(); render();
+      const cover = await new Promise((resolve) => cv.toBlob(resolve, 'image/png'));
+      if (!cover) { setStatus('Nie udało się przygotować grafiki podglądowej. Dodaj grafikę ręcznie.'); return; }
+      tray.push({kind: 'image', blob: cover, url: URL.createObjectURL(cover)});
+    }
+    tray.push({kind, blob: f, url: URL.createObjectURL(f)}); renderTray(); setStatus(kind === 'image' ? 'Dodano grafikę do publikacji.' : 'Dodano film i grafikę podglądową do publikacji.');
   }
   async function publish() {
     const cfg = await fetch(API + 'config').then((r) => r.json()).catch(() => ({maxUpload: 8 * 1048576})), max = cfg.maxUpload || 8 * 1048576;
