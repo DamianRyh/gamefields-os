@@ -814,6 +814,8 @@ OUT = {k: re.sub(r"\[\[READ:([a-z0-9-]+)\]\]", lambda m: str(READ[m.group(1)]), 
 sys.path.insert(0, str(HERE.parent))
 from gfb_common import apply_live_patch  # noqa: E402  (changes made on the live pages, see live_patch.py)
 OUT = {k: apply_live_patch(HERE / f"{k}.live-patch.json", v) for k, v in OUT.items()}
+from add_strefy import add_strefy  # noqa: E402  (karty sportów 13-25, sekcja #strefy)
+OUT["baza-wiedzy"] = add_strefy(OUT["baza-wiedzy"])
 for name, content in OUT.items():
     if "[[READ:" in content:
         raise SystemExit(f"{name}: unresolved reading time")

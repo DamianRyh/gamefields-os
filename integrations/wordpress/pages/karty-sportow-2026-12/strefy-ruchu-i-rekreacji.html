@@ -1,0 +1,374 @@
+<!-- wp:html -->
+<style>
+.gfa{--ink:#47132D;--muted:#6F5A66;--paper:#F4F1EE;--violet:#6336F5;--lime:#D8F24A;--line:#D9CFD4;background:var(--paper);color:var(--ink);font-family:GHInter,Inter,Arial,sans-serif;line-height:1.5;overflow-x:clip}
+.gfa *{box-sizing:border-box}
+.gfa figure{margin:0}
+.gfa .w{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3.4vw,48px)}
+.gfa h1,.gfa h2,.gfa h3{font-family:inherit;text-transform:none;margin:0;color:inherit}
+.gfa .d{font-weight:800;letter-spacing:-.055em;line-height:.9;text-wrap:balance}
+.gfa .k{margin:0 0 14px;color:var(--violet);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.gfa a{color:inherit}
+.gfa-hero{padding:clamp(40px,6vw,96px) 0 clamp(28px,4vw,56px)}
+.gfa-hero .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:end}
+.gfa-hero h1{font-size:clamp(56px,9vw,148px)}
+.gfa-hero .lead{max-width:38rem;margin:22px 0 0;font-size:clamp(17px,1.5vw,21px);color:var(--muted)}
+.gfa-hero figure{margin:0}
+.gfa-hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#E6E0DA}
+.gfa-hero figcaption,.gfa figure figcaption{margin-top:8px;font-size:14px;line-height:1.35;color:var(--muted)}
+.gfa figure figcaption b{display:block;color:var(--ink);font-size:15px}
+.gfa-sec{padding:clamp(40px,5vw,80px) 0;border-top:1px solid var(--line)}
+.gfa-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 32px;align-items:end;margin-bottom:clamp(24px,3vw,44px)}
+.gfa-head h2{font-size:clamp(40px,5.6vw,88px)}
+.gfa-head p{margin:0;font-size:18px;color:var(--muted)}
+.gfa-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gfa-grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gfa-grid figure{margin:0}
+.gfa-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#E6E0DA}
+.gfa-grid .tall img{aspect-ratio:3/4}
+.gfa-mom{display:grid;gap:12px}
+.gfa-mom article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,40px);padding:clamp(20px,2.4vw,32px);background:#fff;border:1px solid var(--line);align-items:start}
+.gfa-mom .y{color:var(--violet);font-weight:800;font-size:15px;margin:0 0 6px}
+.gfa-mom h3{font-size:clamp(26px,2.6vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.gfa-mom p{margin:12px 0 0;color:var(--muted);font-size:16px}
+.gfa-mom .ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gfa-mom .ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#E6E0DA}
+.gfa-mom .ph .one{grid-column:1/-1}
+.gfa-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
+.gfa-steps li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(16px,2vw,24px);background:#fff;border:1px solid var(--line)}
+.gfa-steps li:nth-child(even) .ph{order:2}
+.gfa-steps .ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gfa-steps .ph img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#E6E0DA}
+.gfa-steps .ph img:only-child{grid-column:1/-1;aspect-ratio:4/3}
+.gfa-steps .n{color:var(--violet);font-weight:800;font-size:15px}
+.gfa-steps h3{font-size:clamp(28px,3vw,48px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-top:6px}
+.gfa-steps p{margin:12px 0 0;color:var(--muted);font-size:17px}
+.gfa-quote{margin:0;padding:24px;background:#fff;border-top:4px solid var(--violet);max-width:760px}
+.gfa-quote blockquote{margin:0;padding:0;border:0;font-style:normal;font-size:19px;line-height:1.45}
+.gfa-quote figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+.gfa-quote figcaption b{display:block;color:var(--ink);font-size:15px}
+.gfa-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0}
+.gfa-facts div{border-top:1px solid var(--line);padding-top:12px}
+.gfa-facts dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gfa-facts dd{margin:6px 0 0;font-size:18px;font-weight:700}
+.gfa-band{padding:clamp(40px,5vw,80px) 0;background:var(--ink);color:var(--paper);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+.gfa-band .gfa-head p,.gfa-band figure figcaption{color:rgba(244,241,238,.78)}
+.gfa-band figure figcaption b{color:var(--paper)}
+.gfa-band .k{color:var(--lime)}
+.gfa-cta{padding:clamp(40px,5vw,80px) 0;border-top:1px solid var(--line)}
+.gfa-cta .w{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.gfa-cta h2{font-size:clamp(40px,5.6vw,88px)}
+.gfa-btns{display:flex;flex-wrap:wrap;gap:12px}
+.gfa-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:var(--violet);color:#fff!important;text-decoration:none;font-weight:700}
+.gfa-btn.alt{background:var(--ink)}
+.gfa-links{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.gfa-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #CDBFC6;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.gfa-links a:hover{border-color:var(--ink)}
+@media (max-width:900px){
+ .gfa-hero .w,.gfa-head,.gfa-mom article,.gfa-steps li{grid-template-columns:minmax(0,1fr)}
+ .gfa-steps li:nth-child(even) .ph{order:0}
+ .gfa-grid,.gfa-grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gfa-facts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){.gfa-grid,.gfa-grid.c4{grid-template-columns:minmax(0,1fr)}}
+
+.gfb-hero{padding:clamp(28px,4vw,64px) 0 clamp(24px,3vw,40px)}
+.gfb-hero .w.top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:end}
+.gfb-hero h1{font-size:clamp(46px,6.4vw,112px)}
+.gfb-hero .lead{max-width:36rem;margin:20px 0 0;font-size:clamp(17px,1.5vw,21px);color:var(--muted)}
+.gfb-hero .gfa-btns{margin-top:24px}
+.gfb-crumbs{margin:0 0 16px;font-size:13px;color:var(--muted)}.gfb-crumbs a{text-decoration:none}
+.gfb-mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(80px,8.4vw,140px);gap:8px;margin:0;padding:0;list-style:none}
+.gfb-mosaic li{position:relative;overflow:hidden;background:#E6E0DA}
+.gfb-mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.gfb-mosaic li:nth-child(1){grid-column:span 4;grid-row:span 3}
+.gfb-mosaic li:nth-child(2),.gfb-mosaic li:nth-child(3){grid-column:span 2;grid-row:span 1}
+.gfb-mosaic li:nth-child(4){grid-column:span 2;grid-row:span 1}
+.gfb-mosaic span{position:absolute;left:6px;bottom:6px;padding:4px 8px;background:rgba(28,9,18,.8);color:#fff;font-size:12px;font-weight:700}
+.gfb-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(24px,3vw,40px) 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gfb-nums div{padding:16px 16px 16px 0}
+.gfb-nums div+div{padding-left:16px;border-left:1px solid var(--line)}
+.gfb-nums dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gfb-nums dd{margin:6px 0 0;font-size:clamp(24px,2.6vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.gfb-nums dd small{display:block;margin-top:6px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.gfb-jump{position:sticky;top:calc(var(--wp-admin--admin-bar--height,0px) + 58px);z-index:5;background:rgba(244,241,238,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gfb-jump ul{display:flex;gap:8px;overflow-x:auto;margin:0;padding:10px 0;list-style:none;scrollbar-width:none}
+.gfb-jump ul::-webkit-scrollbar{display:none}
+.gfb-jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #CDBFC6;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.gfb-jump a:hover{border-color:var(--violet)}
+.gfa-sec,.gfa-band{scroll-margin-top:120px}
+/* paths */
+.gfb-paths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gfb-paths a{display:flex;flex-direction:column;gap:10px;height:100%;padding:24px;background:#fff;border:1px solid var(--line);text-decoration:none;transition:border-color .2s ease,transform .25s ease}
+.gfb-paths a:hover{border-color:var(--violet);transform:translateY(-3px)}
+.gfb-paths .q{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--violet)}
+.gfb-paths b{font-size:clamp(22px,2vw,30px);letter-spacing:-.035em;line-height:1.05}
+.gfb-paths p{margin:0;color:var(--muted);font-size:15px}
+.gfb-paths ul{margin:0;padding-left:18px;font-size:14px;color:#5A4652;display:grid;gap:4px}
+.gfb-paths .pr{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-weight:800;font-size:15px}
+.gfb-paths .go{color:var(--violet);font-weight:800;font-size:14px}
+/* price table */
+.gfb-table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+.gfb-table th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.gfb-table td{padding:14px;border-top:1px solid var(--line);vertical-align:middle;color:#5A4652}
+.gfb-table td b{color:var(--ink);font-size:16px}
+.gfb-table td.r,.gfb-table th.r{text-align:right;white-space:nowrap}
+.gfb-table td.r{font-weight:800;color:var(--ink)}
+.gfb-table td.r small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.gfb-table a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #CDBFC6;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.gfb-table a:hover{border-color:var(--violet)}
+.gfb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gfb-incl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.gfb-incl > div{padding:20px 22px;background:#fff;border:1px solid var(--line)}
+.gfb-incl ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px;color:#5A4652;font-size:15px}
+.gfb-incl .k{margin:0}
+.gfb-note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+/* calculator */
+.gfb-calc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px}
+.gfb-calc form{display:grid;gap:18px;padding:clamp(20px,2.4vw,32px);background:#fff;border:1px solid var(--line)}
+.gfb-calc label,.gfb-calc legend{display:block;margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gfb-calc fieldset{margin:0;padding:0;border:0;min-width:0}
+.gfb-calc select,.gfb-calc input[type=number]{width:100%;min-height:52px;padding:0 14px;border:1.5px solid #CDBFC6;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.gfb-calc select:focus,.gfb-calc input:focus{outline:3px solid #CFC2FF;border-color:var(--violet)}
+.gfb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gfb-chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 14px;border-radius:999px;border:1.5px solid #CDBFC6;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.gfb-chips input{accent-color:var(--violet);margin:0}
+.gfb-chips label:has(input:checked){border-color:var(--violet);background:#EEE8FF}
+.gfb-tog{display:grid;gap:8px}
+.gfb-tog label{display:flex;align-items:flex-start;gap:10px;margin:0;padding:12px 14px;border:1.5px solid #CDBFC6;border-radius:10px;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.gfb-tog label small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.gfb-tog input{accent-color:var(--violet);width:18px;height:18px;margin:2px 0 0;flex:none}
+.gfb-tog label:has(input:checked){border-color:var(--violet)}
+.gfb-tog label:has(input:disabled){opacity:.5;cursor:not-allowed}
+.gfb-area[hidden]{display:none}
+.gfb-out{display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.4vw,32px);background:var(--ink);color:var(--paper)}
+.gfb-out .k{color:var(--lime);margin:0}
+.gfb-out .sum{margin:0;font-size:clamp(40px,4.4vw,68px);font-weight:800;letter-spacing:-.05em;line-height:.95}
+.gfb-out .sum small{display:block;margin-top:8px;font-size:15px;font-weight:500;letter-spacing:0;color:rgba(244,241,238,.78)}
+.gfb-out dl{margin:0;border-top:1px solid rgba(244,241,238,.2)}
+.gfb-out dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(244,241,238,.2);font-size:15px}
+.gfb-out dt{color:rgba(244,241,238,.82)}.gfb-out dd{margin:0;font-weight:800;white-space:nowrap}
+.gfb-out p{margin:0;font-size:14px;color:rgba(244,241,238,.78)}
+.gfb-out .gfa-btns{margin-top:auto}
+.gfb-out .gfa-btn{background:var(--lime);color:#1F2A6B!important}
+.gfb-out .gfa-btn.alt{background:transparent;border:1.5px solid rgba(244,241,238,.5);color:var(--paper)!important}
+/* steps */
+.gfb-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.gfb-steps li{display:flex;flex-direction:column;gap:8px;padding:22px;background:#fff;border:1px solid var(--line);counter-increment:s}
+.gfb-steps li::before{content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#EEE8FF;color:var(--violet);font-weight:800}
+.gfb-steps b{font-size:21px;letter-spacing:-.02em;line-height:1.1}
+.gfb-steps p{margin:0;color:var(--muted);font-size:15px}
+.gfb-steps .gf{margin-top:auto;padding:10px 12px;background:var(--paper);font-size:14px;color:var(--ink)}
+.gfb-steps .gf::before{content:"U mnie: ";font-weight:800;color:var(--violet)}
+.gfb-steps li.ph{padding:0;overflow:hidden}.gfb-steps li.ph::before{display:none}
+.gfb-steps li.ph img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+/* surfaces */
+.gfb-surf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gfb-surf a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:border-color .2s ease}
+.gfb-surf a:hover{border-color:var(--violet)}
+.gfb-surf img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#E6E0DA;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gfb-surf a:hover img{transform:scale(1.06)}
+.gfb-surf .tx{display:grid;gap:4px;padding:14px 16px 16px;color:var(--ink)}
+.gfb-surf b{font-size:18px;letter-spacing:-.02em}
+.gfb-surf .nt{color:var(--muted);font-size:14px}
+.gfb-surf .r{color:var(--ink);font-weight:800;font-size:15px}
+/* municipalities band */
+.gfb-docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+.gfb-docs div{padding:20px;border:1px solid rgba(244,241,238,.2)}
+.gfb-docs dt{font-size:clamp(24px,2.4vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.gfb-docs dd{margin:10px 0 0;font-size:15px;color:rgba(244,241,238,.82)}
+.gfb-norms{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.gfb-norms li{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(244,241,238,.3);font-size:14px}
+.gfb-norms b{color:var(--lime);margin-right:6px}
+.gfa-band .gfa-links a{border-color:rgba(244,241,238,.4);color:var(--paper)}
+.gfa-band .gfa-links a:hover{border-color:var(--lime)}
+/* realizations */
+.gfb-reals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gfb-reals a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);text-decoration:none;overflow:hidden}
+.gfb-reals a:hover{border-color:var(--violet)}
+.gfb-reals .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#E6E0DA}
+.gfb-reals .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gfb-reals a:hover .ph img{transform:scale(1.05)}
+.gfb-reals .who{position:absolute;top:10px;left:10px;padding:5px 10px;border-radius:999px;background:var(--lime);color:#1F2A6B;font-weight:800;font-size:12px}
+.gfb-reals .tx{display:grid;gap:4px;padding:16px 18px 18px}
+.gfb-reals .pl{font-size:13px;color:var(--violet);font-weight:800}
+.gfb-reals b{font-size:19px;letter-spacing:-.02em;line-height:1.15}
+.gfb-reals .ld{color:var(--muted);font-size:14px}
+.gfb-reals .md{margin-top:6px;font-size:14px;font-weight:700}
+/* quote prep */
+.gfb-prep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gfb-prep > div{padding:clamp(20px,2.4vw,32px);background:#fff;border:1px solid var(--line)}
+.gfb-prep h3{font-size:clamp(24px,2.2vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0 0 12px}
+.gfb-check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gfb-check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:16px;color:#5A4652}
+.gfb-check li::before{content:"✓";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#1F2A6B;font-weight:800;font-size:14px}
+.gfb-check b{color:var(--ink)}
+.gfb-prep .gfa-btns{margin-top:18px}
+/* faq */
+.gfa-faq{border-top:1px solid var(--line);max-width:960px}
+.gfa-faq details{border-bottom:1px solid var(--line)}
+.gfa-faq summary{display:flex;justify-content:space-between;gap:14px;list-style:none;cursor:pointer;padding:20px 4px;font-size:18px;font-weight:700}
+.gfa-faq summary::-webkit-details-marker{display:none}
+.gfa-faq summary::after{content:"+";font-size:24px;font-weight:400;color:var(--violet)}
+.gfa-faq details[open] summary::after{content:"\2212"}
+.gfa-faq details p{max-width:780px;margin:0;padding:0 4px 22px;font-size:16px;color:var(--muted)}
+/* guides and related */
+.gfb-next{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gfb-next a{display:grid;gap:6px;height:100%;padding:22px;background:#fff;border:1px solid var(--line);text-decoration:none;transition:border-color .2s ease}
+.gfb-next a:hover{border-color:var(--violet)}
+.gfb-next i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.gfb-next b{font-size:20px;letter-spacing:-.02em;line-height:1.15}.gfb-next span{color:var(--muted);font-size:15px}
+.gfb-who{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.gfb-who a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px}
+.gfb-who a:hover{border-color:var(--violet)}
+.gfb-who span{color:var(--muted);font-weight:600;margin-right:4px}
+@media (max-width:1100px){.gfb-paths,.gfb-surf,.gfb-reals,.gfb-docs{grid-template-columns:repeat(2,minmax(0,1fr))}.gfb-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+ .gfb-hero .w.top,.gfb-calc,.gfb-incl,.gfb-prep{grid-template-columns:minmax(0,1fr)}
+ .gfb-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.gfb-nums div:nth-child(3){padding-left:0;border-left:0}.gfb-nums div:nth-child(n+3){border-top:1px solid var(--line)}
+ .gfb-next{grid-template-columns:minmax(0,1fr)}
+ .gfb-table thead{display:none}.gfb-table,.gfb-table tbody,.gfb-table tr,.gfb-table td{display:block;width:100%}
+ .gfb-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;padding:14px;border-top:1px solid var(--line)}
+ .gfb-table td{padding:0;border:0}.gfb-table td:first-child{grid-column:1/-1}.gfb-table td.r{text-align:left}
+ .gfb-table td.r::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ .gfb-table td:last-child{grid-column:1/-1}
+}
+@media (max-width:560px){.gfb-paths,.gfb-reals,.gfb-docs,.gfb-steps{grid-template-columns:minmax(0,1fr)}.gfb-surf{gap:8px}.gfb-surf .tx{padding:10px 12px 12px}.gfb-surf b{font-size:15px}.gfb-surf .nt{font-size:12px}.gfb-surf .r{font-size:13px}.gfb-mosaic{grid-auto-rows:64px}.gfb-steps li.ph{display:none}}
+
+.gwp-hero figure{margin:0;padding:clamp(14px,2vw,26px);border-radius:22px;background:#E9E4DE}
+.gwp-hero figure svg{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 24px 40px -18px rgba(28,9,18,.45)}
+.gwp-cols{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.gwp-cols li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px;background:#fff;border:1px solid var(--line)}
+.gwp-cols i{width:44px;height:44px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(28,9,18,.12)}
+.gwp-cols b{display:block;font-size:15px}.gwp-cols span{font-size:13px;color:var(--muted)}
+.gwp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gwp-steps li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+.gwp-steps svg{display:block;width:100%;height:auto}
+.gwp-steps .tx{display:grid;gap:6px;padding:14px 16px 16px}
+.gwp-steps .h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.gwp-steps .h i{width:22px;height:22px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 1px rgba(28,9,18,.15)}
+.gwp-steps dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0}
+.gwp-steps dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gwp-steps dd{margin:0;font-weight:800;font-size:15px}
+.gwp-steps small{color:var(--muted);font-size:13px}
+.gwp-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.gwp-sum div{padding:16px 18px;background:var(--ink);color:var(--paper)}
+.gwp-sum dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,241,238,.75)}
+.gwp-sum dd{margin:4px 0 0;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.gwp-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px;align-items:start}
+.gwp-grid figure{margin:0;padding:clamp(12px,1.6vw,20px);background:#fff;border:1px solid var(--line)}
+.gwp-grid svg{display:block;width:100%;height:auto}
+.gwp-grid .tx{padding:clamp(18px,2vw,28px);background:#fff;border:1px solid var(--line)}
+.gwp-grid .tx ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;color:#5A4652}
+.gwp-others{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gwp-others a{display:grid;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s ease,transform .25s ease}
+.gwp-others a:hover{border-color:var(--violet);transform:translateY(-3px)}
+.gwp-others svg{display:block;width:100%;height:auto}
+.gwp-others b{padding:10px 12px 12px;font-size:16px}
+@media (max-width:900px){.gwp-grid{grid-template-columns:minmax(0,1fr)}.gwp-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.gwp-others{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gfa .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.gsp .w{max-width:1240px}
+.gsp-badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.gsp-badge b{display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:12px;background:var(--ink);color:var(--lime);font-size:18px;letter-spacing:0}
+.gsp-prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.gsp-prof div{display:flex;flex-direction:column;gap:8px;padding:20px 22px;background:#fff;border:1px solid var(--line)}
+.gsp-prof dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.gsp-prof dd{margin:0;font-size:16px;color:#5A4652}
+.gsp-prof dd b{display:block;color:var(--ink);font-size:20px;letter-spacing:-.02em;line-height:1.15;margin-bottom:4px}
+.gsp-lvl{display:flex;gap:4px;margin:0}
+.gsp-lvl i{width:22px;height:8px;border-radius:4px;background:#E6DDE2}
+.gsp-lvl i.on{background:var(--violet)}
+.gsp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gsp-two > div{padding:clamp(20px,2.4vw,32px);background:#fff;border:1px solid var(--line)}
+.gsp-two h3{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 14px}
+.gsp-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gsp-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:16px;color:#5A4652}
+.gsp-list li::before{content:"✓";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#1F2A6B;font-weight:800;font-size:14px}
+.gsp-list.no li::before{content:"✕";background:#F6D9E3;color:#8E1F4A}
+.gsp-list.dot li::before{content:"";width:8px;height:8px;margin:8px;border-radius:50%;background:var(--violet)}
+.gsp-list b{color:var(--ink)}
+.gsp-area{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.gsp-area>div{padding:22px;background:var(--ink);color:var(--paper)}
+.gsp-area dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,241,238,.78);font-weight:700}
+.gsp-area dd{margin:8px 0 0;font-size:clamp(40px,4.4vw,64px);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--lime)}
+.gsp-area dd small{display:block;margin-top:8px;font-size:15px;font-weight:500;letter-spacing:0;color:rgba(244,241,238,.82)}
+.gsp-bar{height:10px;margin-top:14px;border-radius:5px;background:rgba(244,241,238,.18);overflow:hidden}
+.gsp-bar i{display:block;height:100%;background:var(--lime)}
+.gsp-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gsp-types article{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+.gsp-types figure{margin:0;padding:clamp(14px,2vw,24px);background:#EFEAE5;border-bottom:1px solid var(--line)}
+.gsp-types svg{display:block;width:100%;height:auto;max-height:300px}
+.gsp-types .tx{padding:clamp(18px,2.2vw,28px)}
+.gsp-types h3{font-size:clamp(24px,2.2vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1;margin:0 0 4px}
+.gsp-types .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.gsp-types dl{margin:0;border-top:1px solid var(--line)}
+.gsp-types dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gsp-types dt{color:#5A4652}.gsp-types dd{margin:0;font-weight:800;text-align:right}
+.gsp-txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gsp-txt > div{padding:clamp(20px,2.4vw,30px);background:#fff;border:1px solid var(--line)}
+.gsp-txt h3{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+.gsp-txt p{margin:0 0 10px;color:#5A4652;font-size:16px}
+.gsp-txt .gsp-list{margin-top:6px}
+.gsp-txt .wide{grid-column:1/-1}
+.gsp-tip{margin:12px 0 0;padding:16px 18px;border-left:4px solid var(--violet);background:#EEE8FF;color:var(--ink);font-size:15px}
+.gsp-src{margin:28px 0 0;font-size:13px;color:var(--muted);max-width:780px}
+.gsp-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.gsp-tools button,.gsp-tools a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #CDBFC6;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.gsp-tools button:hover,.gsp-tools a:hover{border-color:var(--violet)}
+.gsp-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gsp-cards a,.gsp-cards .soon{display:flex;flex-direction:column;gap:10px;height:100%;padding:24px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.gsp-cards a{transition:border-color .2s,transform .25s}.gsp-cards a:hover{border-color:var(--violet);transform:translateY(-3px)}
+.gsp-cards svg{display:block;width:100%;height:auto;margin-bottom:6px;background:#EFEAE5}
+.gsp-cards .n{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--violet)}
+.gsp-cards b{font-size:clamp(22px,2vw,28px);letter-spacing:-.035em;line-height:1.05}
+.gsp-cards p{margin:0;color:var(--muted);font-size:15px}
+.gsp-cards .go{margin-top:auto;padding-top:10px;color:var(--violet);font-weight:800;font-size:15px}
+.gsp-cards .soon{background:transparent;border-style:dashed;color:var(--muted)}
+.gsp-cards .soon b{color:var(--muted)}
+.gsp-herogrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:center}
+.gsp-herofig{margin:28px 0 0}.gsp-herofig svg{display:block;width:100%;height:auto}
+.gsp-fig{margin:0 0 12px;padding:clamp(14px,2vw,26px);background:#fff;border:1px solid var(--line)}
+.gsp-fig svg{display:block;width:100%;height:auto}
+.gsp-fig.dark{background:#1F1530;border-color:#1F1530}
+.gsp-fig figcaption{margin-top:14px;font-size:15px;color:#5A4652}
+.gsp-fig figcaption b{color:var(--ink)}
+.gsp-fig.dark figcaption{color:#CFC6D8}.gsp-fig.dark figcaption b{color:#fff}
+.gsp-figrow{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px;align-items:start}
+.gsp-figrow .gsp-fig{margin:0}
+.gsp-leg{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;counter-reset:l}
+.gsp-leg li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:14px;color:#5A4652;align-items:start}
+.gsp-leg li b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}
+.gsp-leg li b.c2{background:#C2185B}.gsp-leg li b.c3{background:var(--violet)}.gsp-leg li b.c5{background:#FF6B2C}.gsp-leg li b.c6{background:#8A5A35}
+@media(max-width:900px){.gsp-herogrid,.gsp-figrow{grid-template-columns:minmax(0,1fr)}.gsp-leg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.gsp-prof{grid-template-columns:repeat(2,minmax(0,1fr))}.gsp-two,.gsp-types,.gsp-txt,.gsp-area{grid-template-columns:minmax(0,1fr)}.gsp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gsp-prof,.gsp-cards{grid-template-columns:minmax(0,1fr)}}
+@media print{.gfb-jump,.gsp-tools,.gfa-cta,.gsp-noprint,header,footer,#wpadminbar{display:none!important}.gfa{background:#fff}.gfa-sec{padding:18px 0;break-inside:avoid-page}.gsp-prof div,.gsp-types article,.gsp-txt>div,.gsp-two>div{break-inside:avoid}.gfa-head h2{font-size:32px}.gfb-hero h1{font-size:48px}.gsp-area>div{background:#fff;color:#000;border:1px solid #999}.gsp-area dd{color:#000}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Baza wiedzy", "item": "https://www.gamefields.eu/baza-wiedzy/"}, {"@type": "ListItem", "position": 2, "name": "Karty sportów", "item": "https://www.gamefields.eu/karty-sportow/"}, {"@type": "ListItem", "position": 3, "name": "Strefy ruchu i rekreacji", "item": "https://www.gamefields.eu/strefy-ruchu-i-rekreacji/"}]}, {"@type": "CollectionPage", "name": "Strefy ruchu i rekreacji", "url": "https://www.gamefields.eu/strefy-ruchu-i-rekreacji/", "inLanguage": "pl-PL", "description": "Przegląd 13 kart sportów: siłownie plenerowe, tory OCR, parkour, bouldering, podesty, pumptracki, wrotkowiska, tory dla rolek, skateparki, ścianki tenisowe, pétanque, tenis stołowy i gry stolikowe.", "hasPart": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.gamefields.eu/karty-sportow/silownie-plenerowe/", "name": "Siłownie plenerowe i strefy ruchu"}, {"@type": "ListItem", "position": 2, "url": "https://www.gamefields.eu/karty-sportow/tory-ocr/", "name": "Tory OCR i przeszkody treningowe"}, {"@type": "ListItem", "position": 3, "url": "https://www.gamefields.eu/karty-sportow/parki-parkour/", "name": "Parkour: parki i strefy ruchu"}, {"@type": "ListItem", "position": 4, "url": "https://www.gamefields.eu/karty-sportow/bouldering-plenerowy/", "name": "Bouldering plenerowy"}, {"@type": "ListItem", "position": 5, "url": "https://www.gamefields.eu/karty-sportow/podesty-do-tanca-i-cwiczen/", "name": "Podesty do tańca i ćwiczeń"}, {"@type": "ListItem", "position": 6, "url": "https://www.gamefields.eu/karty-sportow/pumptracki/", "name": "Pumptracki i tory falowe"}, {"@type": "ListItem", "position": 7, "url": "https://www.gamefields.eu/karty-sportow/wrotkowiska/", "name": "Wrotkowiska plenerowe"}, {"@type": "ListItem", "position": 8, "url": "https://www.gamefields.eu/karty-sportow/tory-dla-rolek/", "name": "Tory do jazdy na rolkach"}, {"@type": "ListItem", "position": 9, "url": "https://www.gamefields.eu/karty-sportow/skateparki/", "name": "Skateparki miejskie"}, {"@type": "ListItem", "position": 10, "url": "https://www.gamefields.eu/karty-sportow/scianki-tenisowe/", "name": "Ścianki tenisowe i strefy odbić"}, {"@type": "ListItem", "position": 11, "url": "https://www.gamefields.eu/karty-sportow/boule-petanque/", "name": "Boule i pétanque"}, {"@type": "ListItem", "position": 12, "url": "https://www.gamefields.eu/karty-sportow/tenis-stolowy-plenerowy/", "name": "Tenis stołowy plenerowy"}, {"@type": "ListItem", "position": 13, "url": "https://www.gamefields.eu/karty-sportow/szachy-i-gry-stolikowe/", "name": "Szachy i gry stolikowe"}]}}]}</script>
+<div class="gfa gfb gsp">
+<section class="gfb-hero"><div class="w">
+<p class="gfb-crumbs"><a href="/baza-wiedzy/">Baza wiedzy</a> / <a href="/karty-sportow/">Karty sportów</a> / Strefy ruchu i rekreacji</p>
+<h1 class="d">Strefy ruchu i rekreacji.</h1>
+<div class="gsp-herogrid"><div><p class="lead">Nie tylko boiska. Trzynaście kart o miejscach do ruchu w parku, przy szkole i na osiedlu: od siłowni plenerowej i skateparku po tor do pétanque i stoły do szachów. Każda karta mówi, dla kogo jest obiekt, ile potrzebuje miejsca, gdzie pasuje, jak go wykonać i jak daleko od okien go postawić.</p></div></div>
+<dl class="gfb-nums">
+<div><dt>Karty</dt><dd>13<small>w trzech grupach</small></dd></div>
+<div><dt>Najmniejszy</dt><dd>od 12 m²<small>stół do gier z siedziskami</small></dd></div>
+<div><dt>Największy</dt><dd>ok. 3 000 m²<small>pętla do jazdy na rolkach w parku</small></dd></div>
+<div><dt>Od okien</dt><dd>min. 10 m<small>przepisy techniczno-budowlane, dla głośnych obiektów więcej</small></dd></div>
+</dl>
+<nav class="gfa-links" aria-label="Grupy" style="margin-top:22px"><a href="#trening">Trening i ruch</a> · <a href="#kolka">Na kółkach</a> · <a href="#gry">Gry i odbijanie</a> · <a href="#porownanie">Porównanie</a></nav>
+</div></section>
+<section class="gfa-sec" id="trening"><div class="w"><div class="gfa-head"><h2 class="d">Trening i ruch.</h2><p>Siła, sprawność i zajęcia grupowe: od urządzeń dla seniorów po przeszkody, bloki i ściankę wspinaczkową.</p></div><ul class="gsp-cards" role="list"><li><a href="/karty-sportow/silownie-plenerowe/"><svg viewBox="0 0 422 163.0" role="img" aria-label="Schemat siłowni plenerowej: siedem urządzeń z ruchomymi elementami" font-family="GHInter,Inter,Arial,sans-serif"><rect width="422" height="163.0" fill="#EFEAE5"/><rect x="0" y="119.0" width="422" height="44" fill="#C8553D"/><rect x="42.5" y="66.3" width="8" height="52.7" fill="#2C2140"/><line x1="46.5" y1="66.3" x2="34.9" y2="82.8" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><line x1="46.5" y1="66.3" x2="58.0" y2="82.8" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><rect x="33.3" y="103.5" width="26.3" height="3.9" fill="#F08A3C"/><rect x="30.0" y="116.3" width="32.9" height="2.6" fill="#2C2140"/><rect x="76.1" y="105.2" width="52.7" height="3.9" fill="#2C2140"/><rect x="105.7" y="100.9" width="11.5" height="3.3" fill="#F08A3C"/><rect x="75.4" y="86.1" width="8" height="32.9" fill="#2C2140"/><line x1="79.4" y1="86.1" x2="95.8" y2="94.3" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><rect x="160.9" y="69.6" width="8" height="49.4" fill="#2C2140"/><line x1="155.1" y1="69.6" x2="174.8" y2="69.6" stroke="#F08A3C" stroke-width="6" stroke-linecap="round"/><line x1="164.9" y1="79.5" x2="158.3" y2="109.1" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><line x1="164.9" y1="79.5" x2="171.5" y2="107.5" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><rect x="192.2" y="46.6" width="8" height="72.4" fill="#2C2140"/><rect x="221.8" y="46.6" width="8" height="72.4" fill="#2C2140"/><line x1="196.2" y1="46.6" x2="225.8" y2="46.6" stroke="#2C2140" stroke-width="6" stroke-linecap="round"/><line x1="201.1" y1="68.0" x2="220.9" y2="68.0" stroke="#F08A3C" stroke-width="6" stroke-linecap="round"/><rect x="204.4" y="100.9" width="13.2" height="3.3" fill="#F08A3C"/><rect x="243.9" y="100.9" width="16.5" height="3.3" fill="#F08A3C"/><line x1="258.7" y1="102.5" x2="258.7" y2="84.4" stroke="#F08A3C" stroke-width="6" stroke-linecap="round"/><rect x="266.9" y="104.2" width="16.5" height="14.8" fill="#2C2140"/><line x1="275.2" y1="104.2" x2="280.1" y2="89.4" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><rect x="305.7" y="82.8" width="8" height="36.2" fill="#2C2140"/><line x1="303.1" y1="82.8" x2="316.3" y2="82.8" stroke="#F08A3C" stroke-width="6" stroke-linecap="round"/><rect x="316.3" y="94.3" width="14.8" height="3.3" fill="#F08A3C"/><rect x="320.5" y="97.6" width="8" height="21.4" fill="#2C2140"/><circle cx="309.7" cy="107.5" r="5.9" fill="#F08A3C"/><rect x="358.4" y="76.2" width="8" height="42.8" fill="#2C2140"/><line x1="352.5" y1="76.2" x2="372.3" y2="76.2" stroke="#F08A3C" stroke-width="6" stroke-linecap="round"/><rect x="352.5" y="109.1" width="19.7" height="3.3" fill="#F08A3C"/></svg><span class="n">Karta 13</span><b>Siłownie plenerowe i strefy ruchu</b><p>Urządzenia do ćwiczeń z ruchomymi elementami, strefa seniora i strefa dostępna. Wolna przestrzeń, nawierzchnia, PN-EN 16630.</p><span class="go">Otwórz kartę →</span></a></li><li><a href="/karty-sportow/tory-ocr/"><svg viewBox="0 0 422 173.1" role="img" aria-label="Schemat toru OCR: belka, ścianka, drabinka, równoważnia, ściana skośna i siatka" font-family="GHInter,Inter,Arial,sans-serif"><rect width="422" height="173.1" fill="#EFEAE5"/><rect x="0" y="129.1" width="422" height="44" fill="#B8946B"/><rect x="30.0" y="118.0" width="4.2" height="11.1" fill="#C99A6B"/><rect x="63.4" y="95.7" width="4.2" height="33.4" fill="#C99A6B"/><rect x="109.5" y="62.3" width="8" height="66.8" fill="#2C2140"/><rect x="170.8" y="62.3" width="8" height="66.8" fill="#2C2140"/><line x1="113.5" y1="62.3" x2="174.8" y2="62.3" stroke="#2C2140" stroke-width="5" stroke-linecap="round"/><line x1="113.5" y1="63.7" x2="113.5" y2="60.9" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><line x1="123.8" y1="63.7" x2="123.8" y2="60.9" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><line x1="134.1" y1="63.7" x2="134.1" y2="60.9" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><line x1="144.4" y1="63.7" x2="144.4" y2="60.9" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><line x1="154.8" y1="63.7" x2="154.8" y2="60.9" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><line x1="165.1" y1="63.7" x2="165.1" y2="60.9" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><line x1="175.4" y1="63.7" x2="175.4" y2="60.9" stroke="#F08A3C" stroke-width="5" stroke-linecap="round"/><rect x="197.1" y="124.9" width="55.7" height="4.2" fill="#C99A6B"/><polygon points="269.5,129.1 308.5,129.1 308.5,45.6 297.3,45.6" fill="#C99A6B"/><rect x="325.2" y="112.4" width="44.6" height="16.7" fill="#5A8F4E"/><rect x="321.2" y="112.4" width="8" height="16.7" fill="#2C2140"/><rect x="365.7" y="112.4" width="8" height="16.7" fill="#2C2140"/></svg><span class="n">Karta 14</span><b>Tory OCR i przeszkody treningowe</b><p>Stały tor przeszkód do biegów OCR: ścianki, drabinki, belki, czołganie. Odcinek kompaktowy i pętla, strefy upadku, nawierzchnie.</p><span class="go">Otwórz kartę →</span></a></li><li><a href="/karty-sportow/parki-parkour/"><svg viewBox="0 0 422 138.3" role="img" aria-label="Schemat parku do parkouru: bloki, murek i poręcze" font-family="GHInter,Inter,Arial,sans-serif"><rect width="422" height="138.3" fill="#EFEAE5"/><rect x="0" y="94.3" width="422" height="44" fill="#C8553D"/><rect x="30.0" y="76.2" width="36.2" height="18.1" fill="#C9C1BB"/><rect x="96.4" y="64.1" width="36.2" height="30.2" fill="#C9C1BB"/><line x1="156.7" y1="61.1" x2="217.0" y2="61.1" stroke="#2C2140" stroke-width="5" stroke-linecap="round"/><rect x="155.7" y="61.1" width="8" height="33.2" fill="#2C2140"/><rect x="210.0" y="61.1" width="8" height="33.2" fill="#2C2140"/><line x1="235.1" y1="82.2" x2="283.4" y2="82.2" stroke="#2C2140" stroke-width="5" stroke-linecap="round"/><rect x="234.2" y="82.2" width="8" height="12.1" fill="#2C2140"/><rect x="276.4" y="82.2" width="8" height="12.1" fill="#2C2140"/><rect x="307.5" y="79.2" width="75.4" height="15.1" fill="#C9C1BB"/><rect x="322.6" y="58.1" width="36.2" height="21.1" fill="#B8B0AA"/></svg><span class="n">Karta 20</span><b>Parkour: parki i strefy ruchu</b><p>Bloki, murki, poręcze i ściany do skoków, przejść i wspinania. Wysokości, odległości skoków, strefy upadku, PN-EN 16899.</p><span class="go">Otwórz kartę →</span></a></li><li><a href="/karty-sportow/bouldering-plenerowy/"><svg viewBox="0 0 422 252.9" role="img" aria-label="Schemat ściany do boulderingu z chwytami i wspinaczem" font-family="GHInter,Inter,Arial,sans-serif"><rect width="422" height="252.9" fill="#EFEAE5"/><rect x="0" y="208.9" width="422" height="44" fill="#D4604A"/><rect x="-26.3" y="196.9" width="394.2" height="12.1" fill="#D4604A"/><polygon points="70.2,208.9 70.2,120.4 94.4,64.1 279.4,64.1 279.4,208.9" fill="#B8B0AA"/><polygon points="70.2,120.4 94.4,64.1 134.6,64.1 134.6,120.4" fill="#A39A93"/><circle cx="90.3" cy="184.8" r="3.6" fill="#F08A3C"/><circle cx="118.5" cy="160.7" r="3.6" fill="#D8FF77"/><circle cx="154.7" cy="172.7" r="3.6" fill="#F08A3C"/><circle cx="174.8" cy="136.5" r="3.6" fill="#F2457E"/><circle cx="126.5" cy="104.4" r="3.6" fill="#D8FF77"/><circle cx="207.0" cy="112.4" r="3.6" fill="#F08A3C"/><circle cx="235.1" cy="84.2" r="3.6" fill="#F2457E"/><circle cx="255.2" cy="148.6" r="3.6" fill="#D8FF77"/><circle cx="190.9" cy="188.8" r="3.6" fill="#F2457E"/><rect x="-26.3" y="196.9" width="96.5" height="12.1" fill="#D4604A"/><rect x="279.4" y="196.9" width="96.5" height="12.1" fill="#D4604A"/><circle cx="174.8" cy="106.3" r="5.0" fill="#F2457E"/><path d="M174.8 107.2 V134.9 M174.8 134.9 L167.6 168.7 M174.8 134.9 L182.0 168.7 M162.7 125.1 L174.8 113.8 L186.9 125.1" stroke="#F2457E" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span class="n">Karta 24</span><b>Bouldering plenerowy</b><p>Niska ściana wspinaczkowa bez liny, z nawierzchnią chroniącą przy upadku. Wysokość, strefa upadku, PN-EN 12572-2, konstrukcja.</p><span class="go">Otwórz kartę →</span></a></li><li><a href="/karty-sportow/podesty-do-tanca-i-cwiczen/"><svg viewBox="0 0 422 153.0" role="img" aria-label="Schemat podestu z pochylnią i ćwiczącymi" font-family="GHInter,Inter,Arial,sans-serif"><rect width="422" height="153.0" fill="#EFEAE5"/><rect x="0" y="109.0" width="422" height="44" fill="#B9D98F"/><rect x="64.5" y="98.6" width="206.9" height="10.3" fill="#C99A6B"/><polygon points="236.9,98.6 366.1,109.0 236.9,109.0" fill="#C9C1BB"/><circle cx="116.2" cy="46.3" r="5.0" fill="#F2457E"/><path d="M116.2 45.9 V69.6 M116.2 69.6 L110.0 98.6 M116.2 69.6 L122.4 98.6 M105.8 61.2 L116.2 51.5 L126.5 61.2" stroke="#F2457E" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="185.1" cy="46.3" r="5.0" fill="#F2457E"/><path d="M185.1 45.9 V69.6 M185.1 69.6 L178.9 98.6 M185.1 69.6 L191.3 98.6 M174.8 61.2 L185.1 51.5 L195.5 61.2" stroke="#F2457E" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span class="n">Karta 25</span><b>Podesty do tańca i ćwiczeń</b><p>Drewniana albo kompozytowa scena do tańca, jogi i zajęć grupowych. Wymiary, wysokość, pochylnia, nośność, hałas, prąd.</p><span class="go">Otwórz kartę →</span></a></li></ul></div></section>
+<section class="gfa-sec" id="kolka"><div class="w"><div class="gfa-head"><h2 class="d">Na kółkach.</h2><p>Rower, hulajnoga, deskorolka i rolki. Gładka nawierzchnia, dużo miejsca i najwięcej hałasu w tej grupie.</p></div><ul class="gsp-cards" role="list"><li><a href="/karty-sportow/pumptracki/"><svg viewBox="0 0 401.4 220.0" role="img" aria-label="Schemat pumptracka: zamknięta pętla z łącznikiem" font-family="GHInter,Inter,Arial,sans-serif"><rect x="0" y="0" width="401.4" height="220.0" fill="#EFEAE5"/><path d="M335.7 110.0 L334.6 118.7 L331.1 127.3 L325.4 135.6 L317.6 143.4 L307.8 150.7 L296.2 157.3 L282.9 163.0 L268.2 167.9 L252.4 171.8 L235.7 174.6 L218.3 176.3 L200.7 176.9 L183.1 176.3 L165.8 174.6 L149.1 171.8 L133.2 167.9 L118.5 163.0 L105.3 157.3 L93.6 150.7 L83.8 143.4 L76.0 135.6 L70.3 127.3 L66.9 118.7 L65.7 110.0 L66.9 101.3 L70.3 92.7 L76.0 84.4 L83.8 76.6 L93.6 69.3 L105.3 62.7 L118.5 57.0 L133.2 52.1 L149.1 48.2 L165.8 45.4 L183.1 43.7 L200.7 43.1 L218.3 43.7 L235.7 45.4 L252.4 48.2 L268.2 52.1 L282.9 57.0 L296.2 62.7 L307.8 69.3 L317.6 76.6 L325.4 84.4 L331.1 92.7 L334.6 101.3 L335.7 110.0" fill="none" stroke="#55505C" stroke-width="23.1" stroke-linejoin="round" stroke-linecap="round"/><path d="M104.3 110.0 L297.1 110.0" fill="none" stroke="#55505C" stroke-width="20.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="n">Karta 16</span><b>Pumptracki i tory falowe</b><p>Zamknięta pętla z garbów i wyprofilowanych zakrętów dla rowerów, hulajnóg, deskorolek i rolek. Wielkości, nawierzchnia, odwodnienie.</p><span class="go">Otwórz kartę →</span></a></li><li><a href="/karty-sportow/wrotkowiska/"><svg viewBox="0 0 422.0 211.0" role="img" aria-label="Schemat wrotkowiska: płyta z torem jazdy w kółko" font-family="GHInter,Inter,Arial,sans-serif"><rect x="0" y="0" width="422.0" height="211.0" fill="#EFEAE5"/><rect x="40.0" y="20.0" width="342.0" height="171.0" fill="#3E6FA8"/><ellipse cx="211.0" cy="105.5" rx="136.8" ry="59.3" fill="none" stroke="#fff" stroke-width="2"/></svg><span class="n">Karta 17</span><b>Wrotkowiska plenerowe</b><p>Gładka płyta do jazdy na wrotkach i rolkach, hokeja na rolkach i zajęć. Wymiary, nawierzchnia, banda, hałas, lodowisko zimą.</p><span class="go">Otwórz kartę →</span></a></li><li><a href="/karty-sportow/tory-dla-rolek/"><svg viewBox="0 0 417.5 220.0" role="img" aria-label="Schemat toru do jazdy na rolkach: owalna pętla" font-family="GHInter,Inter,Arial,sans-serif"><rect x="0" y="0" width="417.5" height="220.0" fill="#EFEAE5"/><path d="M85.0 42.5 L332.5 42.5 L355.0 65.0 L355.0 155.0 L332.5 177.5 L85.0 177.5 L62.5 155.0 L62.5 65.0 L85.0 42.5" fill="none" stroke="#4A4652" stroke-width="33.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="n">Karta 18</span><b>Tory do jazdy na rolkach</b><p>Pętla w parku i tor treningowy do wrotkarstwa szybkiego. Długość, szerokość, gładki asfalt, łuki, odwodnienie.</p><span class="go">Otwórz kartę →</span></a></li><li><a href="/karty-sportow/skateparki/"><svg viewBox="0 0 422 138.3" role="img" aria-label="Schemat skateparku: rampa, poręcz, murek, funbox i bank" font-family="GHInter,Inter,Arial,sans-serif"><rect width="422" height="138.3" fill="#EFEAE5"/><rect x="0" y="94.3" width="422" height="44" fill="#BDB5AF"/><polygon points="30.0,94.3 30.0,49.1 39.0,49.1 39.0,67.2 72.2,94.3" fill="#C9C1BB"/><line x1="96.4" y1="82.2" x2="144.6" y2="82.2" stroke="#2C2140" stroke-width="5" stroke-linecap="round"/><rect x="98.4" y="82.2" width="8" height="12.1" fill="#2C2140"/><rect x="134.6" y="82.2" width="8" height="12.1" fill="#2C2140"/><rect x="165.8" y="79.2" width="48.3" height="15.1" fill="#B8B0AA"/><polygon points="232.1,94.3 259.3,76.2 289.4,76.2 316.6,94.3" fill="#C9C1BB"/><polygon points="337.7,94.3 379.9,64.1 379.9,94.3" fill="#C9C1BB"/><circle cx="268.3" cy="31.4" r="5.0" fill="#F2457E"/><path d="M268.3 30.0 V50.9 M268.3 50.9 L262.9 76.2 M268.3 50.9 L273.7 76.2 M259.3 43.5 L268.3 35.0 L277.4 43.5" stroke="#F2457E" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span class="n">Karta 19</span><b>Skateparki miejskie</b><p>Przeszkody do jazdy na desce, rolkach, hulajnodze i BMX. Skateplaza i bowl, beton czy prefabrykaty, hałas, PN-EN 14974.</p><span class="go">Otwórz kartę →</span></a></li></ul></div></section>
+<section class="gfa-sec" id="gry"><div class="w"><div class="gfa-head"><h2 class="d">Gry i odbijanie.</h2><p>Małe obiekty dla każdego wieku: odbijanie piłki, gra w kule, ping-pong i szachy. Stoły i tor do kul są ciche, ścianka do odbijania jest głośna.</p></div><ul class="gsp-cards" role="list"><li><a href="/karty-sportow/scianki-tenisowe/"><svg viewBox="0 0 422 195.9" role="img" aria-label="Schemat ścianki tenisowej z linią siatki i graczem" font-family="GHInter,Inter,Arial,sans-serif"><rect width="422" height="195.9" fill="#EFEAE5"/><rect x="0" y="151.9" width="422" height="44" fill="#3F7F6A"/><rect x="30.0" y="53.2" width="263.3" height="98.7" fill="#3F7F6A"/><line x1="30.0" y1="121.8" x2="293.3" y2="121.8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="30.0" y1="116.7" x2="39.9" y2="116.7" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="283.4" y1="116.7" x2="293.3" y2="116.7" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="95.8" y="69.6" width="131.6" height="29.6" fill="#fff"/><rect x="98.5" y="72.3" width="126.4" height="24.4" fill="#3F7F6A"/><circle cx="342.6" cy="102.3" r="5.0" fill="#F2457E"/><path d="M342.6 101.5 V124.2 M342.6 124.2 L336.7 151.9 M342.6 124.2 L348.6 151.9 M332.8 116.2 L342.6 107.0 L352.5 116.2" stroke="#F2457E" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="227.5" cy="92.7" r="3.0" fill="#D8FF77"/></svg><span class="n">Karta 15</span><b>Ścianki tenisowe i strefy odbić</b><p>Ściana do odbijania piłki z linią siatki i polem przed nią. Wymiary, hałas, konstrukcja, nawierzchnia, lokalizacja.</p><span class="go">Otwórz kartę →</span></a></li><li><a href="/karty-sportow/boule-petanque/"><svg viewBox="0 0 401.4 220.0" role="img" aria-label="Schemat dwóch torów do pétanque 15 × 4 m" font-family="GHInter,Inter,Arial,sans-serif"><rect x="0" y="0" width="401.4" height="220.0" fill="#EFEAE5"/><rect x="40.0" y="20.0" width="321.4" height="85.7" fill="#D6C6A4" stroke="#C99A6B" stroke-width="2"/><rect x="40.0" y="114.3" width="321.4" height="85.7" fill="#D6C6A4" stroke="#C99A6B" stroke-width="2"/><circle cx="243.6" cy="62.9" r="4.3" fill="#E0475B"/></svg><span class="n">Karta 21</span><b>Boule i pétanque</b><p>Gra w kule na torze 15 × 4 m z nawierzchnią z kruszywa. Wymiary, nawierzchnia, obrzeża, boulodrom, lokalizacja.</p><span class="go">Otwórz kartę →</span></a></li><li><a href="/karty-sportow/tenis-stolowy-plenerowy/"><svg viewBox="0 0 422 187.4" role="img" aria-label="Schemat stołu do tenisa stołowego z dwoma graczami" font-family="GHInter,Inter,Arial,sans-serif"><rect width="422" height="187.4" fill="#EFEAE5"/><rect x="0" y="143.4" width="422" height="44" fill="#D9D1CB"/><rect x="133.4" y="104.1" width="141.7" height="2.6" fill="#2F6FB0"/><rect x="143.8" y="106.7" width="6.2" height="36.7" fill="#C9C1BB"/><rect x="258.6" y="106.7" width="6.2" height="36.7" fill="#C9C1BB"/><line x1="204.3" y1="104.1" x2="204.3" y2="96.2" stroke="#2C2140" stroke-width="3" stroke-linecap="round"/><circle cx="76.5" cy="60.9" r="5.7" fill="#F2457E"/><path d="M76.5 64.3 V100.0 M76.5 100.0 L67.2 143.4 M76.5 100.0 L85.9 143.4 M61.0 87.3 L76.5 72.8 L92.1 87.3" stroke="#F2457E" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="335.1" cy="60.9" r="5.7" fill="#F2457E"/><path d="M335.1 64.3 V100.0 M335.1 100.0 L325.8 143.4 M335.1 100.0 L344.4 143.4 M319.6 87.3 L335.1 72.8 L350.6 87.3" stroke="#F2457E" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="247.2" cy="84.0" r="3.0" fill="#F08A3C"/></svg><span class="n">Karta 22</span><b>Tenis stołowy plenerowy</b><p>Betonowe albo stalowe stoły do ping-ponga w parku i przy szkole. Wymiary stołu, miejsce wokół, PN-EN 14468-1, nawierzchnia.</p><span class="go">Otwórz kartę →</span></a></li><li><a href="/karty-sportow/szachy-i-gry-stolikowe/"><svg viewBox="0 0 260.0 220.0" role="img" aria-label="Schemat planszy szachów plenerowych" font-family="GHInter,Inter,Arial,sans-serif"><rect x="0" y="0" width="260.0" height="220.0" fill="#EFEAE5"/><rect x="40.0" y="20.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="40.0" y="42.5" width="22.5" height="22.5" fill="#47132D"/><rect x="40.0" y="65.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="40.0" y="87.5" width="22.5" height="22.5" fill="#47132D"/><rect x="40.0" y="110.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="40.0" y="132.5" width="22.5" height="22.5" fill="#47132D"/><rect x="40.0" y="155.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="40.0" y="177.5" width="22.5" height="22.5" fill="#47132D"/><rect x="62.5" y="20.0" width="22.5" height="22.5" fill="#47132D"/><rect x="62.5" y="42.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="62.5" y="65.0" width="22.5" height="22.5" fill="#47132D"/><rect x="62.5" y="87.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="62.5" y="110.0" width="22.5" height="22.5" fill="#47132D"/><rect x="62.5" y="132.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="62.5" y="155.0" width="22.5" height="22.5" fill="#47132D"/><rect x="62.5" y="177.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="85.0" y="20.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="85.0" y="42.5" width="22.5" height="22.5" fill="#47132D"/><rect x="85.0" y="65.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="85.0" y="87.5" width="22.5" height="22.5" fill="#47132D"/><rect x="85.0" y="110.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="85.0" y="132.5" width="22.5" height="22.5" fill="#47132D"/><rect x="85.0" y="155.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="85.0" y="177.5" width="22.5" height="22.5" fill="#47132D"/><rect x="107.5" y="20.0" width="22.5" height="22.5" fill="#47132D"/><rect x="107.5" y="42.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="107.5" y="65.0" width="22.5" height="22.5" fill="#47132D"/><rect x="107.5" y="87.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="107.5" y="110.0" width="22.5" height="22.5" fill="#47132D"/><rect x="107.5" y="132.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="107.5" y="155.0" width="22.5" height="22.5" fill="#47132D"/><rect x="107.5" y="177.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="130.0" y="20.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="130.0" y="42.5" width="22.5" height="22.5" fill="#47132D"/><rect x="130.0" y="65.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="130.0" y="87.5" width="22.5" height="22.5" fill="#47132D"/><rect x="130.0" y="110.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="130.0" y="132.5" width="22.5" height="22.5" fill="#47132D"/><rect x="130.0" y="155.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="130.0" y="177.5" width="22.5" height="22.5" fill="#47132D"/><rect x="152.5" y="20.0" width="22.5" height="22.5" fill="#47132D"/><rect x="152.5" y="42.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="152.5" y="65.0" width="22.5" height="22.5" fill="#47132D"/><rect x="152.5" y="87.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="152.5" y="110.0" width="22.5" height="22.5" fill="#47132D"/><rect x="152.5" y="132.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="152.5" y="155.0" width="22.5" height="22.5" fill="#47132D"/><rect x="152.5" y="177.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="175.0" y="20.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="175.0" y="42.5" width="22.5" height="22.5" fill="#47132D"/><rect x="175.0" y="65.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="175.0" y="87.5" width="22.5" height="22.5" fill="#47132D"/><rect x="175.0" y="110.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="175.0" y="132.5" width="22.5" height="22.5" fill="#47132D"/><rect x="175.0" y="155.0" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="175.0" y="177.5" width="22.5" height="22.5" fill="#47132D"/><rect x="197.5" y="20.0" width="22.5" height="22.5" fill="#47132D"/><rect x="197.5" y="42.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="197.5" y="65.0" width="22.5" height="22.5" fill="#47132D"/><rect x="197.5" y="87.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="197.5" y="110.0" width="22.5" height="22.5" fill="#47132D"/><rect x="197.5" y="132.5" width="22.5" height="22.5" fill="#F4F1EE"/><rect x="197.5" y="155.0" width="22.5" height="22.5" fill="#47132D"/><rect x="197.5" y="177.5" width="22.5" height="22.5" fill="#F4F1EE"/></svg><span class="n">Karta 23</span><b>Szachy i gry stolikowe</b><p>Stoły z planszą do szachów i warcabów, szachy plenerowe na nawierzchni. Wymiary stołów, dostępność dla wózków, lokalizacja.</p><span class="go">Otwórz kartę →</span></a></li></ul></div></section>
+<section class="gfa-sec" id="porownanie"><div class="w"><div class="gfa-head"><h2 class="d">Porównanie.</h2><p>Najmniejszy teren z otoczeniem, poziom hałasu i zalecana odległość od okien mieszkań według kart. Przepisy wymagają co najmniej 10 m od okien pomieszczeń na pobyt ludzi, od granicy ulicy i od miejsc na odpady. Wyższe wartości to zalecenia Gamefields.</p></div>
+<div style="overflow-x:auto"><table class="gfb-table"><thead><tr><th>Obiekt</th><th>Teren</th><th>Hałas</th><th class="r">Od okien</th><th>Norma</th></tr></thead><tbody><tr><td><a href="/karty-sportow/silownie-plenerowe/"><b>Siłownie plenerowe i strefy ruchu</b></a></td><td>od 60 m²</td><td>bardzo niski</td><td class="r">min. 15 m</td><td>PN-EN 16630</td></tr><tr><td><a href="/karty-sportow/tory-ocr/"><b>Tory OCR i przeszkody treningowe</b></a></td><td>od 350 m²</td><td>niski</td><td class="r">min. 20 m</td><td>brak osobnej; PN-EN 16630, PN-EN 16899</td></tr><tr><td><a href="/karty-sportow/parki-parkour/"><b>Parkour: parki i strefy ruchu</b></a></td><td>od 150 m²</td><td>niski</td><td class="r">min. 20 m</td><td>PN-EN 16899</td></tr><tr><td><a href="/karty-sportow/bouldering-plenerowy/"><b>Bouldering plenerowy</b></a></td><td>od 60 m²</td><td>bardzo niski</td><td class="r">min. 15 m</td><td>PN-EN 12572-2</td></tr><tr><td><a href="/karty-sportow/podesty-do-tanca-i-cwiczen/"><b>Podesty do tańca i ćwiczeń</b></a></td><td>od 80 m²</td><td>średni</td><td class="r">min. 30 m</td><td>brak osobnej; nośność PN-EN 1991-1-1</td></tr><tr><td><a href="/karty-sportow/pumptracki/"><b>Pumptracki i tory falowe</b></a></td><td>od 400 m²</td><td>średni</td><td class="r">min. 30 m</td><td>brak osobnej; w praktyce PN-EN 14974</td></tr><tr><td><a href="/karty-sportow/wrotkowiska/"><b>Wrotkowiska plenerowe</b></a></td><td>od 600 m²</td><td>średni</td><td class="r">min. 30 m</td><td>brak osobnej; nawierzchnia PN-EN 14877</td></tr><tr><td><a href="/karty-sportow/tory-dla-rolek/"><b>Tory do jazdy na rolkach</b></a></td><td>od 600 m²</td><td>niski</td><td class="r">min. 15 m</td><td>brak osobnej; nawierzchnia PN-EN 14877</td></tr><tr><td><a href="/karty-sportow/skateparki/"><b>Skateparki miejskie</b></a></td><td>od 450 m²</td><td>bardzo wysoki</td><td class="r">min. 50 m</td><td>PN-EN 14974</td></tr><tr><td><a href="/karty-sportow/scianki-tenisowe/"><b>Ścianki tenisowe i strefy odbić</b></a></td><td>od 100 m²</td><td>wysoki</td><td class="r">min. 30 m</td><td>brak osobnej</td></tr><tr><td><a href="/karty-sportow/boule-petanque/"><b>Boule i pétanque</b></a></td><td>od 60 m²</td><td>bardzo niski</td><td class="r">min. 10 m</td><td>brak osobnej; przepisy FIPJP</td></tr><tr><td><a href="/karty-sportow/tenis-stolowy-plenerowy/"><b>Tenis stołowy plenerowy</b></a></td><td>od 50 m²</td><td>niski</td><td class="r">min. 15 m</td><td>PN-EN 14468-1</td></tr><tr><td><a href="/karty-sportow/szachy-i-gry-stolikowe/"><b>Szachy i gry stolikowe</b></a></td><td>od 12 m²</td><td>bardzo niski</td><td class="r">ok. 10 m</td><td>brak osobnej</td></tr></tbody></table></div>
+<div class="gsp-txt" style="margin-top:12px">
+<div><h3>Hałas decyduje o miejscu</h3><p>Najdalej od okien, min. 30–50 m, warto postawić: ścianki tenisowe i strefy odbić, pumptracki i tory falowe, wrotkowiska plenerowe, skateparki miejskie, podesty do tańca i ćwiczeń. Ciche obiekty, jak siłownie plenerowe i strefy ruchu, tory do jazdy na rolkach, boule i pétanque, tenis stołowy plenerowy, pasują bliżej alejek i miejsc spotkań.</p></div>
+<div><h3>Miejsce zależy od formatu</h3><p>Prawie każdy obiekt ma wersję małą i dużą: stół do gier zajmuje ok. 12 m², a tor treningowy do jazdy na rolkach ok. 2000 m². Na każdej karcie są dwa typowe formaty i plan sytuacyjny z odległościami.</p></div>
+<div><h3>Strefy łączą się w całość</h3><p>Siłownia obok podestu, pumptrack obok skateparku, stoły do gier obok toru do pétanque. Wspólne dojście, ławki, oświetlenie i dojazd służb obniżają koszt i ożywiają miejsce.</p></div>
+</div></div></section>
+<section class="gfa-cta" data-gz-cta><div class="w"><div style="max-width:46rem"><p style="margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Tryb Ambasadora Młodych</p><h2 class="d">Chcesz taką strefę przy szkole lub osiedlu?</h2><p style="margin:16px 0 0;font-size:17px">Wpisz nazwę szkoły albo osiedla. Generator przygotuje kartę A4 dla dyrekcji z kartą wybranego sportu, plakat z listą podpisów i gotową wiadomość do samorządu, Rady Rodziców albo zarządu spółdzielni.</p></div><div class="gfa-btns"><a class="gfa-btn" href="/zdobadz-boisko/">Przygotuj paczkę →</a></div></div></section>
+<section class="gfa-sec gsp-noprint"><div class="w"><ul class="gfa-links"><li><a href="/karty-sportow/">Wszystkie karty sportów</a></li><li><a href="/baza-wiedzy/">Baza wiedzy</a></li><li><a href="/zdobadz-boisko/">Zdobądź miejsce do sportu dla szkoły lub osiedla</a></li></ul></div></section>
+</div>
+<!-- /wp:html -->
