@@ -361,6 +361,18 @@ def type_card(t):
     return f'<article><figure>{fig}</figure><div class="tx"><p class="k">{t["k"]}</p><h3>{t["h3"]}</h3><p class="sub">{t["sub"]}</p><dl>{rows}</dl></div></article>'
 
 
+CTA_MARK = 'data-gz-cta'
+
+
+def zdobadz_cta(slug, name):
+    """Blok Trybu Ambasadora Młodych pod każdą kartą sportu: link do generatora z wybranym sportem."""
+    return (f'<section class="gfa-cta" {CTA_MARK}><div class="w"><div style="max-width:46rem">'
+            f'<p style="margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Tryb Ambasadora Młodych · {esc(name)}</p>'
+            '<h2 class="d">Chcesz to miejsce przy swojej szkole lub osiedlu?</h2>'
+            '<p style="margin:16px 0 0;font-size:17px">Wpisz nazwę szkoły albo osiedla. Generator przygotuje kartę A4 dla dyrekcji z tą kartą sportu, plakat z listą podpisów i gotową wiadomość do samorządu, Rady Rodziców albo zarządu spółdzielni.</p></div>'
+            f'<div class="gfa-btns"><a class="gfa-btn" href="/zdobadz-boisko/?sport={slug}">Przygotuj paczkę →</a></div></div></section>')
+
+
 def page(c):
     url = "https://www.gamefields.eu/karty-sportow/" + c["slug"] + "/"
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in c["faq"])
@@ -421,8 +433,9 @@ def page(c):
 <section class="gfa-sec" id="pytania"><div class="w"><div class="gfa-head"><h2 class="d">Pytania.</h2><p>Krótkie odpowiedzi na to, o co pytają mieszkańcy, szkoły i urzędy.</p></div>
 <div class="gfa-faq">{faq_html}</div>
 <p class="gsp-src">Opracowanie: Gamefields. Karta ma charakter informacyjny i nie zastępuje projektu, przepisów ani instrukcji producenta. Wymiary i odległości trzeba sprawdzić dla konkretnego miejsca. Aktualizacja: {c["date"]}.</p></div></section>
+{zdobadz_cta(c["slug"], c["name"])}
 <section class="gfa-sec gsp-noprint"><div class="w"><div class="gfa-head"><h2 class="d">Czytaj dalej.</h2><p>{c.get("next_intro", "Więcej o strefach sportu i rekreacji.")}</p></div><ul class="gfb-next">{nxt}</ul>
-<ul class="gfa-links"><li><a href="/karty-sportow/">← Wszystkie karty sportów</a></li><li><a href="/zdobadz-boisko/">Zdobądź boisko dla szkoły lub osiedla</a></li></ul></div></section>
+<ul class="gfa-links"><li><a href="/karty-sportow/">← Wszystkie karty sportów</a></li><li><a href="/zdobadz-boisko/">Zdobądź miejsce do sportu dla szkoły lub osiedla</a></li></ul></div></section>
 </div>"""
     out = ("<!-- wp:html -->\n" + STYLE + "\n<script type=\"application/ld+json\">" + json.dumps(ld, ensure_ascii=False) + "</script>\n" + body + "\n<!-- /wp:html -->")
     assert "&&" not in out
