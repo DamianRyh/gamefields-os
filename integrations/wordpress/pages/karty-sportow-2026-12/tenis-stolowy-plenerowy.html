@@ -1,0 +1,389 @@
+<!-- wp:html -->
+<style>
+.gfa{--ink:#47132D;--muted:#6F5A66;--paper:#F4F1EE;--violet:#6336F5;--lime:#D8F24A;--line:#D9CFD4;background:var(--paper);color:var(--ink);font-family:GHInter,Inter,Arial,sans-serif;line-height:1.5;overflow-x:clip}
+.gfa *{box-sizing:border-box}
+.gfa figure{margin:0}
+.gfa .w{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3.4vw,48px)}
+.gfa h1,.gfa h2,.gfa h3{font-family:inherit;text-transform:none;margin:0;color:inherit}
+.gfa .d{font-weight:800;letter-spacing:-.055em;line-height:.9;text-wrap:balance}
+.gfa .k{margin:0 0 14px;color:var(--violet);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.gfa a{color:inherit}
+.gfa-hero{padding:clamp(40px,6vw,96px) 0 clamp(28px,4vw,56px)}
+.gfa-hero .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:end}
+.gfa-hero h1{font-size:clamp(56px,9vw,148px)}
+.gfa-hero .lead{max-width:38rem;margin:22px 0 0;font-size:clamp(17px,1.5vw,21px);color:var(--muted)}
+.gfa-hero figure{margin:0}
+.gfa-hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#E6E0DA}
+.gfa-hero figcaption,.gfa figure figcaption{margin-top:8px;font-size:14px;line-height:1.35;color:var(--muted)}
+.gfa figure figcaption b{display:block;color:var(--ink);font-size:15px}
+.gfa-sec{padding:clamp(40px,5vw,80px) 0;border-top:1px solid var(--line)}
+.gfa-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 32px;align-items:end;margin-bottom:clamp(24px,3vw,44px)}
+.gfa-head h2{font-size:clamp(40px,5.6vw,88px)}
+.gfa-head p{margin:0;font-size:18px;color:var(--muted)}
+.gfa-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gfa-grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gfa-grid figure{margin:0}
+.gfa-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#E6E0DA}
+.gfa-grid .tall img{aspect-ratio:3/4}
+.gfa-mom{display:grid;gap:12px}
+.gfa-mom article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,40px);padding:clamp(20px,2.4vw,32px);background:#fff;border:1px solid var(--line);align-items:start}
+.gfa-mom .y{color:var(--violet);font-weight:800;font-size:15px;margin:0 0 6px}
+.gfa-mom h3{font-size:clamp(26px,2.6vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.gfa-mom p{margin:12px 0 0;color:var(--muted);font-size:16px}
+.gfa-mom .ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gfa-mom .ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#E6E0DA}
+.gfa-mom .ph .one{grid-column:1/-1}
+.gfa-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
+.gfa-steps li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(16px,2vw,24px);background:#fff;border:1px solid var(--line)}
+.gfa-steps li:nth-child(even) .ph{order:2}
+.gfa-steps .ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gfa-steps .ph img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#E6E0DA}
+.gfa-steps .ph img:only-child{grid-column:1/-1;aspect-ratio:4/3}
+.gfa-steps .n{color:var(--violet);font-weight:800;font-size:15px}
+.gfa-steps h3{font-size:clamp(28px,3vw,48px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin-top:6px}
+.gfa-steps p{margin:12px 0 0;color:var(--muted);font-size:17px}
+.gfa-quote{margin:0;padding:24px;background:#fff;border-top:4px solid var(--violet);max-width:760px}
+.gfa-quote blockquote{margin:0;padding:0;border:0;font-style:normal;font-size:19px;line-height:1.45}
+.gfa-quote figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+.gfa-quote figcaption b{display:block;color:var(--ink);font-size:15px}
+.gfa-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0}
+.gfa-facts div{border-top:1px solid var(--line);padding-top:12px}
+.gfa-facts dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gfa-facts dd{margin:6px 0 0;font-size:18px;font-weight:700}
+.gfa-band{padding:clamp(40px,5vw,80px) 0;background:var(--ink);color:var(--paper);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+.gfa-band .gfa-head p,.gfa-band figure figcaption{color:rgba(244,241,238,.78)}
+.gfa-band figure figcaption b{color:var(--paper)}
+.gfa-band .k{color:var(--lime)}
+.gfa-cta{padding:clamp(40px,5vw,80px) 0;border-top:1px solid var(--line)}
+.gfa-cta .w{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px}
+.gfa-cta h2{font-size:clamp(40px,5.6vw,88px)}
+.gfa-btns{display:flex;flex-wrap:wrap;gap:12px}
+.gfa-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:var(--violet);color:#fff!important;text-decoration:none;font-weight:700}
+.gfa-btn.alt{background:var(--ink)}
+.gfa-links{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.gfa-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #CDBFC6;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.gfa-links a:hover{border-color:var(--ink)}
+@media (max-width:900px){
+ .gfa-hero .w,.gfa-head,.gfa-mom article,.gfa-steps li{grid-template-columns:minmax(0,1fr)}
+ .gfa-steps li:nth-child(even) .ph{order:0}
+ .gfa-grid,.gfa-grid.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gfa-facts{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){.gfa-grid,.gfa-grid.c4{grid-template-columns:minmax(0,1fr)}}
+
+.gfb-hero{padding:clamp(28px,4vw,64px) 0 clamp(24px,3vw,40px)}
+.gfb-hero .w.top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:end}
+.gfb-hero h1{font-size:clamp(46px,6.4vw,112px)}
+.gfb-hero .lead{max-width:36rem;margin:20px 0 0;font-size:clamp(17px,1.5vw,21px);color:var(--muted)}
+.gfb-hero .gfa-btns{margin-top:24px}
+.gfb-crumbs{margin:0 0 16px;font-size:13px;color:var(--muted)}.gfb-crumbs a{text-decoration:none}
+.gfb-mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(80px,8.4vw,140px);gap:8px;margin:0;padding:0;list-style:none}
+.gfb-mosaic li{position:relative;overflow:hidden;background:#E6E0DA}
+.gfb-mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.gfb-mosaic li:nth-child(1){grid-column:span 4;grid-row:span 3}
+.gfb-mosaic li:nth-child(2),.gfb-mosaic li:nth-child(3){grid-column:span 2;grid-row:span 1}
+.gfb-mosaic li:nth-child(4){grid-column:span 2;grid-row:span 1}
+.gfb-mosaic span{position:absolute;left:6px;bottom:6px;padding:4px 8px;background:rgba(28,9,18,.8);color:#fff;font-size:12px;font-weight:700}
+.gfb-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(24px,3vw,40px) 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gfb-nums div{padding:16px 16px 16px 0}
+.gfb-nums div+div{padding-left:16px;border-left:1px solid var(--line)}
+.gfb-nums dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gfb-nums dd{margin:6px 0 0;font-size:clamp(24px,2.6vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.gfb-nums dd small{display:block;margin-top:6px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.gfb-jump{position:sticky;top:calc(var(--wp-admin--admin-bar--height,0px) + 58px);z-index:5;background:rgba(244,241,238,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gfb-jump ul{display:flex;gap:8px;overflow-x:auto;margin:0;padding:10px 0;list-style:none;scrollbar-width:none}
+.gfb-jump ul::-webkit-scrollbar{display:none}
+.gfb-jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #CDBFC6;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.gfb-jump a:hover{border-color:var(--violet)}
+.gfa-sec,.gfa-band{scroll-margin-top:120px}
+/* paths */
+.gfb-paths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gfb-paths a{display:flex;flex-direction:column;gap:10px;height:100%;padding:24px;background:#fff;border:1px solid var(--line);text-decoration:none;transition:border-color .2s ease,transform .25s ease}
+.gfb-paths a:hover{border-color:var(--violet);transform:translateY(-3px)}
+.gfb-paths .q{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--violet)}
+.gfb-paths b{font-size:clamp(22px,2vw,30px);letter-spacing:-.035em;line-height:1.05}
+.gfb-paths p{margin:0;color:var(--muted);font-size:15px}
+.gfb-paths ul{margin:0;padding-left:18px;font-size:14px;color:#5A4652;display:grid;gap:4px}
+.gfb-paths .pr{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-weight:800;font-size:15px}
+.gfb-paths .go{color:var(--violet);font-weight:800;font-size:14px}
+/* price table */
+.gfb-table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+.gfb-table th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.gfb-table td{padding:14px;border-top:1px solid var(--line);vertical-align:middle;color:#5A4652}
+.gfb-table td b{color:var(--ink);font-size:16px}
+.gfb-table td.r,.gfb-table th.r{text-align:right;white-space:nowrap}
+.gfb-table td.r{font-weight:800;color:var(--ink)}
+.gfb-table td.r small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.gfb-table a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #CDBFC6;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.gfb-table a:hover{border-color:var(--violet)}
+.gfb-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gfb-incl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.gfb-incl > div{padding:20px 22px;background:#fff;border:1px solid var(--line)}
+.gfb-incl ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px;color:#5A4652;font-size:15px}
+.gfb-incl .k{margin:0}
+.gfb-note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+/* calculator */
+.gfb-calc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px}
+.gfb-calc form{display:grid;gap:18px;padding:clamp(20px,2.4vw,32px);background:#fff;border:1px solid var(--line)}
+.gfb-calc label,.gfb-calc legend{display:block;margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gfb-calc fieldset{margin:0;padding:0;border:0;min-width:0}
+.gfb-calc select,.gfb-calc input[type=number]{width:100%;min-height:52px;padding:0 14px;border:1.5px solid #CDBFC6;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.gfb-calc select:focus,.gfb-calc input:focus{outline:3px solid #CFC2FF;border-color:var(--violet)}
+.gfb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gfb-chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 14px;border-radius:999px;border:1.5px solid #CDBFC6;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.gfb-chips input{accent-color:var(--violet);margin:0}
+.gfb-chips label:has(input:checked){border-color:var(--violet);background:#EEE8FF}
+.gfb-tog{display:grid;gap:8px}
+.gfb-tog label{display:flex;align-items:flex-start;gap:10px;margin:0;padding:12px 14px;border:1.5px solid #CDBFC6;border-radius:10px;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+.gfb-tog label small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.gfb-tog input{accent-color:var(--violet);width:18px;height:18px;margin:2px 0 0;flex:none}
+.gfb-tog label:has(input:checked){border-color:var(--violet)}
+.gfb-tog label:has(input:disabled){opacity:.5;cursor:not-allowed}
+.gfb-area[hidden]{display:none}
+.gfb-out{display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.4vw,32px);background:var(--ink);color:var(--paper)}
+.gfb-out .k{color:var(--lime);margin:0}
+.gfb-out .sum{margin:0;font-size:clamp(40px,4.4vw,68px);font-weight:800;letter-spacing:-.05em;line-height:.95}
+.gfb-out .sum small{display:block;margin-top:8px;font-size:15px;font-weight:500;letter-spacing:0;color:rgba(244,241,238,.78)}
+.gfb-out dl{margin:0;border-top:1px solid rgba(244,241,238,.2)}
+.gfb-out dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(244,241,238,.2);font-size:15px}
+.gfb-out dt{color:rgba(244,241,238,.82)}.gfb-out dd{margin:0;font-weight:800;white-space:nowrap}
+.gfb-out p{margin:0;font-size:14px;color:rgba(244,241,238,.78)}
+.gfb-out .gfa-btns{margin-top:auto}
+.gfb-out .gfa-btn{background:var(--lime);color:#1F2A6B!important}
+.gfb-out .gfa-btn.alt{background:transparent;border:1.5px solid rgba(244,241,238,.5);color:var(--paper)!important}
+/* steps */
+.gfb-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.gfb-steps li{display:flex;flex-direction:column;gap:8px;padding:22px;background:#fff;border:1px solid var(--line);counter-increment:s}
+.gfb-steps li::before{content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#EEE8FF;color:var(--violet);font-weight:800}
+.gfb-steps b{font-size:21px;letter-spacing:-.02em;line-height:1.1}
+.gfb-steps p{margin:0;color:var(--muted);font-size:15px}
+.gfb-steps .gf{margin-top:auto;padding:10px 12px;background:var(--paper);font-size:14px;color:var(--ink)}
+.gfb-steps .gf::before{content:"U mnie: ";font-weight:800;color:var(--violet)}
+.gfb-steps li.ph{padding:0;overflow:hidden}.gfb-steps li.ph::before{display:none}
+.gfb-steps li.ph img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+/* surfaces */
+.gfb-surf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gfb-surf a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:border-color .2s ease}
+.gfb-surf a:hover{border-color:var(--violet)}
+.gfb-surf img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#E6E0DA;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gfb-surf a:hover img{transform:scale(1.06)}
+.gfb-surf .tx{display:grid;gap:4px;padding:14px 16px 16px;color:var(--ink)}
+.gfb-surf b{font-size:18px;letter-spacing:-.02em}
+.gfb-surf .nt{color:var(--muted);font-size:14px}
+.gfb-surf .r{color:var(--ink);font-weight:800;font-size:15px}
+/* municipalities band */
+.gfb-docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+.gfb-docs div{padding:20px;border:1px solid rgba(244,241,238,.2)}
+.gfb-docs dt{font-size:clamp(24px,2.4vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.gfb-docs dd{margin:10px 0 0;font-size:15px;color:rgba(244,241,238,.82)}
+.gfb-norms{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.gfb-norms li{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(244,241,238,.3);font-size:14px}
+.gfb-norms b{color:var(--lime);margin-right:6px}
+.gfa-band .gfa-links a{border-color:rgba(244,241,238,.4);color:var(--paper)}
+.gfa-band .gfa-links a:hover{border-color:var(--lime)}
+/* realizations */
+.gfb-reals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gfb-reals a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);text-decoration:none;overflow:hidden}
+.gfb-reals a:hover{border-color:var(--violet)}
+.gfb-reals .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#E6E0DA}
+.gfb-reals .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gfb-reals a:hover .ph img{transform:scale(1.05)}
+.gfb-reals .who{position:absolute;top:10px;left:10px;padding:5px 10px;border-radius:999px;background:var(--lime);color:#1F2A6B;font-weight:800;font-size:12px}
+.gfb-reals .tx{display:grid;gap:4px;padding:16px 18px 18px}
+.gfb-reals .pl{font-size:13px;color:var(--violet);font-weight:800}
+.gfb-reals b{font-size:19px;letter-spacing:-.02em;line-height:1.15}
+.gfb-reals .ld{color:var(--muted);font-size:14px}
+.gfb-reals .md{margin-top:6px;font-size:14px;font-weight:700}
+/* quote prep */
+.gfb-prep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gfb-prep > div{padding:clamp(20px,2.4vw,32px);background:#fff;border:1px solid var(--line)}
+.gfb-prep h3{font-size:clamp(24px,2.2vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0 0 12px}
+.gfb-check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gfb-check li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:16px;color:#5A4652}
+.gfb-check li::before{content:"✓";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#1F2A6B;font-weight:800;font-size:14px}
+.gfb-check b{color:var(--ink)}
+.gfb-prep .gfa-btns{margin-top:18px}
+/* faq */
+.gfa-faq{border-top:1px solid var(--line);max-width:960px}
+.gfa-faq details{border-bottom:1px solid var(--line)}
+.gfa-faq summary{display:flex;justify-content:space-between;gap:14px;list-style:none;cursor:pointer;padding:20px 4px;font-size:18px;font-weight:700}
+.gfa-faq summary::-webkit-details-marker{display:none}
+.gfa-faq summary::after{content:"+";font-size:24px;font-weight:400;color:var(--violet)}
+.gfa-faq details[open] summary::after{content:"\2212"}
+.gfa-faq details p{max-width:780px;margin:0;padding:0 4px 22px;font-size:16px;color:var(--muted)}
+/* guides and related */
+.gfb-next{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gfb-next a{display:grid;gap:6px;height:100%;padding:22px;background:#fff;border:1px solid var(--line);text-decoration:none;transition:border-color .2s ease}
+.gfb-next a:hover{border-color:var(--violet)}
+.gfb-next i{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.gfb-next b{font-size:20px;letter-spacing:-.02em;line-height:1.15}.gfb-next span{color:var(--muted);font-size:15px}
+.gfb-who{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.gfb-who a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px}
+.gfb-who a:hover{border-color:var(--violet)}
+.gfb-who span{color:var(--muted);font-weight:600;margin-right:4px}
+@media (max-width:1100px){.gfb-paths,.gfb-surf,.gfb-reals,.gfb-docs{grid-template-columns:repeat(2,minmax(0,1fr))}.gfb-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+ .gfb-hero .w.top,.gfb-calc,.gfb-incl,.gfb-prep{grid-template-columns:minmax(0,1fr)}
+ .gfb-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.gfb-nums div:nth-child(3){padding-left:0;border-left:0}.gfb-nums div:nth-child(n+3){border-top:1px solid var(--line)}
+ .gfb-next{grid-template-columns:minmax(0,1fr)}
+ .gfb-table thead{display:none}.gfb-table,.gfb-table tbody,.gfb-table tr,.gfb-table td{display:block;width:100%}
+ .gfb-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;padding:14px;border-top:1px solid var(--line)}
+ .gfb-table td{padding:0;border:0}.gfb-table td:first-child{grid-column:1/-1}.gfb-table td.r{text-align:left}
+ .gfb-table td.r::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+ .gfb-table td:last-child{grid-column:1/-1}
+}
+@media (max-width:560px){.gfb-paths,.gfb-reals,.gfb-docs,.gfb-steps{grid-template-columns:minmax(0,1fr)}.gfb-surf{gap:8px}.gfb-surf .tx{padding:10px 12px 12px}.gfb-surf b{font-size:15px}.gfb-surf .nt{font-size:12px}.gfb-surf .r{font-size:13px}.gfb-mosaic{grid-auto-rows:64px}.gfb-steps li.ph{display:none}}
+
+.gwp-hero figure{margin:0;padding:clamp(14px,2vw,26px);border-radius:22px;background:#E9E4DE}
+.gwp-hero figure svg{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 24px 40px -18px rgba(28,9,18,.45)}
+.gwp-cols{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.gwp-cols li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px;background:#fff;border:1px solid var(--line)}
+.gwp-cols i{width:44px;height:44px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(28,9,18,.12)}
+.gwp-cols b{display:block;font-size:15px}.gwp-cols span{font-size:13px;color:var(--muted)}
+.gwp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gwp-steps li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+.gwp-steps svg{display:block;width:100%;height:auto}
+.gwp-steps .tx{display:grid;gap:6px;padding:14px 16px 16px}
+.gwp-steps .h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.gwp-steps .h i{width:22px;height:22px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 1px rgba(28,9,18,.15)}
+.gwp-steps dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0}
+.gwp-steps dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gwp-steps dd{margin:0;font-weight:800;font-size:15px}
+.gwp-steps small{color:var(--muted);font-size:13px}
+.gwp-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.gwp-sum div{padding:16px 18px;background:var(--ink);color:var(--paper)}
+.gwp-sum dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,241,238,.75)}
+.gwp-sum dd{margin:4px 0 0;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.gwp-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px;align-items:start}
+.gwp-grid figure{margin:0;padding:clamp(12px,1.6vw,20px);background:#fff;border:1px solid var(--line)}
+.gwp-grid svg{display:block;width:100%;height:auto}
+.gwp-grid .tx{padding:clamp(18px,2vw,28px);background:#fff;border:1px solid var(--line)}
+.gwp-grid .tx ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;color:#5A4652}
+.gwp-others{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gwp-others a{display:grid;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s ease,transform .25s ease}
+.gwp-others a:hover{border-color:var(--violet);transform:translateY(-3px)}
+.gwp-others svg{display:block;width:100%;height:auto}
+.gwp-others b{padding:10px 12px 12px;font-size:16px}
+@media (max-width:900px){.gwp-grid{grid-template-columns:minmax(0,1fr)}.gwp-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.gwp-others{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gfa .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.gsp .w{max-width:1240px}
+.gsp-badge{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.gsp-badge b{display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:12px;background:var(--ink);color:var(--lime);font-size:18px;letter-spacing:0}
+.gsp-prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.gsp-prof div{display:flex;flex-direction:column;gap:8px;padding:20px 22px;background:#fff;border:1px solid var(--line)}
+.gsp-prof dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.gsp-prof dd{margin:0;font-size:16px;color:#5A4652}
+.gsp-prof dd b{display:block;color:var(--ink);font-size:20px;letter-spacing:-.02em;line-height:1.15;margin-bottom:4px}
+.gsp-lvl{display:flex;gap:4px;margin:0}
+.gsp-lvl i{width:22px;height:8px;border-radius:4px;background:#E6DDE2}
+.gsp-lvl i.on{background:var(--violet)}
+.gsp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gsp-two > div{padding:clamp(20px,2.4vw,32px);background:#fff;border:1px solid var(--line)}
+.gsp-two h3{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 14px}
+.gsp-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gsp-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:16px;color:#5A4652}
+.gsp-list li::before{content:"✓";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#1F2A6B;font-weight:800;font-size:14px}
+.gsp-list.no li::before{content:"✕";background:#F6D9E3;color:#8E1F4A}
+.gsp-list.dot li::before{content:"";width:8px;height:8px;margin:8px;border-radius:50%;background:var(--violet)}
+.gsp-list b{color:var(--ink)}
+.gsp-area{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.gsp-area>div{padding:22px;background:var(--ink);color:var(--paper)}
+.gsp-area dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(244,241,238,.78);font-weight:700}
+.gsp-area dd{margin:8px 0 0;font-size:clamp(40px,4.4vw,64px);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--lime)}
+.gsp-area dd small{display:block;margin-top:8px;font-size:15px;font-weight:500;letter-spacing:0;color:rgba(244,241,238,.82)}
+.gsp-bar{height:10px;margin-top:14px;border-radius:5px;background:rgba(244,241,238,.18);overflow:hidden}
+.gsp-bar i{display:block;height:100%;background:var(--lime)}
+.gsp-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gsp-types article{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+.gsp-types figure{margin:0;padding:clamp(14px,2vw,24px);background:#EFEAE5;border-bottom:1px solid var(--line)}
+.gsp-types svg{display:block;width:100%;height:auto;max-height:300px}
+.gsp-types .tx{padding:clamp(18px,2.2vw,28px)}
+.gsp-types h3{font-size:clamp(24px,2.2vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1;margin:0 0 4px}
+.gsp-types .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.gsp-types dl{margin:0;border-top:1px solid var(--line)}
+.gsp-types dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gsp-types dt{color:#5A4652}.gsp-types dd{margin:0;font-weight:800;text-align:right}
+.gsp-txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gsp-txt > div{padding:clamp(20px,2.4vw,30px);background:#fff;border:1px solid var(--line)}
+.gsp-txt h3{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+.gsp-txt p{margin:0 0 10px;color:#5A4652;font-size:16px}
+.gsp-txt .gsp-list{margin-top:6px}
+.gsp-txt .wide{grid-column:1/-1}
+.gsp-tip{margin:12px 0 0;padding:16px 18px;border-left:4px solid var(--violet);background:#EEE8FF;color:var(--ink);font-size:15px}
+.gsp-src{margin:28px 0 0;font-size:13px;color:var(--muted);max-width:780px}
+.gsp-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.gsp-tools button,.gsp-tools a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #CDBFC6;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.gsp-tools button:hover,.gsp-tools a:hover{border-color:var(--violet)}
+.gsp-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gsp-cards a,.gsp-cards .soon{display:flex;flex-direction:column;gap:10px;height:100%;padding:24px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.gsp-cards a{transition:border-color .2s,transform .25s}.gsp-cards a:hover{border-color:var(--violet);transform:translateY(-3px)}
+.gsp-cards svg{display:block;width:100%;height:auto;margin-bottom:6px;background:#EFEAE5}
+.gsp-cards .n{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--violet)}
+.gsp-cards b{font-size:clamp(22px,2vw,28px);letter-spacing:-.035em;line-height:1.05}
+.gsp-cards p{margin:0;color:var(--muted);font-size:15px}
+.gsp-cards .go{margin-top:auto;padding-top:10px;color:var(--violet);font-weight:800;font-size:15px}
+.gsp-cards .soon{background:transparent;border-style:dashed;color:var(--muted)}
+.gsp-cards .soon b{color:var(--muted)}
+.gsp-herogrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:center}
+.gsp-herofig{margin:28px 0 0}.gsp-herofig svg{display:block;width:100%;height:auto}
+.gsp-fig{margin:0 0 12px;padding:clamp(14px,2vw,26px);background:#fff;border:1px solid var(--line)}
+.gsp-fig svg{display:block;width:100%;height:auto}
+.gsp-fig.dark{background:#1F1530;border-color:#1F1530}
+.gsp-fig figcaption{margin-top:14px;font-size:15px;color:#5A4652}
+.gsp-fig figcaption b{color:var(--ink)}
+.gsp-fig.dark figcaption{color:#CFC6D8}.gsp-fig.dark figcaption b{color:#fff}
+.gsp-figrow{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px;align-items:start}
+.gsp-figrow .gsp-fig{margin:0}
+.gsp-leg{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;counter-reset:l}
+.gsp-leg li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:14px;color:#5A4652;align-items:start}
+.gsp-leg li b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}
+.gsp-leg li b.c2{background:#C2185B}.gsp-leg li b.c3{background:var(--violet)}.gsp-leg li b.c5{background:#FF6B2C}.gsp-leg li b.c6{background:#8A5A35}
+@media(max-width:900px){.gsp-herogrid,.gsp-figrow{grid-template-columns:minmax(0,1fr)}.gsp-leg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.gsp-prof{grid-template-columns:repeat(2,minmax(0,1fr))}.gsp-two,.gsp-types,.gsp-txt,.gsp-area{grid-template-columns:minmax(0,1fr)}.gsp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gsp-prof,.gsp-cards{grid-template-columns:minmax(0,1fr)}}
+@media print{.gfb-jump,.gsp-tools,.gfa-cta,.gsp-noprint,header,footer,#wpadminbar{display:none!important}.gfa{background:#fff}.gfa-sec{padding:18px 0;break-inside:avoid-page}.gsp-prof div,.gsp-types article,.gsp-txt>div,.gsp-two>div{break-inside:avoid}.gfa-head h2{font-size:32px}.gfb-hero h1{font-size:48px}.gsp-area>div{background:#fff;color:#000;border:1px solid #999}.gsp-area dd{color:#000}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gamefields", "item": "https://www.gamefields.eu/"}, {"@type": "ListItem", "position": 2, "name": "Karty sportów", "item": "https://www.gamefields.eu/karty-sportow/"}, {"@type": "ListItem", "position": 3, "name": "Tenis stołowy plenerowy", "item": "https://www.gamefields.eu/karty-sportow/tenis-stolowy-plenerowy/"}]}, {"@type": "Article", "headline": "Tenis stołowy plenerowy — karta sportu: wymiary stołu, miejsce wokół stołu, PN-EN 14468-1, nawierzchnia, lokalizacja", "description": "Karta sportu: tenis stołowy plenerowy. Stół 2,74 × 1,525 m, wysokość 0,76 m, siatka 15,25 cm, miejsce wokół stołu, stoły betonowe i stalowe, PN-EN 14468-1, nawierzchnia, oświetlenie.", "inLanguage": "pl-PL", "mainEntityOfPage": "https://www.gamefields.eu/karty-sportow/tenis-stolowy-plenerowy/", "author": {"@type": "Organization", "name": "Gamefields", "url": "https://www.gamefields.eu/"}, "publisher": {"@type": "Organization", "name": "Gamefields"}, "about": {"@type": "Thing", "name": "Tenis stołowy"}, "dateModified": "2026-12-04"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ile miejsca potrzeba?", "acceptedAnswer": {"@type": "Answer", "text": "Do gry rekreacyjnej wystarcza ok. 10 × 5 m, czyli ok. 50 m² na stół. Pole zawodów według ITTF ma min. 14 × 7 m."}}, {"@type": "Question", "name": "Jakie są wymiary stołu?", "acceptedAnswer": {"@type": "Answer", "text": "Blat ma 2,74 × 1,525 m i jest na wysokości 0,76 m. Siatka ma 15,25 cm wysokości."}}, {"@type": "Question", "name": "Beton czy stal?", "acceptedAnswer": {"@type": "Answer", "text": "Stół betonowy jest ciężki, odporny na wandalizm i stoi cały rok. Stalowy z blatem kompozytowym jest lżejszy i tańszy, ale łatwiej go uszkodzić."}}, {"@type": "Question", "name": "Czy jest norma dla stołów?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. PN-EN 14468-1 opisuje wymagania funkcjonalne i bezpieczeństwa stołów do tenisa stołowego, także do użytku na zewnątrz."}}, {"@type": "Question", "name": "Jak daleko od bloków?", "acceptedAnswer": {"@type": "Answer", "text": "Przepisy wymagają min. 10 m od okien pomieszczeń na pobyt ludzi, od granicy ulicy i od miejsc na odpady. Gra jest dość cicha, zalecamy min. 15 m od okien mieszkań."}}, {"@type": "Question", "name": "Czy mogą grać osoby na wózkach?", "acceptedAnswer": {"@type": "Answer", "text": "Tak, jeśli nogi stołu są cofnięte od końców blatu, a dojście i nawierzchnia są twarde i równe."}}]}]}</script>
+<div class="gfa gfb gsp">
+<section class="gfb-hero"><div class="w">
+<p class="gfb-crumbs"><a href="/karty-sportow/">Karty sportów</a> / Tenis stołowy plenerowy</p>
+<p class="gsp-badge"><b>22</b>Karta sportu · informacje dla wszystkich</p>
+<h1 class="d">Tenis stołowy plenerowy.</h1>
+<div class="gsp-herogrid"><div><p class="lead">Stół do ping-ponga w parku to jedno z najprostszych miejsc do gry. Wystarczą dwie rakietki i piłeczka. Grają dzieci po szkole, młodzież, rodzice i seniorzy, 1 na 1 albo w „kółko” dookoła stołu. Stoły plenerowe są z betonu albo stali i stoją przez cały rok.</p></div>
+<figure class="gsp-herofig"><svg viewBox="-294.9 -170.3 760.0 517.4" role="img" aria-label="Ilustracja: betonowy stół do tenisa stołowego na nawierzchni z kostki, dwoje graczy po obu stronach" font-family="GHInter,Inter,Arial,sans-serif"><polygon points="0.0,-91.7 465.1,176.8 170.1,347.1 -294.9,78.6" fill="#B9D98F"/><polygon points="0.0,-21.0 285.9,144.1 113.4,243.6 -172.4,78.6" fill="#C9C1BB"/><polygon points="210.5,187.6 328.5,255.7 287.7,279.3 169.7,211.1" fill="#D9D1CB"/><polygon points="0.0,0.0 249.6,144.1 113.4,222.7 -136.1,78.6" fill="#D9D1CB" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><line x1="-81.7" y1="-15.7" x2="-81.7" y2="-78.6" stroke="#6B4B3A" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="-81.7" cy="-15.7" rx="30.6" ry="15.3" fill="#000" fill-opacity=".12"/><circle cx="-81.7" cy="-97.3" r="25.5" fill="#4F8A5B"/><circle cx="-90.2" cy="-104.1" r="15.3" fill="#6AA672"/><line x1="-226.9" y1="73.3" x2="-226.9" y2="10.5" stroke="#6B4B3A" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="-226.9" cy="73.3" rx="35.4" ry="17.7" fill="#000" fill-opacity=".12"/><circle cx="-226.9" cy="-11.1" r="29.5" fill="#4F8A5B"/><circle cx="-236.7" cy="-19.0" r="17.7" fill="#6AA672"/><line x1="-190.6" y1="73.3" x2="-190.6" y2="-57.6" stroke="#47132D" stroke-width="3"/><rect x="-199.6" y="-60.6" width="18" height="6" rx="2" fill="#47132D"/><line x1="-4.5" y1="76.0" x2="-4.5" y2="39.4" stroke="#F2457E" stroke-width="8.4" stroke-linecap="round"/><circle cx="-4.5" cy="31.4" r="5.2" fill="#F2457E"/><polygon points="27.2,99.5 34.0,103.5 34.0,84.9 27.2,80.9" fill="#9C9691"/><polygon points="43.1,98.2 34.0,103.5 34.0,84.9 43.1,79.6" fill="#B4ADA8"/><polygon points="36.3,75.7 43.1,79.6 34.0,84.9 27.2,80.9" fill="#C9C1BB" stroke="#fff" stroke-opacity=".35" stroke-width="1"/><line x1="74.0" y1="77.5" x2="39.2" y2="97.6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="77.1" cy="94.3" r="1.3" fill="#F08A3C"/><polygon points="70.3,124.4 77.1,128.4 77.1,109.8 70.3,105.8" fill="#9C9691"/><polygon points="86.2,123.1 77.1,128.4 77.1,109.8 86.2,104.5" fill="#B4ADA8"/><polygon points="79.4,100.6 86.2,104.5 77.1,109.8 70.3,105.8" fill="#C9C1BB" stroke="#fff" stroke-opacity=".35" stroke-width="1"/><polygon points="8.3,84.8 70.4,120.7 70.4,119.4 8.3,83.5" fill="#245689"/><polygon points="105.0,100.7 70.4,120.7 70.4,119.4 105.0,99.4" fill="#2A639E"/><polygon points="42.9,63.5 105.0,99.4 70.4,119.4 8.3,83.5" fill="#2F6FB0" stroke="#fff" stroke-opacity=".35" stroke-width="1"/><line x1="313.1" y1="144.1" x2="313.1" y2="13.1" stroke="#47132D" stroke-width="3"/><rect x="304.1" y="10.1" width="18" height="6" rx="2" fill="#47132D"/><line x1="118.0" y1="146.7" x2="118.0" y2="110.2" stroke="#6336F5" stroke-width="8.4" stroke-linecap="round"/><circle cx="118.0" cy="102.2" r="5.2" fill="#6336F5"/><line x1="353.9" y1="151.9" x2="353.9" y2="89.1" stroke="#6B4B3A" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="353.9" cy="151.9" rx="33.0" ry="16.5" fill="#000" fill-opacity=".12"/><circle cx="353.9" cy="68.9" r="27.5" fill="#4F8A5B"/><circle cx="344.7" cy="61.6" r="16.5" fill="#6AA672"/><line x1="-82.8" y1="177.5" x2="-82.8" y2="114.6" stroke="#6B4B3A" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="-82.8" cy="177.5" rx="30.6" ry="15.3" fill="#000" fill-opacity=".12"/><circle cx="-82.8" cy="95.9" r="25.5" fill="#4F8A5B"/><circle cx="-91.3" cy="89.1" r="15.3" fill="#6AA672"/><polygon points="237.8,182.3 283.1,208.5 283.1,196.7 237.8,170.5" fill="#9C7853"/><polygon points="294.5,202.0 283.1,208.5 283.1,196.7 294.5,190.2" fill="#B48A60"/><polygon points="249.1,164.0 294.5,190.2 283.1,196.7 237.8,170.5" fill="#C99A6B" stroke="#fff" stroke-opacity=".35" stroke-width="1"/><line x1="158.8" y1="280.3" x2="158.8" y2="217.4" stroke="#6B4B3A" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="158.8" cy="280.3" rx="28.3" ry="14.1" fill="#000" fill-opacity=".12"/><circle cx="158.8" cy="200.1" r="23.6" fill="#4F8A5B"/><circle cx="150.9" cy="193.9" r="14.1" fill="#6AA672"/></svg></figure></div>
+<dl class="gfb-nums"><div><dt>Gra</dt><dd>2–4 osoby<small>„kółko” nawet 10 osób</small></dd></div><div><dt>Stół</dt><dd>2,74 × 1,525 m<small>wysokość 0,76 m</small></dd></div><div><dt>Siatka</dt><dd>15,25 cm<small>stała, ze stali</small></dd></div><div><dt>Teren</dt><dd>od 50 m²<small>jeden stół z otoczeniem</small></dd></div></dl>
+<div class="gsp-tools"><button type="button" onclick="window.print()">Drukuj / zapisz kartę jako PDF</button><a href="/karty-sportow/">Wszystkie karty sportów</a></div>
+</div></section>
+<nav class="gfb-jump" aria-label="Spis treści karty"><div class="w"><ul>
+<li><a href="#opis">Opis</a></li><li><a href="#profil">W skrócie</a></li><li><a href="#gdzie">Gdzie</a></li><li><a href="#teren">Teren</a></li><li><a href="#parametry">Parametry</a></li><li><a href="#wykonanie">Wykonanie</a></li><li><a href="#otoczenie">Otoczenie</a></li><li><a href="#pytania">Pytania</a></li>
+</ul></div></nav>
+<section class="gfa-sec" id="opis"><div class="w"><div class="gfa-head"><h2 class="d">Na czym polega gra.</h2><p>Gracze odbijają piłeczkę nad siatką tak, żeby odbiła się od połowy stołu rywala. Punkt zdobywa ten, kogo rywal nie odbije poprawnie. Gra się do 11 punktów. W parku najpopularniejsza jest gra 1 na 1 i „kółko”, w którym gracze obiegają stół i po kolei odbijają piłeczkę, a kto się pomyli, odpada.</p></div>
+<figure class="gsp-fig"><svg viewBox="0 0 760 284.0" role="img" aria-label="Jak wygląda gra: stół z siatką, dwóch graczy i piłeczka nad siatką" font-family="GHInter,Inter,Arial,sans-serif"><rect width="760" height="284.0" fill="#F4EEE8"/><rect x="0" y="240.0" width="760" height="44" fill="#D9D1CB"/><rect x="230.0" y="164.0" width="274.0" height="5.0" fill="#2F6FB0"/><rect x="250.0" y="169.0" width="12.0" height="71.0" fill="#C9C1BB"/><rect x="472.0" y="169.0" width="12.0" height="71.0" fill="#C9C1BB"/><line x1="367.0" y1="164.0" x2="367.0" y2="148.8" stroke="#2C2140" stroke-width="3" stroke-linecap="round"/><circle cx="120.0" cy="73.0" r="11.0" fill="#F2457E"/><path d="M120.0 87.0 V156.0 M120.0 156.0 L102.0 240.0 M120.0 156.0 L138.0 240.0 M90.0 131.5 L120.0 103.5 L150.0 131.5" stroke="#F2457E" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="620.0" cy="73.0" r="11.0" fill="#F2457E"/><path d="M620.0 87.0 V156.0 M620.0 156.0 L602.0 240.0 M620.0 156.0 L638.0 240.0 M590.0 131.5 L620.0 103.5 L650.0 131.5" stroke="#F2457E" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="450.0" cy="125.0" r="4.0" fill="#F08A3C"/><circle cx="370.0" cy="264.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="370.0" y="268.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">1</text><circle cx="370.0" cy="264.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="370.0" y="268.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">2</text><circle cx="120.0" cy="264.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="120.0" y="268.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">3</text><circle cx="450.0" cy="264.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="450.0" y="268.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">4</text></svg><figcaption><b>Stół z boku.</b> Blat 2,74 m długości na wysokości 0,76 m (1), stała siatka 15,25 cm (2), gracze po obu stronach (3) i piłeczka nad siatką (4).</figcaption></figure><p class="gsp-tip">Spotyka się dwa formaty. <b>Pojedynczy stół</b> na skwerze, przy placu zabaw albo szkole. <b>Strefa tenisa stołowego</b> to 2–4 stoły obok siebie, gdzie można organizować turnieje osiedlowe i zajęcia szkolne.</p></div></section>
+<section class="gfa-sec" id="profil"><div class="w"><div class="gfa-head"><h2 class="d">W skrócie.</h2><p>Dla kogo jest stół, ile wymaga i co daje okolicy. Paski pokazują poziom w skali 1–5.</p></div>
+<dl class="gsp-prof"><div><dt>Kto gra</dt><dd><b>Wszyscy</b>Dzieci, młodzież, dorośli i seniorzy. Gra łączy pokolenia.</dd></div><div><dt>Próg wejścia</dt><p class="gsp-lvl" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></p><dd><b>Bardzo niski</b>Wystarczą rakietki i piłeczka. Zasady zna prawie każdy.</dd></div><div><dt>Infrastruktura</dt><p class="gsp-lvl" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></p><dd><b>Stół, nawierzchnia</b>Stół na fundamencie i równa, twarda nawierzchnia wokół.</dd></div><div><dt>Sezon</dt><dd><b>Wiosna–jesień</b>Gra przy suchej i bezwietrznej pogodzie. Stół stoi cały rok.</dd></div><div><dt>Hałas</dt><p class="gsp-lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></p><dd><b>Niski</b>Słychać stuk piłeczki i okrzyki przy grze w kółko.</dd></div><div><dt>Utrzymanie</dt><p class="gsp-lvl" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></p><dd><b>Bardzo niskie</b>Mycie blatu, kontrola siatki, odnawianie linii co kilka lat.</dd></div><div><dt>Krajobraz</dt><p class="gsp-lvl" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></p><dd><b>Obiekt mały</b>Stół ma 0,76 m wysokości i łatwo wpisuje się w zieleń.</dd></div><div><dt>Przyroda</dt><dd><b>Mała powierzchnia szczelna</b>Nawierzchnia z kostki albo płyt może być przepuszczalna.</dd></div><div><dt>Wartość społeczna</dt><p class="gsp-lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p><dd><b>Wysoka</b>Spotkania sąsiedzkie, gra międzypokoleniowa, turnieje osiedlowe.</dd></div></dl></div></section>
+<section class="gfa-sec" id="gdzie"><div class="w"><div class="gfa-head"><h2 class="d">Gdzie go postawić.</h2><p>Stół jest mały i dość cichy. Najlepiej stawiać go w osłoniętym od wiatru, częściowo zacienionym miejscu przy alejkach.</p></div>
+<figure class="gsp-fig"><svg viewBox="0 0 640 537.5" role="img" aria-label="Plan sytuacyjny stołu do tenisa stołowego: min. 10 m od okien i ulicy, zalecane 15 m od okien, ławki i dojazd służb" font-family="GHInter,Inter,Arial,sans-serif"><defs><marker id="arwN" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6F5A66"/></marker><pattern id="hzwN" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F6D9E3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#E7A9BF" stroke-width="3"/></pattern></defs><rect width="640" height="537.5" fill="#B9D98F"/><rect x="32" y="16" width="352" height="64" fill="#E7DED6" stroke="#47132D" stroke-width="2"/><text x="208.0" y="54.0" font-size="13" font-weight="800" fill="#47132D" text-anchor="middle">BUDYNEK MIESZKALNY</text><rect x="48.0" y="76.8" width="17.6" height="6.4" fill="#8DD3F0" stroke="#47132D" stroke-width="1.2"/><rect x="81.6" y="76.8" width="17.6" height="6.4" fill="#8DD3F0" stroke="#47132D" stroke-width="1.2"/><rect x="115.2" y="76.8" width="17.6" height="6.4" fill="#8DD3F0" stroke="#47132D" stroke-width="1.2"/><rect x="148.8" y="76.8" width="17.6" height="6.4" fill="#8DD3F0" stroke="#47132D" stroke-width="1.2"/><rect x="182.4" y="76.8" width="17.6" height="6.4" fill="#8DD3F0" stroke="#47132D" stroke-width="1.2"/><rect x="216.0" y="76.8" width="17.6" height="6.4" fill="#8DD3F0" stroke="#47132D" stroke-width="1.2"/><rect x="249.6" y="76.8" width="17.6" height="6.4" fill="#8DD3F0" stroke="#47132D" stroke-width="1.2"/><rect x="283.2" y="76.8" width="17.6" height="6.4" fill="#8DD3F0" stroke="#47132D" stroke-width="1.2"/><rect x="316.8" y="76.8" width="17.6" height="6.4" fill="#8DD3F0" stroke="#47132D" stroke-width="1.2"/><rect x="350.4" y="76.8" width="17.6" height="6.4" fill="#8DD3F0" stroke="#47132D" stroke-width="1.2"/><rect x="0" y="80" width="640" height="109.3" fill="url(#hzwN)"/><line x1="0" y1="244.0" x2="640" y2="244.0" stroke="#6336F5" stroke-width="2.5" stroke-dasharray="9 7"/><rect x="0" y="473.5" width="640" height="64.0" fill="#9D948E"/><rect x="0" y="511.5" width="640" height="4" fill="#fff" fill-opacity=".7"/><text x="30.0" y="503.5" font-size="13" font-weight="800" fill="#fff" text-anchor="start">ULICA</text><rect x="0" y="364.2" width="640" height="109.3" fill="url(#hzwN)"/><rect x="211.9" y="257.8" width="136.2" height="81.6" fill="#C9C1BB"/><rect x="219.9" y="265.8" width="120.2" height="65.6" fill="#D9D1CB"/><rect x="265.0" y="290.3" width="29.9" height="16.7" fill="#2F6FB0" stroke="#fff" stroke-width="2"/><line x1="280.0" y1="290.3" x2="280.0" y2="307.0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="358.1" y="282.2" width="10" height="30.0" fill="#C99A6B" stroke="#47132D" stroke-width="1.2"/><rect x="372.1" y="288.8" width="267.9" height="19.7" fill="#D9D1CB"/><path d="M560 298.6 V 467.5" stroke="#F08A3C" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#arwN)"/><circle cx="60" cy="275.8" r="20" fill="#4F8A5B"/><circle cx="54" cy="269.8" r="10.0" fill="#6AA672"/><circle cx="90" cy="311.7" r="24" fill="#4F8A5B"/><circle cx="84" cy="305.7" r="12.0" fill="#6AA672"/><circle cx="600" cy="259.8" r="18" fill="#4F8A5B"/><circle cx="594" cy="253.8" r="9.0" fill="#6AA672"/><circle cx="610" cy="443.5" r="16" fill="#4F8A5B"/><circle cx="604" cy="437.5" r="8.0" fill="#6AA672"/><line x1="470" y1="84" x2="470" y2="187.3" stroke="#6F5A66" stroke-width="1.8" marker-start="url(#arwN)" marker-end="url(#arwN)"/><text x="480.0" y="139.7" font-size="14" font-weight="800" fill="#47132D" text-anchor="start">10 m</text><line x1="430" y1="84" x2="430" y2="242.0" stroke="#6336F5" stroke-width="1.8" marker-start="url(#arwN)" marker-end="url(#arwN)"/><text x="420.0" y="178.4" font-size="14" font-weight="800" fill="#6336F5" text-anchor="end">15 m</text><circle cx="280.0" cy="243.8" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="280.0" y="248.3" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">1</text><circle cx="600.0" cy="100.0" r="12" fill="#F2457E" stroke="#fff" stroke-width="2"/><text x="600.0" y="104.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">2</text><circle cx="600.0" cy="244.0" r="12" fill="#6336F5" stroke="#fff" stroke-width="2"/><text x="600.0" y="248.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">3</text><circle cx="363.1" cy="268.2" r="12" fill="#C98E6B" stroke="#fff" stroke-width="2"/><text x="363.1" y="272.7" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">4</text><circle cx="596.0" cy="298.6" r="12" fill="#6F5A66" stroke="#fff" stroke-width="2"/><text x="596.0" y="303.1" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">5</text><circle cx="560.0" cy="443.5" r="12" fill="#F08A3C" stroke="#fff" stroke-width="2"/><text x="560.0" y="448.0" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">6</text></svg><figcaption><b>Plan sytuacyjny, przykład.</b> Stół stoi poza pasami 10 m od okien i ulicy, a najlepiej 15 m od okien mieszkań. Obok są ławki dla czekających.</figcaption><ol class="gsp-leg"><li><b class="c1">1</b><span>Stół z miejscem do gry ok. 11 × 6 m</span></li><li><b class="c2">2</b><span>Strefa bez obiektu: min. 10 m od okien, ulicy i miejsc na odpady</span></li><li><b class="c3">3</b><span>Zalecana granica: 15 m od okien mieszkań</span></li><li><b class="c4">4</b><span>Ławka dla czekających</span></li><li><b class="c5">5</b><span>Utwardzone dojście</span></li><li><b class="c6">6</b><span>Dojazd pogotowia i służb</span></li></ol></figure>
+<div class="gsp-two"><div><h3>Dobre miejsca</h3><ul class="gsp-list"><li>skwery i parki przy alejkach</li><li>tereny szkół i podwórka</li><li>okolice placów zabaw: rodzice grają, dzieci się bawią</li><li>miejsca osłonięte od wiatru, np. przy żywopłocie</li><li>półcień drzew: słońce nie razi w oczy</li></ul></div><div><h3>Lepiej unikać</h3><ul class="gsp-list no"><li>miejsca otwarte na wiatr: piłeczka jest bardzo lekka</li><li>pełne słońce bez cienia</li><li>przejścia w poprzek strefy gry</li><li>miejsca pod drzewami, z których spadają owoce i żywica</li></ul></div></div></div></section>
+<section class="gfa-sec" id="teren"><div class="w"><div class="gfa-head"><h2 class="d">Ile miejsca i jaki teren.</h2><p>Powierzchnie obejmują stół, miejsce do gry wokół i najbliższe otoczenie.</p></div>
+<dl class="gsp-area"><div><dt>Jeden stół, gra rekreacyjna</dt><dd>50 m²<small>ok. 10 × 5 m</small></dd><div class="gsp-bar" aria-hidden="true"><i style="width:20%"></i></div></div><div><dt>Dwa stoły obok siebie</dt><dd>120 m²<small>ok. 12 × 10 m</small></dd><div class="gsp-bar" aria-hidden="true"><i style="width:48%"></i></div></div><div><dt>Strefa z czterema stołami</dt><dd>250 m²<small>ok. 20 × 12 m z ławkami</small></dd><div class="gsp-bar" aria-hidden="true"><i style="width:100%"></i></div></div></dl>
+<figure class="gsp-fig"><svg viewBox="0 0 710.0 400.0" role="img" aria-label="Strefa tenisa stołowego ok. 22 × 12 m: cztery stoły i ławki" font-family="GHInter,Inter,Arial,sans-serif"><rect x="0" y="0" width="710.0" height="400.0" fill="#B9D98F"/><rect x="65.0" y="65.0" width="500.0" height="237.5" fill="#D9D1CB"/><rect x="130.0" y="90.0" width="68.5" height="38.1" fill="#2F6FB0" stroke="#fff" stroke-width="2"/><rect x="130.0" y="210.0" width="68.5" height="38.1" fill="#2F6FB0" stroke="#fff" stroke-width="2"/><rect x="405.0" y="90.0" width="68.5" height="38.1" fill="#2F6FB0" stroke="#fff" stroke-width="2"/><rect x="405.0" y="210.0" width="68.5" height="38.1" fill="#2F6FB0" stroke="#fff" stroke-width="2"/><line x1="164.2" y1="90.0" x2="164.2" y2="128.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="164.2" y1="210.0" x2="164.2" y2="248.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="439.2" y1="90.0" x2="439.2" y2="128.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="439.2" y1="210.0" x2="439.2" y2="248.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="115.0" y="315.0" width="45.0" height="12.5" fill="#C99A6B"/><rect x="215.0" y="315.0" width="45.0" height="12.5" fill="#C99A6B"/><rect x="340.0" y="315.0" width="45.0" height="12.5" fill="#C99A6B"/><rect x="440.0" y="315.0" width="45.0" height="12.5" fill="#C99A6B"/><g stroke="#6F5A66" stroke-width="1.5"><line x1="40.0" y1="362.0" x2="590.0" y2="362.0"/><line x1="40.0" y1="356.0" x2="40.0" y2="368.0"/><line x1="590.0" y1="356.0" x2="590.0" y2="368.0"/></g><text x="315.0" y="380.0" font-size="14" font-weight="800" fill="#47132D" text-anchor="middle">ok. 22 m</text><g stroke="#6F5A66" stroke-width="1.5"><line x1="612.0" y1="40.0" x2="612.0" y2="340.0"/><line x1="606.0" y1="40.0" x2="618.0" y2="40.0"/><line x1="606.0" y1="340.0" x2="618.0" y2="340.0"/></g><text x="622.0" y="195.0" font-size="14" font-weight="800" fill="#47132D" text-anchor="start">ok. 12 m</text></svg><figcaption><b>Strefa z czterema stołami, ok. 22 × 12 m.</b> Stoły stoją w odstępach, które pozwalają grać bez wchodzenia sobie w drogę, a wzdłuż są ławki dla czekających.</figcaption></figure>
+<div class="gsp-txt"><div><h3>Cechy terenu</h3><ul class="gsp-list dot"><li>teren płaski, stół wypoziomowany</li><li>wokół stołu wolne miejsce: ok. 3 m za końcami i ok. 1,5–2 m z boków</li><li>nawierzchnia twarda i równa: piłeczka łatwo się toczy</li><li>min. 10 m od granicy ulicy, okien pomieszczeń na pobyt ludzi i miejsc na odpady (przepisy techniczno-budowlane)</li></ul></div><div><h3>Zalecamy</h3><ul class="gsp-list dot"><li>min. 15 m od okien mieszkań</li><li>kilka stołów obok siebie: można grać w kółko i organizować turnieje</li><li>osłona od wiatru: żywopłot albo ściana zieleni</li><li>oś stołu północ–południe: słońce nie razi w oczy</li></ul></div><div><h3>Powiązanie z otoczeniem</h3><ul class="gsp-list dot"><li>Stół przy placu zabaw daje rodzicom zajęcie w czasie zabawy dzieci.</li><li>Obok stoły do szachów tworzą strefę gier spokojnych.</li><li>Do strefy musi dojechać pogotowie i inne służby.</li><li>Stół widoczny z alejek jest rzadziej niszczony.</li></ul></div><div><h3>Grunt i woda</h3><p>Nawierzchnia wokół stołu może być z kostki albo płyt na przepuszczalnej podbudowie. Stół betonowy waży ok. 1 tony i stoi na fundamencie albo zagęszczonej podbudowie. Spadek nawierzchni ok. 1% odprowadza wodę na trawnik.</p></div></div>
+</div></section>
+<section class="gfa-sec" id="parametry"><div class="w"><div class="gfa-head"><h2 class="d">Parametry stołu i miejsca do gry.</h2><p>Wymiary stołu i siatki podają przepisy ITTF i PN-EN 14468-1. Miejsce do gry rekreacyjnej jest zaleceniem, pole zawodów według ITTF ma 14 × 7 m.</p></div>
+<div class="gsp-types"><article><figure><svg viewBox="0 0 560.0 300.0" role="img" aria-label="Miejsce do gry rekreacyjnej ok. 10 × 5 m" font-family="GHInter,Inter,Arial,sans-serif"><rect x="40.0" y="40.0" width="400.0" height="200.0" fill="#D9D1CB"/><rect x="185.2" y="109.6" width="109.6" height="61.0" fill="#2F6FB0" stroke="#fff" stroke-width="2"/><line x1="240.0" y1="109.6" x2="240.0" y2="170.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g stroke="#6F5A66" stroke-width="1.5"><line x1="40.0" y1="262.0" x2="440.0" y2="262.0"/><line x1="40.0" y1="256.0" x2="40.0" y2="268.0"/><line x1="440.0" y1="256.0" x2="440.0" y2="268.0"/></g><text x="240.0" y="280.0" font-size="14" font-weight="800" fill="#47132D" text-anchor="middle">10 m</text><g stroke="#6F5A66" stroke-width="1.5"><line x1="462.0" y1="40.0" x2="462.0" y2="240.0"/><line x1="456.0" y1="40.0" x2="468.0" y2="40.0"/><line x1="456.0" y1="240.0" x2="468.0" y2="240.0"/></g><text x="472.0" y="145.0" font-size="14" font-weight="800" fill="#47132D" text-anchor="start">5 m</text></svg></figure><div class="tx"><p class="k">Typ I</p><h3>Gra rekreacyjna</h3><p class="sub">park, skwer, podwórko</p><dl><div><dt>Stół</dt><dd>2,74 × 1,525 m</dd></div><div><dt>Miejsce do gry</dt><dd>ok. 10 × 5 m</dd></div><div><dt>Wysokość blatu</dt><dd>0,76 m</dd></div><div><dt>Siatka</dt><dd>15,25 cm</dd></div><div><dt>Źródło</dt><dd>PN-EN 14468-1, zalecenie Gamefields</dd></div></dl></div></article><article><figure><svg viewBox="0 0 560.0 300.0" role="img" aria-label="Pole gry na zawodach 14 × 7 m według ITTF" font-family="GHInter,Inter,Arial,sans-serif"><rect x="40.0" y="40.0" width="400.0" height="200.0" fill="#D9D1CB"/><rect x="200.9" y="118.3" width="78.3" height="43.6" fill="#2F6FB0" stroke="#fff" stroke-width="2"/><line x1="240.0" y1="118.3" x2="240.0" y2="161.7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g stroke="#6F5A66" stroke-width="1.5"><line x1="40.0" y1="262.0" x2="440.0" y2="262.0"/><line x1="40.0" y1="256.0" x2="40.0" y2="268.0"/><line x1="440.0" y1="256.0" x2="440.0" y2="268.0"/></g><text x="240.0" y="280.0" font-size="14" font-weight="800" fill="#47132D" text-anchor="middle">14 m</text><g stroke="#6F5A66" stroke-width="1.5"><line x1="462.0" y1="40.0" x2="462.0" y2="240.0"/><line x1="456.0" y1="40.0" x2="468.0" y2="40.0"/><line x1="456.0" y1="240.0" x2="468.0" y2="240.0"/></g><text x="472.0" y="145.0" font-size="14" font-weight="800" fill="#47132D" text-anchor="start">7 m</text></svg></figure><div class="tx"><p class="k">Typ II</p><h3>Pole zawodów</h3><p class="sub">szkoła, ośrodek sportu</p><dl><div><dt>Stół</dt><dd>2,74 × 1,525 m</dd></div><div><dt>Pole gry</dt><dd>min. 14 × 7 m</dd></div><div><dt>Teren</dt><dd>ok. 100 m²</dd></div><div><dt>Osłony</dt><dd>niskie przegrody wokół pola</dd></div><div><dt>Źródło</dt><dd>przepisy ITTF</dd></div></dl></div></article></div>
+<figure class="gsp-fig" style="margin-top:12px"><svg viewBox="0 0 760 298.0" role="img" aria-label="Wysokości stołu: blat 0,76 m, siatka 15,25 cm nad blatem" font-family="GHInter,Inter,Arial,sans-serif"><rect x="0" y="254.0" width="760" height="44" fill="#D9D1CB"/><rect x="230.0" y="178.0" width="274.0" height="5.0" fill="#2F6FB0"/><rect x="250.0" y="183.0" width="12.0" height="71.0" fill="#C9C1BB"/><rect x="472.0" y="183.0" width="12.0" height="71.0" fill="#C9C1BB"/><line x1="367.0" y1="178.0" x2="367.0" y2="162.8" stroke="#2C2140" stroke-width="3" stroke-linecap="round"/><text x="367.0" y="168.0" font-size="14" font-weight="800" fill="#47132D" text-anchor="middle">0,76 m</text><text x="420.0" y="152.8" font-size="14" font-weight="800" fill="#47132D" text-anchor="middle">siatka 15,25 cm</text><text x="367.0" y="274.0" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">2,74 m</text></svg><figcaption><b>Wysokości.</b> Blat jest na wysokości 0,76 m, a siatka ma 15,25 cm nad blatem. Blat ma 2,74 × 1,525 m. Stół dla osób na wózkach ma nogi cofnięte od końców blatu, żeby zmieściły się kolana.</figcaption></figure>
+<div class="gsp-txt" style="margin-top:12px"><div class="wide"><h3>Normy</h3><p>Stoły do tenisa stołowego opisuje PN-EN 14468-1: wymagania funkcjonalne i bezpieczeństwa oraz metody badań, w tym dla stołów do użytku na zewnątrz. Wymiary stołu i siatki podają przepisy Międzynarodowej Federacji Tenisa Stołowego (ITTF). Stół do użytku publicznego powinien mieć stałą siatkę ze stali i odporny blat.</p></div></div></div></section>
+<section class="gfa-sec" id="wykonanie"><div class="w"><div class="gfa-head"><h2 class="d">Jak go wykonać.</h2><p>Ciężki, stabilny stół, stała siatka i równa nawierzchnia wokół.</p></div>
+<figure class="gsp-fig"><svg viewBox="0 0 900 380" role="img" aria-label="Przekrój przez stół do tenisa stołowego: blat na nodze betonowej, fundament, nawierzchnia z kostki" font-family="GHInter,Inter,Arial,sans-serif"><defs><pattern id="grwN" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#D9C2A5"/><circle cx="3" cy="3" r="1.2" fill="#B89A78"/><circle cx="8" cy="7" r="1" fill="#B89A78"/></pattern><pattern id="agwN" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#CFC6C0"/><circle cx="3" cy="4" r="2" fill="#B5AAA3"/><circle cx="9" cy="9" r="1.6" fill="#A99E97"/></pattern><pattern id="sdwN" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#E8D6A8"/><circle cx="2" cy="2" r="1" fill="#CDB27A"/><circle cx="6" cy="6" r=".9" fill="#CDB27A"/></pattern></defs><rect x="20" y="250" width="860" height="12" fill="#D9D1CB"/><rect x="20" y="262" width="860" height="10" fill="#E8D6A8"/><rect x="20" y="272" width="860" height="28" fill="url(#agwN)"/><rect x="0" y="300" width="900" height="80" fill="url(#grwN)"/><rect x="300" y="160" width="300" height="16" fill="#2F6FB0" stroke="#47132D" stroke-width="1.5"/><rect x="430" y="176" width="40" height="80" fill="#C9C1BB" stroke="#47132D" stroke-width="1.5"/><rect x="390" y="256" width="120" height="60" fill="#B8B0AA" stroke="#47132D" stroke-width="1.5"/><circle cx="450.0" cy="140.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="450.0" y="144.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">1</text><circle cx="500.0" cy="215.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="500.0" y="219.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">2</text><circle cx="450.0" cy="290.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="450.0" y="294.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">3</text><circle cx="860.0" cy="256.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="860.0" y="260.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">4</text><circle cx="830.0" cy="267.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="830.0" y="271.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">5</text><circle cx="860.0" cy="286.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="860.0" y="290.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">6</text><circle cx="860.0" cy="322.0" r="12" fill="#47132D" stroke="#fff" stroke-width="2"/><text x="860.0" y="326.5" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">7</text></svg><figcaption><b>Przekrój przez stół.</b> Blat z betonu albo kompozytu leży na nogach betonowych, które stoją na fundamencie. Wokół jest nawierzchnia z kostki albo płyt.</figcaption><ol class="gsp-leg"><li><b>1</b><span>Blat z betonu albo kompozytu, 0,76 m</span></li><li><b>2</b><span>Noga betonowa albo stalowa</span></li><li><b>3</b><span>Fundament albo płyta stabilizująca</span></li><li><b>4</b><span>Nawierzchnia z kostki lub płyt</span></li><li><b>5</b><span>Podsypka</span></li><li><b>6</b><span>Podbudowa z kruszywa</span></li><li><b>7</b><span>Grunt rodzimy</span></li></ol></figure>
+<div class="gsp-txt"><div><h3>Stół</h3><ul class="gsp-list dot"><li>Beton zbrojony: ciężki, odporny na wandalizm, stoi cały rok.</li><li>Stal z blatem z kompozytu albo laminatu HPL: lżejszy i tańszy.</li><li>Siatka stała, ze stalowej blachy perforowanej.</li><li>Krawędzie blatu zaokrąglone.</li></ul></div><div><h3>Ochrona</h3><ul class="gsp-list dot"><li>Blat pomalowany farbą odporną na UV i ścieranie.</li><li>Stal ocynkowana i malowana proszkowo.</li><li>Powłoka antygraffiti.</li></ul></div><div><h3>Nawierzchnia</h3><ul class="gsp-list dot"><li>Kostka albo płyty betonowe: równe i trwałe.</li><li>Nawierzchnia z żywicy z kruszywem jako alternatywa.</li><li>Nie trawa ani żwir: piłeczka się w nich gubi.</li></ul></div><div><h3>Odwodnienie</h3><ul class="gsp-list dot"><li>Spadek nawierzchni ok. 1% na trawnik.</li><li>Blat z lekkim spadkiem albo odpływem: woda nie stoi.</li><li>Bez kałuż wokół stołu.</li></ul></div><div class="wide"><h3>Kolorystyka</h3><ul class="gsp-list dot"><li>Blat niebieski albo zielony z białymi liniami.</li><li>Kontrast blatu i piłeczki.</li><li>Stoły w różnych kolorach mogą oznaczać strefy gry.</li></ul></div></div></div></section>
+<section class="gfa-sec" id="otoczenie"><div class="w"><div class="gfa-head"><h2 class="d">Światło, odpoczynek, zieleń.</h2><p>Stół to przede wszystkim miejsce spotkań: ławki, cień i światło na wieczorne mecze.</p></div>
+<figure class="gsp-fig dark"><svg viewBox="0 0 900 300" role="img" aria-label="Oświetlenie stołu do tenisa stołowego: latarnie 4–5 m, ok. 50–100 lx" font-family="GHInter,Inter,Arial,sans-serif"><defs><linearGradient id="coneN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE57A" stop-opacity=".8"/><stop offset="1" stop-color="#FFE57A" stop-opacity=".1"/></linearGradient></defs><rect width="900" height="300" fill="#1F1530"/><circle cx="0" cy="8" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="89" cy="55" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="178" cy="102" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="267" cy="19" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="356" cy="66" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="445" cy="113" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="534" cy="30" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="623" cy="77" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="712" cy="124" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="801" cy="41" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="890" cy="88" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="79" cy="135" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="168" cy="52" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="257" cy="99" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="346" cy="16" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="435" cy="63" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="524" cy="110" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="613" cy="27" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="702" cy="74" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="791" cy="121" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="880" cy="38" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="69" cy="85" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="158" cy="132" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="247" cy="49" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="336" cy="96" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="425" cy="13" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="514" cy="60" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="603" cy="107" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="692" cy="24" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="781" cy="71" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="870" cy="118" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="59" cy="35" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="148" cy="82" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="237" cy="129" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="326" cy="46" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="415" cy="93" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="504" cy="10" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="593" cy="57" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="682" cy="104" r="1.2" fill="#fff" fill-opacity=".6"/><circle cx="771" cy="21" r="1.2" fill="#fff" fill-opacity=".6"/><rect x="0" y="262" width="900" height="38" fill="#2C2140"/><rect x="150" y="258" width="600" height="6" fill="#D9D1CB"/><polygon points="144,64 370,258 710,258" fill="url(#coneN)"/><rect x="127" y="60" width="6" height="200" fill="#8C7A88"/><rect x="116" y="56" width="20" height="9" rx="2" fill="#FFE57A"/><polygon points="756,64 530,258 190,258" fill="url(#coneN)"/><rect x="767" y="60" width="6" height="200" fill="#8C7A88"/><rect x="764" y="56" width="20" height="9" rx="2" fill="#FFE57A"/><rect x="337.5" y="201.0" width="205.5" height="3.8" fill="#2F6FB0"/><rect x="352.5" y="204.8" width="9.0" height="53.2" fill="#C9C1BB"/><rect x="519.0" y="204.8" width="9.0" height="53.2" fill="#C9C1BB"/><line x1="440.2" y1="201.0" x2="440.2" y2="189.6" stroke="#2C2140" stroke-width="3" stroke-linecap="round"/><rect x="402.0" y="120" width="96" height="22" rx="11" fill="#D8FF77"/><text x="450.0" y="135.0" font-size="12" font-weight="800" fill="#47132D" text-anchor="middle">ok. 50–100 lx</text><text x="130.0" y="50.0" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">4–5 m</text><text x="770.0" y="50.0" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">4–5 m</text></svg><figcaption><b>Oświetlenie stołu.</b> Latarnie 4–5 m po bokach stołu, bez oślepiania graczy. Do gry rekreacyjnej wystarcza ok. 50 lx, przy turniejach ok. 100 lx.</figcaption></figure>
+<div class="gsp-txt"><div><h3>Oświetlenie</h3><ul class="gsp-list dot"><li>Gra rekreacyjna ok. 50 lx, turnieje ok. 100 lx (zalecenie Gamefields).</li><li>Latarnie z boków stołu, nie za plecami graczy.</li><li>Wyłączanie o ustalonej godzinie.</li></ul></div><div><h3>Miejsce odpoczynku</h3><ul class="gsp-list dot"><li>Ławki dla czekających, z boku strefy gry.</li><li>Kosz na śmieci i poidełko.</li><li>Tablica z zasadami i informacją, gdzie wypożyczyć rakietki.</li></ul></div><div class="wide"><h3>Zieleń</h3><ul class="gsp-list dot"><li>Drzewa dają półcień, ale bez owoców i żywicy nad blatem.</li><li>Żywopłot osłania od wiatru.</li><li>Trawnik wokół przyjmuje wodę.</li></ul></div></div></div></section>
+<section class="gfa-sec" id="pytania"><div class="w"><div class="gfa-head"><h2 class="d">Pytania.</h2><p>Krótkie odpowiedzi na to, o co pytają mieszkańcy, szkoły i urzędy.</p></div>
+<div class="gfa-faq"><details><summary>Ile miejsca potrzeba?</summary><p>Do gry rekreacyjnej wystarcza ok. 10 × 5 m, czyli ok. 50 m² na stół. Pole zawodów według ITTF ma min. 14 × 7 m.</p></details><details><summary>Jakie są wymiary stołu?</summary><p>Blat ma 2,74 × 1,525 m i jest na wysokości 0,76 m. Siatka ma 15,25 cm wysokości.</p></details><details><summary>Beton czy stal?</summary><p>Stół betonowy jest ciężki, odporny na wandalizm i stoi cały rok. Stalowy z blatem kompozytowym jest lżejszy i tańszy, ale łatwiej go uszkodzić.</p></details><details><summary>Czy jest norma dla stołów?</summary><p>Tak. PN-EN 14468-1 opisuje wymagania funkcjonalne i bezpieczeństwa stołów do tenisa stołowego, także do użytku na zewnątrz.</p></details><details><summary>Jak daleko od bloków?</summary><p>Przepisy wymagają min. 10 m od okien pomieszczeń na pobyt ludzi, od granicy ulicy i od miejsc na odpady. Gra jest dość cicha, zalecamy min. 15 m od okien mieszkań.</p></details><details><summary>Czy mogą grać osoby na wózkach?</summary><p>Tak, jeśli nogi stołu są cofnięte od końców blatu, a dojście i nawierzchnia są twarde i równe.</p></details></div>
+<p class="gsp-src">Opracowanie: Gamefields. Karta ma charakter informacyjny i nie zastępuje projektu, przepisów ani instrukcji producenta. Wymiary i odległości trzeba sprawdzić dla konkretnego miejsca. Aktualizacja: 4.12.2026.</p></div></section>
+<section class="gfa-sec gsp-noprint"><div class="w"><div class="gfa-head"><h2 class="d">Czytaj dalej.</h2><p>Więcej o strefach sportu i rekreacji.</p></div><ul class="gfb-next"><li><a href="/karty-sportow/szachy-i-gry-stolikowe/"><i>Karta sportu 23</i><b>Szachy i gry stolikowe</b><span>Stoły do gier obok.</span></a></li><li><a href="/karty-sportow/scianki-tenisowe/"><i>Karta sportu 15</i><b>Ścianki tenisowe</b><span>Odbijanie piłki w pojedynkę.</span></a></li><li><a href="/karty-sportow/boule-petanque/"><i>Karta sportu 21</i><b>Boule i pétanque</b><span>Gra w kule na torze z kruszywa.</span></a></li></ul>
+<ul class="gfa-links"><li><a href="/karty-sportow/">← Wszystkie karty sportów</a></li><li><a href="/zdobadz-boisko/">Zdobądź boisko dla szkoły lub osiedla</a></li></ul></div></section>
+</div>
+<!-- /wp:html -->
