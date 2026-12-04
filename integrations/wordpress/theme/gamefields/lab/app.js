@@ -9,6 +9,8 @@ import { lines, fieldPos } from './vendor/sport-lines.js';
    The court, its lines and the equipment follow the discipline; the arrangements per sport are in aranzacje.json. */
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const [SPORTS, ARR, FAMILIES] = await Promise.all([fetch('./sports.json').then((r) => r.json()), fetch('./aranzacje.json').then((r) => r.json()).catch(() => ({})), fetch('./pattern-families.json').then((r) => { if (!r.ok) throw new Error('Nie udało się wczytać biblioteki wzorów'); return r.json(); })]);
+// Original Blender-authored 1 m grass tile, shared by every Lab sport and collection.
+const GRASS_TILE = await fetch('./environment/grass-tile.json?v=1').then(r => r.ok ? r.json() : null).catch(() => null);
 /* Collections (one plot 50 × 32 m, mural, railing, canopies): Wild Bloom (flowers) and Optical Motion (stripes, rings,
    rhythm; owner 03.12.2026, design in Figma „Gamefields · Optical Motion — zestaw placu”). WILD_MODE = any collection. */
 const COLLECTION = ['wild-bloom', 'optical-motion'].includes(new URLSearchParams(location.search).get('collection')) ? new URLSearchParams(location.search).get('collection') : null;
@@ -579,10 +581,34 @@ function labElements() {
   return out;
 }
 function clearWorld() { if (!world) return; scene.remove(world); const geometries = new Set(), materials = new Set(), textures = new Set(); world.traverse((o) => { if (o.geometry) geometries.add(o.geometry); if (o.material) for (const m of Array.isArray(o.material) ? o.material : [o.material]) materials.add(m); }); for (const m of materials) { for (const t of [m.map,m.alphaMap]) if (t && t !== artTexture) textures.add(t); m.dispose(); } for (const t of textures) t.dispose(); for (const geo of geometries) geo.dispose(); }
+function addNaturalGround(g, width, depth, plaza) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#6f8754'; ctx.fillRect(0,0,256,256);
+  let seed = 3911; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  for (let i=0;i<6500;i++) { const x=rnd()*256,y=rnd()*256, light=rnd()>.5; ctx.fillStyle=light?'rgba(181,190,126,.13)':'rgba(42,72,30,.12)';ctx.fillRect(x,y,1+rnd()*2,1+rnd()*3); }
+  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.wrapS=map.wrapT=THREE.RepeatWrapping; map.repeat.set(width/4,depth/4); map.anisotropy=4;
+  const base = new THREE.Mesh(new THREE.BoxGeometry(width,.25,depth),new THREE.MeshStandardMaterial({map,roughness:1,color:'#ffffff'}));
+  base.position.y=-.22; base.receiveShadow=true; base.name='environment-ground'; g.add(base);
+  if (!GRASS_TILE?.positions?.length) return;
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(GRASS_TILE.positions,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(GRASS_TILE.colors,3));geo.computeVertexNormals();
+  const mat=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:1});
+  // Bound GPU work even for the maximum 300 × 300 m plot.
+  const spots=[]; const step=Math.max(1.35,Math.sqrt(width*depth/1500));
+  for(let x=-width/2+.5;x<width/2-.5;x+=step) for(let z=-depth/2+.5;z<depth/2-.5;z+=step) {
+    if(plaza ? (Math.abs(x)<plaza.PX/2+.3 && Math.abs(z)<plaza.PZ/2+.3) : (Math.abs(x)<L/2+1.3 && Math.abs(z)<W/2+1.3)) continue;
+    // Keep the Panna access path and the area immediately around seats clear.
+    if(PANNA_MODE && state.panna.path && Math.abs(x+5.5)<1.2 && z>3.7 && z<9.3) continue;
+    if(state.seats.some(s=>s.visible && Math.abs(x-s.x)<1.25 && Math.abs(z-s.z)<.8)) continue;
+    spots.push([x,z]);
+  }
+  const blades=new THREE.InstancedMesh(geo,mat,spots.length), transform=new THREE.Object3D(); blades.name='environment-grass';
+  spots.forEach(([x,z],i)=>{const a=Math.sin(i*12.9898)*43758.5453, f=a-Math.floor(a); transform.position.set(x+(f-.5)*.25,-.09,z+(0.5-f)*.25);transform.rotation.y=f*Math.PI*2;transform.scale.setScalar(.85+f*.3);transform.updateMatrix();blades.setMatrixAt(i,transform.matrix);});
+  blades.receiveShadow=true;g.add(blades);
+}
 function rebuild() {
   clearWorld(); world = new THREE.Group(); scene.add(world); seatObjects = [];
   const p = palettes[state.palette].colors;
-  { const ps = WILD_MODE ? plotSize() : null; box(world, ps ? ps.PX + 8 : L + 24 * SCALE, .25, ps ? ps.PZ + 8 : W + 20 * SCALE, 0, -.22, 0, material('#d0d1c8'));
+  { const ps = WILD_MODE ? plotSize() : null; addNaturalGround(world, ps ? ps.PX + 8 : L + 24 * SCALE, ps ? ps.PZ + 8 : W + 20 * SCALE, ps);
     if (ps && sun) { const sc = sun.shadow.camera, R = Math.max(ps.PX, ps.PZ) * .62 + 6; sc.left = sc.bottom = -R; sc.right = sc.top = R; sc.updateProjectionMatrix(); }
     if (ps) $('#sport-eyebrow').textContent = `${COL_NAME.toUpperCase()} · POLE 28 × 15 M · NAWIERZCHNIA 32 × 19 M · PLAC ${String(ps.PX).replace('.', ',')} × ${String(ps.PZ).replace('.', ',')} M`; } if (!PANNA_MODE || state.panna.surface) box(world, L, .12, W, 0, -.04, 0, material('#353944'));
   const courtMaterial = new THREE.MeshStandardMaterial({roughness: isTurf() ? .98 : .9});
