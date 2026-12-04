@@ -19,6 +19,21 @@ Sekcję zbudował ChatGPT bezpośrednio na stronie 1.12.2026: jeden sport na jed
 | `padel.html` | karta 10 Padel, `build_padel.py`; `padel-tile.svg` (kafelek) | 5642 |
 | `futsal.html` | karta 11 Futsal, `build_futsal.py`; `futsal-tile.svg` (kafelek) | 5646 |
 | `siatkowka.html` | karta 12 Siatkówka, `build_volleyball.py`; `siatkowka-tile.svg` (kafelek) | 5660 |
+| `silownie-plenerowe.html` | karta 13 Siłownie plenerowe i strefy ruchu, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `silownie-plenerowe-tile.svg` | 5991 |
+| `tory-ocr.html` | karta 14 Tory OCR i przeszkody treningowe, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `tory-ocr-tile.svg` | 5992 |
+| `scianki-tenisowe.html` | karta 15 Ścianki tenisowe i strefy odbić, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `scianki-tenisowe-tile.svg` | 5993 |
+| `pumptracki.html` | karta 16 Pumptracki i tory falowe, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `pumptracki-tile.svg` | 5994 |
+| `wrotkowiska.html` | karta 17 Wrotkowiska plenerowe, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `wrotkowiska-tile.svg` | 5996 |
+| `tory-dla-rolek.html` | karta 18 Tory do jazdy na rolkach, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `tory-dla-rolek-tile.svg` | 5997 |
+| `skateparki.html` | karta 19 Skateparki miejskie, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `skateparki-tile.svg` | 5998 |
+| `parki-parkour.html` | karta 20 Parkour: parki i strefy ruchu, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `parki-parkour-tile.svg` | 6000 |
+| `boule-petanque.html` | karta 21 Boule i pétanque, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `boule-petanque-tile.svg` | 6001 |
+| `tenis-stolowy-plenerowy.html` | karta 22 Tenis stołowy plenerowy, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `tenis-stolowy-plenerowy-tile.svg` | 6002 |
+| `szachy-i-gry-stolikowe.html` | karta 23 Szachy i gry stolikowe, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `szachy-i-gry-stolikowe-tile.svg` | 6004 |
+| `bouldering-plenerowy.html` | karta 24 Bouldering plenerowy, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `bouldering-plenerowy-tile.svg` | 6005 |
+| `podesty-do-tanca-i-cwiczen.html` | karta 25 Podesty do tańca i ćwiczeń, `build_new_cards.py` (`cards_engine.py`, `new_cards_a/b/c.py`); `podesty-do-tanca-i-cwiczen-tile.svg` | 6006 |
+
+Katalog 5531: `update_catalog.py` dopisuje kafelki i pozycje ItemList kart 13–25.
 
 Wspólne części generatorów (CSS kart, paleta, rysowanie): `cards_common.py`.
 
