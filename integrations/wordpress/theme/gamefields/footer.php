@@ -33,6 +33,14 @@
 				<a href="<?php echo esc_url( home_url( '/boisko-do-futsalu/' ) ); ?>">Futsal</a>
 				<a href="<?php echo esc_url( home_url( '/boisko-do-pilki-3x3/' ) ); ?>">Piłka 3×3</a>
 			</nav>
+			<nav class="gft-foot-col" aria-label="Wiedza">
+				<p class="gft-kicker">Wiedza</p>
+				<a href="<?php echo esc_url( home_url( '/baza-wiedzy/' ) ); ?>">Baza wiedzy</a>
+				<a href="<?php echo esc_url( home_url( '/karty-sportow/' ) ); ?>">Karty sportów</a>
+				<a href="<?php echo esc_url( home_url( '/strefy-ruchu-i-rekreacji/' ) ); ?>">Strefy ruchu i rekreacji</a>
+				<a href="<?php echo esc_url( home_url( '/zdobadz-boisko/' ) ); ?>">Zdobądź miejsce do sportu</a>
+				<a href="<?php echo esc_url( home_url( '/ile-kosztuje-budowa-boiska-sportowego/' ) ); ?>">Ile kosztuje boisko?</a>
+			</nav>
 			<nav class="gft-foot-col" aria-label="Dla kogo">
 				<p class="gft-kicker">Dla kogo</p>
 				<a href="<?php echo esc_url( home_url( '/boiska-dla-szkol/' ) ); ?>">Szkoły i gminy</a>
@@ -47,8 +55,6 @@
 			<nav class="gft-foot-col" aria-label="Więcej">
 				<p class="gft-kicker">Więcej</p>
 				<a href="<?php echo esc_url( home_url( '/realizacje-gamefields/' ) ); ?>">Realizacje</a>
-				<a href="<?php echo esc_url( home_url( '/baza-wiedzy/' ) ); ?>">Baza wiedzy</a>
-				<a href="<?php echo esc_url( home_url( '/ile-kosztuje-budowa-boiska-sportowego/' ) ); ?>">Ile kosztuje boisko?</a>
 				<a href="<?php echo esc_url( home_url( '/gwarancja-i-standard-wykonania/' ) ); ?>">Gwarancja i standard</a>
 				<a href="<?php echo esc_url( home_url( '/media-i-turnieje/' ) ); ?>">Media i turnieje</a>
 				<a href="<?php echo esc_url( home_url( '/o-nas/' ) ); ?>">O nas</a>

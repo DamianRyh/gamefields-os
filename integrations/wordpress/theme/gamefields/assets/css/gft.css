@@ -66,7 +66,7 @@ a:hover{color:var(--gf-violet)}
 .gft-foot a:hover{color:var(--gf-lime)}
 .gft-foot .gft-logo{color:#F4F1EE;font-size:30px}
 .gft-foot .gft-kicker{color:var(--gf-lime);margin-bottom:6px}
-.gft-foot-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:clamp(24px,4vw,64px)}
+.gft-foot-top{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:clamp(20px,3vw,48px)}
 .gft-foot-brand p{max-width:36ch;margin:14px 0 22px;color:#CDBFC6}
 .gft-foot-brand .gft-pill{background:var(--gf-lime);color:var(--gf-ink)}
 .gft-foot-brand .gft-pill:hover{color:var(--gf-ink)}
@@ -74,6 +74,7 @@ a:hover{color:var(--gf-violet)}
 .gft-foot-col a{padding:6px 0;font-size:15px}
 .gft-foot-bottom{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(36px,5vw,64px);padding-top:20px;border-top:1px solid rgba(244,241,238,.18);font-size:13px;color:#BBA8B1}
 .gft-foot-bottom span{margin-right:auto}
+@media (max-width:1100px){.gft-foot-top{grid-template-columns:repeat(3,1fr)}.gft-foot-brand{grid-column:1/-1}}
 @media (max-width:900px){.gft-foot-top{grid-template-columns:1fr 1fr}.gft-foot-brand{grid-column:1/-1}}
 @media (max-width:520px){.gft-foot-top{grid-template-columns:1fr}.gft-foot-sports{display:grid!important;grid-template-columns:1fr 1fr;column-gap:16px}.gft-foot-sports .gft-kicker{grid-column:1/-1}.gft-foot-bottom span{margin-right:0;width:100%}}
 
