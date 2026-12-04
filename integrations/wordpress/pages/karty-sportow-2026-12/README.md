@@ -39,3 +39,7 @@ Wspólne części generatorów (CSS kart, paleta, rysowanie): `cards_common.py`.
 
 `*.live.html` to kopie treści z WordPressa (pole `content.raw`). Przy zmianie karty: pobrać aktualną treść, porównać z kopią, zmienić, opublikować.
 Karty są też w Bazie wiedzy (sekcja `#karty`, `pages/wiedza-2026-11/build.py`, lista `SPORT_CARDS`) i w galerii sportów na stronie głównej (karta „Panna 1×1”).
+
+Tryb Ambasadora Młodych: każda karta (01–25) ma przed „Czytaj dalej” blok `data-gz-cta` z linkiem `/zdobadz-boisko/?sport=<slug>`
+(`zdobadz_cta()` w `cards_engine.py`). W kartach 01–12 blok dopisano bezpośrednio w treści stron WordPress (4.12.2026),
+lokalne pliki HTML tych kart go nie zawierają.
