@@ -11,5 +11,11 @@
     "G05": "pending",
     "G06": "pending",
     "G07": "pending"
+  },
+  "secondaryPilot": {
+    "id": "GF-PILOT-002",
+    "product": "Panna Court",
+    "status": "studio_geometry_and_two_goal_paths_verified",
+    "publishApproved": false
   }
 }

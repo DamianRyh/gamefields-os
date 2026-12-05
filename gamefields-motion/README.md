@@ -78,3 +78,27 @@ Uproszczony model odbicia jest idealnie sprężysty. Render używa roboczych
 kolorów i pokazuje scenę przed przeniesieniem grafiki oraz linii ze Studio.
 Do animacji zawodnika potrzebne są licencjonowany model ze szkieletem
 i klip ruchu oraz pomiary kontaktów dłoni, stóp i piłki.
+
+### GF-PILOT-002 · Panna Court
+
+Skrypt importuje dokładny GLB konstrukcji wskazany przez podgląd Panna Court
+w Studio oraz osobną nawierzchnię Studio. Weryfikuje sumy SHA-256 obu
+źródeł. Blender analizuje 142 części konstrukcji i dwa otwory bramkowe.
+
+```bash
+blender -b -t 4 --python-exit-code 1 \
+  --python gamefields-motion/factory/preview_panna_motion.py -- \
+  --frames /tmp/gamefields-panna-frames
+ffmpeg -framerate 30 -start_number 1 -i /tmp/gamefields-panna-frames/frame-%04d.png \
+  -frames:v 96 -c:v libx264 -pix_fmt yuv420p -movflags +faststart /tmp/gamefields-panna.mp4
+```
+
+W obu otworach zmierzono ok. 1,401 m szerokości między elementami ramy
+na wysokości środka piłki i 0,548 m wysokości od nawierzchni do spodu
+nadproża w jego osi. Są to dwa różne przekroje modelu, do celów animacji.
+Dwie proste trajektorie piłki o średnicy 0,20 m mają co najmniej 0,057 m
+obliczonego odstępu od siatki konstrukcji. Odstęp uwzględnia promień
+piłki i połowę odstępu między próbkami ciągłego odcinka. Ruch kończy się
+we wnęce bramki. Podgląd używa stałej prędkości i wysokości, roboczych
+kolorów oraz osobnego kadru na każdy kierunek. Nie odwzorowuje fizyki
+po opuszczeniu płyty, kontaktu ze stopą ani animacji zawodników.
