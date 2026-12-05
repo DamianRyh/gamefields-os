@@ -56,3 +56,25 @@ Skrypt wypisuje raport JSON z pomiarami i rewizją źródeł. Test integracyjny 
 Manifest wyposażenia oznacza kosz jako model koncepcyjny. Do zaliczenia G01 potrzeba zweryfikowanej geometrii wybranego produktu, a do pomiaru kontaktów zawodników także danych o liniach, postaciach i ruchu. Historyczne zestawy RC2 nie wchodzą w skład trzech uruchamialnych testów geometrii.
 
 Dalszy etap to przypięcie wymiarów i wersji wyposażenia docelowego oraz odczyt linii gry przed ustawieniem zawodników i planowaniem kontaktów piłki.
+
+### Podgląd ruchu na modelu 3D · GF-PILOT-001
+
+Po wykonaniu kalibracji użyj wygenerowanego GLB jako wejścia dla Blendera.
+Odtworzenie podglądu wymaga Blendera 4.3.2, FFmpeg i pustego katalogu klatek.
+
+```bash
+blender -b -t 4 --python-exit-code 1 \
+  --python gamefields-motion/factory/preview_court_motion.py -- \
+  --court /tmp/gamefields-pilot-court.glb --frames /tmp/gamefields-pilot-frames
+ffmpeg -framerate 30 -start_number 1 -i /tmp/gamefields-pilot-frames/frame-%04d.png \
+  -frames:v 90 -c:v libx264 -pix_fmt yuv420p -movflags +faststart /tmp/gamefields-pilot.mp4
+```
+
+Skrypt odczytuje wysokość nawierzchni i położenie obręczy z zaimportowanej
+geometrii. Przed renderem kontroluje kontakt piłki z posadzką, wysokość
+maksymalną i zgodność pozycji na końcu pętli. Film zawiera 90 klatek
+w rozdzielczości 960 × 540 przy 30 FPS i trzy jednosekundowe cykle ruchu.
+Uproszczony model odbicia jest idealnie sprężysty. Render używa roboczych
+kolorów i pokazuje scenę przed przeniesieniem grafiki oraz linii ze Studio.
+Do animacji zawodnika potrzebne są licencjonowany model ze szkieletem
+i klip ruchu oraz pomiary kontaktów dłoni, stóp i piłki.

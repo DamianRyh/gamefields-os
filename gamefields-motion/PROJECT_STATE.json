@@ -1,7 +1,7 @@
 {
   "baseline": "3.0 RC2",
   "pilot": "GF-PILOT-001",
-  "pilotStatus": "studio_concept_court_calibrated",
+  "pilotStatus": "studio_concept_court_motion_preview",
   "publishApproved": false,
   "qualityGates": {
     "G01": "pending",
