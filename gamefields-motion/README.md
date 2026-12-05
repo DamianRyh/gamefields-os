@@ -36,6 +36,23 @@ Skrypt wypisuje raport JSON z sumą SHA-256 źródła, liczbą trójkątów i gr
 
 ### Stan pilotażu
 
-Punktem odniesienia jest RC2 i jego trzy udokumentowane zestawy testów syntetycznych. Odzyskano wyniki i opis pięciu regresji walidatora. Pełne źródła skryptów z rozmowy pozostają do odzyskania. Ten etap dokłada dowód wykonania na wersjonowanej geometrii elementu ze Studio. Weryfikacja pełnej areny, jej dopasowania do sceny, postaci, retargetingu, kontaktów, renderu, eksportów wideo i praw pozostaje otwarta. `publishApproved = false`.
+Punktem odniesienia jest RC2 i jego trzy udokumentowane zestawy testów syntetycznych. Odzyskano wyniki i opis pięciu regresji walidatora. Pełne źródła skryptów z rozmowy pozostają do odzyskania. Ten etap dokłada dowód wykonania na wersjonowanej geometrii elementu ze Studio. Weryfikacja geometrii produkcyjnej, postaci, retargetingu, kontaktów, renderu, eksportów wideo i praw pozostaje otwarta. `publishApproved = false`.
 
-Następny etap GF-PILOT-001 to przypięcie konfiguracji areny i pomiar położenia kosza względem nawierzchni przed wyznaczeniem pozycji zawodników i punktów kontaktowych.
+### Kalibracja płyty i kosza 3×3 · GF-PILOT-001
+
+Wariant pilotażowy wykorzystuje płytę `basketball-3x3` z jednym koszem. Skrypt wywołuje funkcję pozycjonującą wyposażenie bezpośrednio z kodu Studio. Manifest sceny przypina sześć plików źródłowych za pomocą SHA-256. Blender składa geometrię w metrach, eksportuje GLB, importuje go ponownie i sprawdza położenia, identyfikatory części, orientację trójkątów i UV. Wynik zastępuje plik docelowy po pomyślnej kalibracji.
+
+Z katalogu głównego repozytorium (Node.js 24 i Blender 4.3.2):
+
+```bash
+blender -b -t 2 --python-exit-code 1 \
+  --python gamefields-motion/engine/geometry/calibrate_court.py -- \
+  --output /tmp/gamefields-pilot-court.glb
+python3 -m unittest discover -s gamefields-motion/tests -v
+```
+
+Skrypt wypisuje raport JSON z pomiarami i rewizją źródeł. Test integracyjny potwierdza 23 części, 1020 trójkątów, płytę 18 × 14 m na Z = 0 i górną krawędź obręczy 3,050 m nad płytą. Środek obręczy leży 3,575 m od najbliższej krawędzi płyty. Pole gry 15 × 11 m pochodzi z katalogu Studio. Linie, grafika i materiały pozostają do przeniesienia z renderera Studio.
+
+Manifest wyposażenia oznacza kosz jako model koncepcyjny. Do zaliczenia G01 potrzeba zweryfikowanej geometrii wybranego produktu, a do pomiaru kontaktów zawodników także danych o liniach, postaciach i ruchu. Historyczne zestawy RC2 nie wchodzą w skład trzech uruchamialnych testów geometrii.
+
+Dalszy etap to przypięcie wymiarów i wersji wyposażenia docelowego oraz odczyt linii gry przed ustawieniem zawodników i planowaniem kontaktów piłki.

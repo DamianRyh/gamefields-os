@@ -15,7 +15,10 @@ def load_meshes(source, expected_sha256):
     digest = hashlib.sha256(data).hexdigest()
     if digest != expected_sha256:
         raise ValueError(f"SHA-256 mismatch: expected {expected_sha256}, got {digest}")
-    meshes = json.loads(data)
+    return validate_meshes(json.loads(data))
+
+
+def validate_meshes(meshes):
     if not isinstance(meshes, list) or not meshes:
         raise ValueError("Expected a non-empty Studio mesh list")
     names = set()
@@ -117,19 +120,26 @@ def main():
     if args.output.suffix.lower() != ".glb":
         parser.error("--output must end in .glb")
     parts = load_meshes(args.source, args.sha256)
+    report = export_verified(parts, args.output)
+    print(json.dumps({"source_sha256": args.sha256, "publishApproved": False, "meshes": report}))
+
+
+def export_verified(parts, output, check=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 1.0
     import_meshes(parts)
-    with TemporaryDirectory(dir=args.output.parent) as temp_dir:
-        candidate = Path(temp_dir) / args.output.name
+    with TemporaryDirectory(dir=output.parent) as temp_dir:
+        candidate = Path(temp_dir) / output.name
         bpy.ops.export_scene.gltf(filepath=str(candidate), export_format="GLB", export_extras=True)
         bpy.ops.wm.read_factory_settings(use_empty=True)
         bpy.ops.import_scene.gltf(filepath=str(candidate))
         report = validate_roundtrip(parts)
-        candidate.replace(args.output)
-    print(json.dumps({"source_sha256": args.sha256, "publishApproved": False, "meshes": report}))
+        if check is not None:
+            check(report)
+        candidate.replace(output)
+    return report
 
 
 if __name__ == "__main__":

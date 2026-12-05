@@ -1,0 +1,12 @@
+{
+  "studioCommit": "98e66330cc296829034e2cf84bb565b1fc2932be",
+  "surfaceModel": "basketball-3x3",
+  "sources": {
+    "public/sport-surfaces/basketball-3x3.json": "590373bf59407693eeec5f80021e084986ece3e2f4ef22f5c7c2724df73264b9",
+    "public/sport-equipment/basketball-hoop.json": "1d9fca5942b25c7531f9cb07551998f966798ba605a1a1545be0ff7d0f0deb4f",
+    "public/sport-surfaces/catalog.json": "ae90ae120fa9cb2bebbec241b278ac1e90607d41e23b616a52439ea9cadc2a0a",
+    "components/sport-equipment-meshes.ts": "f47470a5eac9b2c63eccb138288f0086f049a91b138895381274156de571f112",
+    "lib/primary-sports.ts": "92fe683c67c29bd54a5ee90e244a79e266bf9d7ff67d38bf3824b007fcad15f5",
+    "lib/sport-equipment-manifest.json": "30abae90592bf1474c6e2b8c8e9b138b902eca18210ead0e2ced97e9c4d37e5a"
+  }
+}

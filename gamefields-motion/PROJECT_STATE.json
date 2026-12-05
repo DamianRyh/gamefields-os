@@ -1,0 +1,15 @@
+{
+  "baseline": "3.0 RC2",
+  "pilot": "GF-PILOT-001",
+  "pilotStatus": "studio_concept_court_calibrated",
+  "publishApproved": false,
+  "qualityGates": {
+    "G01": "pending",
+    "G02": "pending",
+    "G03": "pending",
+    "G04": "pending",
+    "G05": "pending",
+    "G06": "pending",
+    "G07": "pending"
+  }
+}
